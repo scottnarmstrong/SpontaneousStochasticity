@@ -1,0 +1,110 @@
+\section{Proof of the regularity estimates}
+\label{s.holder}
+
+This appendix proves Proposition~\ref{p.regularity.cutoff}, and with it Proposition~\ref{p.abk.regularity}. We use two elementary facts about means. Let~$U\subseteq U'$ be measurable subsets of~$\Rd$ of positive finite measure and~$u\in L^2(U')$. By the Cauchy--Schwarz inequality, and since the mean minimizes the distance in~$L^2$ to the constants,
+\begin{equation}
+\label{e.campanato.volume}
+|(u)_U-(u)_{U'}|+\|u-(u)_U\|_{\L^2(U)}\le2\Bigl(\frac{|U'|}{|U|}\Bigr)^{\nf12}\|u-(u)_{U'}\|_{\L^2(U')}\,.
+\end{equation}
+For~$m\in\Z$, a point~$x$ of the closed cube~$\overline\cu_m$ and an integer~$l\le m$, let
+\begin{equation*}
+D_l(x)\coloneqq(x+\cu_l)\cap\cu_m
+\end{equation*}
+be the cube of side length~$3^l$ about~$x$, truncated at the boundary. In each coordinate it contains the half of the interval of~$x+\cu_l$ towards the origin, so
+\begin{equation}
+\label{e.truncated.volume}
+2^{-d}3^{dl}\le|D_l(x)|\le3^{dl}\,.
+\end{equation}
+
+\begin{proof}[Proof of Propositions~\ref{p.abk.regularity} and~\ref{p.regularity.cutoff}]
+The proof of~\cite[Theorem~C]{ABK} bounds the oscillation of a solution on the boxes~$D_{n'}(z)$ about the points~$z$ of a triadic grid, for a finite cutoff and smooth boundary values. We pass to all boundary values and to the infinite cutoff by approximation at a fixed viscosity, and from the grid to all centres by comparing the box about a point with a larger box about a grid point; the heart of the proof is the choice of the mesh of this grid in Step~4.
+
+\emph{Step 1.} We fix~$C_{\mathrm{reg}}$ and prove the assertions about the scale separation. Let~$K(d,\cstar)\ge1$ be the larger of the constants in the oscillation estimate~\cite[(4.65)]{ABK} and in the energy estimate~\cite[(1.17)]{ABK}, when the forcing seminorm of~\cite[Section~1.9]{ABK} is replaced by the~$C^{0,\nf12}$ seminorm, which bounds it up to a dimensional factor. Let~$C_{\mathrm{reg}}$ be the largest of the following four numbers: the constant~$C_{\mathrm C}$ of Section~\ref{ss.model.cubes}; the number~$32^{\nf92}C^5C_{\mathrm C}/\cstar$, with the constant~$C(d)$ of~\cite[Proposition~4.8]{ABK}; twice the constant in the tail bound~\cite[(1.16)]{ABK}; and~$C(d)K$, with the dimensional constant of~\eqref{e.holder.final} below.
+
+Let~$\alpha\in(0,1-C_{\mathrm{reg}}\gamma^{\nf12}]$ and~$\delta=(1-\alpha)/C_{\mathrm C}$, so that~$\delta\ge\gamma^{\nf12}$. By the choice of~$C_{\mathrm{reg}}$, we have~$\gamma\le C^{-10}\delta^2\cstar^2\,32^{-9}$, which is the hypothesis on~$\delta$ of~\cite[Proposition~4.8]{ABK} for the scale separation~$Z_m(\nf1{32},\delta)$. The other conditions on~$\gamma$ in Step~1 of the proof of~\cite[Theorem~C]{ABK} are~$\gamma\le C^{-10}\cstar^{10}$,~$256\gamma\le1$ and
+\begin{equation*}
+\gamma|\log\gamma|^2\le32^{-\nf52}\,\cstar^2\,\delta^{\nf12}\,.
+\end{equation*}
+Since~$\delta\ge\gamma^{\nf12}$, all three hold for~$\gamma_0$ small enough~\eqref{e.gamma.small}. The upper bound on~$\delta$ required there holds for every~$\alpha$, by the choice of~$C_{\mathrm C}$ in~\cite{ABK}.
+
+The covariance of~$X_m$ follows from~\eqref{e.depth.def}, since~$\tau_{y+z}=\tau_y\tau_z$. By~\cite[(1.16), (4.58)]{ABK}, and since~$\tau_y$ and the change of sign preserve~$\P$, each of the two numbers~$Z_m(\pm\tau_y\bfj,\alpha;\nu)+k_{\mathrm C}+3$ is almost surely finite, and is at least~$k$ with probability at most~$C\exp(-(1-\alpha)^2(k-C)/(C\gamma))$. A union bound over the two signs gives the tail bound of the proposition, and shows that the event~\eqref{e.depth.event} has probability one.
+
+\emph{Step 2.} We state the two estimates taken from~\cite{ABK}. Fix~$m$,~$y$,~$\nu$,~$\alpha$ and a sample in the event~\eqref{e.depth.event} for which the estimates of~\cite{ABK} quoted below hold; almost every sample is of this kind. Write~$X$ for~$X_m(y,\alpha;\nu)$. By~\eqref{e.local.cutoff.translation},~\eqref{e.ktilde.cov} and~\eqref{e.constant.skew}, a translation by~$y$ turns the local solutions on~$y+\cu_m$ for the sample~$\bfj$ into those on~$\cu_m$ for~$\tau_y\bfj$, and~$X_m(y,\alpha;\nu)(\bfj)=X_m(0,\alpha;\nu)(\tau_y\bfj)$. So we may take~$y=0$.
+
+Let~$Q=\cu_m$, fix a sign and a load~$\g\in C^{0,\nf12}(Q;\Rd)$, and for~$u\in L^2(Q)$ let
+\begin{equation*}
+\mathsf M(u)\coloneqq\|u-(u)_Q\|_{\L^2(Q)}+\shom_m(\nu)^{-1}3^{\frac{3m}2}[\g]_{C^{0,\nf12}(Q)}
+\end{equation*}
+be the bracket on the right of~\eqref{e.thmC.holder}.
+
+Let~$L\ge m$ be a finite cutoff and~$h\in C^\infty(\Rd)$, and let~$u\in h+H^1_0(Q)$ be a local solution for the coefficient~$\nu\Id\pm\k_L$. Let~$V=\cu_{m-1}$, or~$V=\overline Q$ if~$h=0$. For both signs, the scale separation of~\cite[(4.58)]{ABK} is at most~$X$. So Step~6 of the proof of~\cite[Theorem~C]{ABK} applies, and its estimate~\cite[(4.65)]{ABK} gives, for all integers~$n\le n'\le m$ with~$n\le m-X$ and every~$z\in3^n\Zd\cap V\cap Q$,
+\begin{multline*}
+3^{-n'}\|u-(u)_{D_{n'}(z)}\|_{\L^2(D_{n'}(z))}\\
+\le K3^{(1-\alpha)(m-n)/2}\Bigl(3^{-m}\|u-(u)_{D_m(z)}\|_{\L^2(D_m(z))}+\shom_m(\nu)^{-1}3^{\frac m2}[\g]_{C^{0,\nf12}(Q)}\Bigr)\,.
+\end{multline*}
+Indeed, the boundary term of that estimate is the product of a norm of~$\nabla h$ and the indicator of~$\{z\notin\cu_{m-1}\}$, and one of the two vanishes. The box~$D_m(z)$ fills at least the fraction~$2^{-d}$ of~$Q$, by~\eqref{e.truncated.volume}, so~\eqref{e.campanato.volume} bounds its term by~$2^{1+d/2}\cdot3^{-m}\|u-(u)_Q\|_{\L^2(Q)}$. Multiplying by~$3^{n'}$, we obtain the \emph{grid bound}
+\begin{equation}
+\label{e.holder.grid.bound}
+\|u-(u)_{D_{n'}(z)}\|_{\L^2(D_{n'}(z))}\le2^{1+d/2}K\,\mathsf M(u)\,3^{n'-m+(1-\alpha)(m-n)/2}\,.
+\end{equation}
+In the same way, Step~7 of that proof, which proves~\cite[(1.17)]{ABK} for finite cutoffs, gives, for every~$x\in V\cap Q$ and every integer~$n\le m-X$,
+\begin{equation}
+\label{e.holder.energy}
+\nu^{\nf12}\|\nabla u\|_{\L^2(D_n(x))}\le K3^{(1-\alpha)(m-n)}\Bigl(\nu^{\nf12}\|\nabla u\|_{\L^2(Q)}+\shom_m(\nu)^{-\nf12}3^{\frac m2}[\g]_{C^{0,\nf12}(Q)}\Bigr)\,.
+\end{equation}
+
+\emph{Step 3.} We extend~\eqref{e.holder.grid.bound} and~\eqref{e.holder.energy} to every cutoff and all boundary values. Let~$L\in\{m,m+1,\ldots,\infty\}$, let~$u\in H^1(Q)$ be a local solution for the coefficient~$\a=\nu\Id\pm\k_L$, and let~$V=\cu_{m-1}$, or~$V=\overline Q$ if~$u\in H^1_0(Q)$. If~$L$ is finite, let~$\a_i=\a$ for every~$i\in\N$. If~$L=\infty$, let
+\begin{equation*}
+\a_i=\nu\Id\pm\Bigl(\k_{m+i}-\sum_{1\le n\le m+i}\bfj_n(0)\Bigr)\,,
+\end{equation*}
+which converges to~$\a$ uniformly on~$Q$ as~$i\to\infty$, and which by~\eqref{e.constant.skew} defines the same weak equations as~$\nu\Id\pm\k_{m+i}$.
+
+Restrictions of smooth functions are dense in~$H^1(Q)$. So there are~$h_i\in C^\infty(\Rd)$ which converge to~$u$ in~$H^1(Q)$, and if~$u\in H^1_0(Q)$ we take them in~$C^\infty_c(Q)$. Let~$u_i\in h_i+H^1_0(Q)$ solve~$-\nabla\cdot\a_i\nabla u_i=\nabla\cdot\g$ in~$Q$. Subtracting the weak equations of~$u_i$ and~$u$, we find that, for every~$\phi\in H^1_0(Q)$,
+\begin{equation*}
+\int_Q\nabla\phi\cdot\a_i\nabla(u_i-h_i)=-\int_Q\nabla\phi\cdot\a_i\nabla(h_i-u)-\int_Q\nabla\phi\cdot(\a_i-\a)\nabla u\,.
+\end{equation*}
+We test with~$\phi=u_i-h_i$. The antisymmetric part drops out of the left side, and
+\begin{equation*}
+\nu\|\nabla(u_i-h_i)\|_{L^2(Q)}\le\|\a_i\|_{L^\infty(Q)}\|\nabla(h_i-u)\|_{L^2(Q)}+\|\a_i-\a\|_{L^\infty(Q)}\|\nabla u\|_{L^2(Q)}\,,
+\end{equation*}
+which tends to zero as~$i\to\infty$. By Poincar\'e's inequality,~$u_i-h_i\to0$ in~$H^1(Q)$, so~$u_i\to u$ in~$H^1(Q)$.
+
+Each~$u_i$ is a solution as in Step~2, for a finite cutoff and with the same set~$V$. Its boundary values are the restriction of~$h_i$ or, if~$u\in H^1_0(Q)$, zero, and in this case we apply Step~2 with~$h=0$. So~\eqref{e.holder.grid.bound} and~\eqref{e.holder.energy} hold for~$u_i$. For fixed~$n$,~$n'$ and~$z$, and for fixed~$n$ and~$x$, the two sides of these estimates are continuous functions of the solution in~$H^1(Q)$. Hence both estimates hold for~$u$, in the same ranges. The second is~\eqref{e.thmC.energy}, because~$C_{\mathrm{reg}}\ge K$.
+
+\emph{Step 4.} We pass from the grid to all centres: for every~$x\in V$ and every integer~$l\le m-1$,
+\begin{equation}
+\label{e.oscillation.every.centre}
+\|u-(u)_{D_l(x)}\|_{\L^2(D_l(x))}\le C(d)K\,\mathsf M(u)\,3^{(1-\alpha)X/2}\,3^{-(1+\alpha)(m-l)/2}\,.
+\end{equation}
+We use the grid of mesh~$3^n$ with~$n=\min\{l,m-X\}$: the scale of the box if the grid bound allows it, and the coarsest mesh which it allows otherwise. Rounding each coordinate of~$x$ towards zero to a multiple of~$3^n$ gives a point~$z\in3^n\Zd$ whose coordinates are at most those of~$x$ in absolute value, and differ from them by less than~$3^n\le3^l$. So~$z\in V$. It lies in the open cube~$Q$ even if~$x$ is on the boundary, because~$3^{m-n}/2$ is not an integer.
+
+Moreover~$x+\cu_l\subseteq z+\cu_{l+1}$, so that~$D_l(x)\subseteq D_{l+1}(z)$, and by~\eqref{e.truncated.volume} the volume of the larger box is at most~$6^d$ times that of the smaller. By~\eqref{e.campanato.volume} and the grid bound~\eqref{e.holder.grid.bound} at the point~$z$ and the scale~$n'=l+1$,
+\begin{equation*}
+\|u-(u)_{D_l(x)}\|_{\L^2(D_l(x))}\le2\cdot6^{d/2}\|u-(u)_{D_{l+1}(z)}\|_{\L^2(D_{l+1}(z))}\le C(d)K\,\mathsf M(u)\,3^{l+1-m+(1-\alpha)(m-n)/2}\,.
+\end{equation*}
+Since~$m-n=\max\{m-l,X\}\le(m-l)+X$, this is~\eqref{e.oscillation.every.centre}.
+
+\emph{Step 5.} We sum~\eqref{e.oscillation.every.centre} over the scales, which gives~\eqref{e.thmC.holder}. Let~$x\in V$. For every integer~$l\le m-1$, the volume of~$D_l(x)$ is at most~$6^d$ times that of~$D_{l-1}(x)$, so~\eqref{e.campanato.volume} and~\eqref{e.oscillation.every.centre} bound~$|(u)_{D_{l-1}(x)}-(u)_{D_l(x)}|$ by~$2\cdot6^{d/2}$ times the right side of~\eqref{e.oscillation.every.centre}. Since~$(1+\alpha)/2\ge\nf12$, the sum of these bounds over the scales below~$l$ is at most~$(1-3^{-\nf12})^{-1}$ times its first term, whatever~$\alpha$ is. So the means on the boxes about~$x$ converge as the boxes shrink, and their limit, which we denote by~$u(x)$, satisfies, for every integer~$l\le m-1$,
+\begin{equation}
+\label{e.campanato.limit}
+\bigl|u(x)-(u)_{D_l(x)}\bigr|\le C(d)K\,\mathsf M(u)\,3^{(1-\alpha)X/2}\,3^{-(1+\alpha)(m-l)/2}\,.
+\end{equation}
+At a point of the open cube, the small boxes are cubes centred at the point. So, by Lebesgue's differentiation theorem, these limits are a representative of~$u$ on~$V\cap Q$.
+
+Let~$|\cdot|_\infty$ be the maximum norm, let~$x,x'\in V$ with~$0<|x-x'|_\infty\le3^{m-1}/2$, and let~$l\le m-1$ be the integer with~$3^{l-1}/2<|x-x'|_\infty\le3^l/2$. In each coordinate, the intervals of~$x+\cu_l$ and~$x'+\cu_l$ overlap in an interval of length at least~$3^l/2$ whose centre lies in the closure of the interval of~$Q$, and the half of this overlap towards the origin lies in the interval of~$Q$. So
+\begin{equation*}
+\bigl|D_l(x)\cap D_l(x')\bigr|\ge4^{-d}3^{dl}\,.
+\end{equation*}
+By~\eqref{e.campanato.volume} and~\eqref{e.oscillation.every.centre}, the mean of~$u$ on this intersection differs from its means on~$D_l(x)$ and on~$D_l(x')$ by at most~$2^{1+d}$ times the right side of~\eqref{e.oscillation.every.centre}. With~\eqref{e.campanato.limit} at the two points, this gives
+\begin{equation*}
+|u(x)-u(x')|\le C(d)K\,\mathsf M(u)\,3^{(1-\alpha)X/2}\,3^{-(1+\alpha)(m-l)/2}\le C(d)K\,\mathsf M(u)\,3^{(1-\alpha)X/2}\,3^{-\alpha m}|x-x'|^\alpha\,.
+\end{equation*}
+The second inequality holds because~$(1+\alpha)/2\ge\alpha$ and~$3^{l-m}\le1$, and because~$3^l<6|x-x'|$.
+
+In particular the function~$u$ is continuous on~$V$. The set~$V$ is convex, and two of its points are at distance at most~$3^m$ in the maximum norm. Dividing the segment between them into six pieces of equal length, each of length at most~$3^{m-1}/2$ in the maximum norm, and summing the last bound over the pieces gives
+\begin{equation}
+\label{e.holder.final}
+3^{\alpha m}[u]_{C^{0,\alpha}(V)}\le C(d)K\,3^{(1-\alpha)X/2}\,\mathsf M(u)\,.
+\end{equation}
+This is~\eqref{e.thmC.holder}, by the choice of~$C_{\mathrm{reg}}$ in Step~1. If~$u\in H^1_0(Q)$, then~$V=\overline Q$, and the representative vanishes on~$\partial Q$, as does every function in~$H^1_0(Q)\cap C(\overline Q)$.
+\end{proof}

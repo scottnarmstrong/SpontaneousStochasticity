@@ -1,0 +1,993 @@
+[
+ {
+  "result": "Theorem 1.1",
+  "theorems": [
+   "SpontaneousStochasticity.quenchedPathSelection"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.QuenchedPathSelection"
+  ]
+ },
+ {
+  "result": "Theorem 1.2",
+  "theorems": [
+   "SpontaneousStochasticity.spreadingAtFixedTime"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.SpreadingAtFixedTime"
+  ]
+ },
+ {
+  "result": "Theorem 1.3",
+  "theorems": [
+   "SpontaneousStochasticity.tailsAtFixedTime"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.TailsAtFixedTime"
+  ]
+ },
+ {
+  "result": "Theorem 1.4",
+  "theorems": [
+   "SpontaneousStochasticity.anomalousDissipation"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.AnomalousDissipation"
+  ]
+ },
+ {
+  "result": "Theorem 1.5",
+  "theorems": [
+   "SpontaneousStochasticity.Yaglom.yaglomGlobal"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.Yaglom.YaglomGlobal"
+  ]
+ },
+ {
+  "result": "Theorem 1.6",
+  "theorems": [
+   "SpontaneousStochasticity.inviscidEffectiveDiffusivity"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.InviscidEffectiveDiffusivity"
+  ]
+ },
+ {
+  "result": "Theorem 1.7",
+  "theorems": [
+   "SpontaneousStochasticity.potentialCurrentPathLaw"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.PotentialCurrentPathLaw"
+  ]
+ },
+ {
+  "result": "Theorem 1.8",
+  "theorems": [
+   "SpontaneousStochasticity.generatorDomainRegularity"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.GeneratorDomainRegularity"
+  ]
+ },
+ {
+  "result": "Proposition 2.1",
+  "theorems": [
+   "SpontaneousStochasticity.ABKHomogenization.homogenization_at_every_scale"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.ABKHomogenization.Homogenization"
+  ]
+ },
+ {
+  "result": "Proposition 2.2",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.cutoffRegularityAt"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Domain"
+  ]
+ },
+ {
+  "result": "Proposition 2.3",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.effectiveDiffusivity_viscosity",
+   "SpontaneousStochasticity.Deductions.Results.killedResolvent_viscosity_on_OmegaReg"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Stationary",
+   "SpontaneousStochasticity.Deductions.Results.Supplement"
+  ]
+ },
+ {
+  "result": "Proposition 2.4",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.blockContraction"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Proposition 2.5",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.uniformRate"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Rates"
+  ]
+ },
+ {
+  "result": "Proposition 2.6",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.tightnessIi"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exits"
+  ]
+ },
+ {
+  "result": "Proposition 2.7",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.selection"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exact.Selection"
+  ]
+ },
+ {
+  "result": "Proposition 2.8",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.stoppedTestsAlmostSurely"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exact.Stopped"
+  ]
+ },
+ {
+  "result": "Proposition 2.9",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.occupationModulus"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exact.Occupation"
+  ]
+ },
+ {
+  "result": "Proposition 2.10",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.gaussianApproximation"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.FixedTime"
+  ]
+ },
+ {
+  "result": "Proposition 2.11",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.tailsIv"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.FixedTime"
+  ]
+ },
+ {
+  "result": "Proposition 2.12",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.deviation"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.FixedTime"
+  ]
+ },
+ {
+  "result": "Proposition 2.13",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.gradientEstimate"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Corollary 2.14",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.rigidity"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Proposition 2.15",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.currentsI",
+   "SpontaneousStochasticity.Deductions.Results.relaxedEnergy",
+   "SpontaneousStochasticity.Deductions.Results.equalityOnPaths"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Current",
+   "SpontaneousStochasticity.Deductions.Results.Current",
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Proposition 2.16",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.domainProposition"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Domain"
+  ]
+ },
+ {
+  "result": "Proposition 2.17",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.dissipation"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Invariance"
+  ]
+ },
+ {
+  "result": "Proposition 2.18",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.autocorrelation"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Autocorrelation"
+  ]
+ },
+ {
+  "result": "Lemma 3.1",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.shellLaw"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Stationary"
+  ]
+ },
+ {
+  "result": "Proposition 3.2",
+  "theorems": [
+   "SpontaneousStochasticity.omegaReg_properties",
+   "SpontaneousStochasticity.Modulus.shell_growth",
+   "SpontaneousStochasticity.Deductions.Results.cutoffStream_tendstoLocallyUniformly",
+   "SpontaneousStochasticity.anchoredStream_tendstoLocallyUniformly",
+   "SpontaneousStochasticity.Deductions.Results.streamBounds"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.OmegaRegProperties",
+   "SpontaneousStochasticity.Modulus.ShellGrowth",
+   "SpontaneousStochasticity.Deductions.Results.StreamSeries",
+   "SpontaneousStochasticity.Statements.AnchoredStreamConvergence",
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Lemma 3.3",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Spectral.rescaledMultiplier_mul",
+   "SpontaneousStochasticity.Deductions.Spectral.rescaledMultiplier_norm_le",
+   "SpontaneousStochasticity.Deductions.Spectral.rescaledPositiveContraction",
+   "SpontaneousStochasticity.Deductions.Results.shellSpectralApply_generator",
+   "SpontaneousStochasticity.TranslationSpectral.shellSpectralApply_convolution",
+   "SpontaneousStochasticity.Deductions.Spectral.rescaledGenerator",
+   "SpontaneousStochasticity.Deductions.Spectral.rescaledConvolution",
+   "SpontaneousStochasticity.Deductions.Spectral.rescaledReality"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Spectral.Main",
+   "SpontaneousStochasticity.Deductions.Spectral.Main",
+   "SpontaneousStochasticity.Deductions.Spectral.Main",
+   "SpontaneousStochasticity.Deductions.Results.Supplement",
+   "SpontaneousStochasticity.TranslationSpectral.ShellConsequences",
+   "SpontaneousStochasticity.Deductions.Spectral.Main",
+   "SpontaneousStochasticity.Deductions.Spectral.Main",
+   "SpontaneousStochasticity.Deductions.Spectral.Main"
+  ]
+ },
+ {
+  "result": "Lemma 3.4",
+  "theorems": [
+   "SpontaneousStochasticity.Resolvent.killedSkewResolventL2_adjoint",
+   "SpontaneousStochasticity.Resolvent.killedSkewResolventL2_energy",
+   "SpontaneousStochasticity.Resolvent.killedSkewResolventL2_nonneg",
+   "SpontaneousStochasticity.Resolvent.killedSkewResolventL2_domain_mono",
+   "SpontaneousStochasticity.Resolvent.killedSkewResolventL2_linf",
+   "SpontaneousStochasticity.Resolvent.killedSkewResolventL2_twoViscosity"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Resolvent.Killed.BoundedCoefficient",
+   "SpontaneousStochasticity.Resolvent.Killed.BoundedCoefficient",
+   "SpontaneousStochasticity.Resolvent.Killed.BoundedCoefficient",
+   "SpontaneousStochasticity.Resolvent.Killed.BoundedCoefficient",
+   "SpontaneousStochasticity.Resolvent.Killed.BoundedCoefficient",
+   "SpontaneousStochasticity.Resolvent.Killed.BoundedCoefficient"
+  ]
+ },
+ {
+  "result": "Lemma 3.5",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.comparison"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Viscous"
+  ]
+ },
+ {
+  "result": "Lemma 3.6",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.cubeRegularity"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Viscous"
+  ]
+ },
+ {
+  "result": "Lemma 3.7",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.newtonianField"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Rates"
+  ]
+ },
+ {
+  "result": "Lemma 3.8",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.diffusivityScaling"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Rates"
+  ]
+ },
+ {
+  "result": "Lemma 3.9",
+  "theorems": [
+   "SpontaneousStochasticity.DefectTail.signed_cutoff_defect_tail"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.DefectTail.Enlarged"
+  ]
+ },
+ {
+  "result": "Proposition 3.10",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.cubeExits"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Operators"
+  ]
+ },
+ {
+  "result": "Proposition 3.11",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.cutoffRegularity"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Stationary"
+  ]
+ },
+ {
+  "result": "Lemma 4.1",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.fluxTest"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Stationary"
+  ]
+ },
+ {
+  "result": "Lemma 4.2",
+  "theorems": [
+   "SpontaneousStochasticity.Grad.shell_annealed_scalar_blocks",
+   "SpontaneousStochasticity.Grad.shell_annealed_upper_mixed_eq_zero",
+   "SpontaneousStochasticity.Grad.shell_annealed_scales_antitone",
+   "SpontaneousStochasticity.Deductions.Results.meanDefectResponse",
+   "SpontaneousStochasticity.Grad.shell_meanDefect_nonnegative_antitone",
+   "SpontaneousStochasticity.Grad.shell_meanDefect_translated",
+   "SpontaneousStochasticity.Grad.shell_meanDefect_adjoint",
+   "SpontaneousStochasticity.Grad.retainedCutoff_annealed_scalar_limits",
+   "SpontaneousStochasticity.Grad.shell_effectiveConductivity_limit",
+   "SpontaneousStochasticity.Deductions.Results.cutoffDefectLimit"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Grad.AnnealedScalars",
+   "SpontaneousStochasticity.Grad.MeanDefect",
+   "SpontaneousStochasticity.Grad.EffectiveConductivity",
+   "SpontaneousStochasticity.Deductions.Results.Stationary",
+   "SpontaneousStochasticity.Grad.MeanDefect",
+   "SpontaneousStochasticity.Grad.MeanDefect",
+   "SpontaneousStochasticity.Grad.MeanDefect",
+   "SpontaneousStochasticity.Grad.CutoffConductivity",
+   "SpontaneousStochasticity.Grad.EffectiveConductivity",
+   "SpontaneousStochasticity.Deductions.Results.Stationary"
+  ]
+ },
+ {
+  "result": "Proposition 4.3",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.stationaryGradients"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Stationary"
+  ]
+ },
+ {
+  "result": "Lemma 4.4",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.stationaryRiesz"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Lemma 4.5",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.shellMoments"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Lemma 4.6",
+  "theorems": [
+   "SpontaneousStochasticity.Tiling.tiling_part_i",
+   "SpontaneousStochasticity.Fixed.fixed_multiscale_defect_transpose",
+   "SpontaneousStochasticity.Tiling.tiling_part_ii",
+   "SpontaneousStochasticity.Tiling.tiling_part_iii",
+   "SpontaneousStochasticity.Composite.cutoff_defect_tiling"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Tiling.PartOne",
+   "SpontaneousStochasticity.Fixed.Depth",
+   "SpontaneousStochasticity.Tiling.IndexComparison",
+   "SpontaneousStochasticity.Tiling.Ellipticity",
+   "SpontaneousStochasticity.Composite.DefectTiling"
+  ]
+ },
+ {
+  "result": "Lemma 4.7",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.cutoffFields"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Proposition 4.8",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.defect"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Stationary"
+  ]
+ },
+ {
+  "result": "Lemma 4.9",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.affineExcess",
+   "SpontaneousStochasticity.Deductions.Results.affineDirichlet"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Stationary",
+   "SpontaneousStochasticity.Deductions.Results.Stationary"
+  ]
+ },
+ {
+  "result": "Proposition 4.10",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.fixedCutoffEnergy"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Stationary"
+  ]
+ },
+ {
+  "result": "Lemma 4.11",
+  "theorems": [
+   "SpontaneousStochasticity.Perturb.skewDivergenceStmt_holds"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Perturb.InterfaceProof"
+  ]
+ },
+ {
+  "result": "Lemma 4.12",
+  "theorems": [
+   "SpontaneousStochasticity.Radial.exists_radial_cutoff_comparison"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Radial.Comparison"
+  ]
+ },
+ {
+  "result": "Lemma 4.13",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.localRegularity"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Lemma 4.14",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.belowCutoffRegularity"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Lemma 4.15",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.mollifiedGradients"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Lemma 4.16",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.localPairing"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Proposition 5.1",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.addingBlock"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Lemma 5.2",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.localSums"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Proposition 5.3",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.pairingAcrossBlock"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Block"
+  ]
+ },
+ {
+  "result": "Lemma 7.1",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.killedScaling"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Operators"
+  ]
+ },
+ {
+  "result": "Lemma 7.2",
+  "theorems": [
+   "SpontaneousStochasticity.UniformRates.holderMoments"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.UniformRates.Dyadic.Moments"
+  ]
+ },
+ {
+  "result": "Proposition 7.3",
+  "theorems": [
+   "SpontaneousStochasticity.UniformRates.closedCubeRate"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.UniformRates.Estimates"
+  ]
+ },
+ {
+  "result": "Lemma 7.4",
+  "theorems": [
+   "SpontaneousStochasticity.Exitcont.ae_continuousAt_cube_exitTime_and_stop"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Exitcont.Continuity"
+  ]
+ },
+ {
+  "result": "Lemma 7.5",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.selectionOfLaws"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Viscous"
+  ]
+ },
+ {
+  "result": "Lemma 7.6",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.duality"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exits"
+  ]
+ },
+ {
+  "result": "Lemma 7.7",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.containment"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Viscous"
+  ]
+ },
+ {
+  "result": "Proposition 7.8",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.viscousLaws"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Viscous"
+  ]
+ },
+ {
+  "result": "Lemma 7.9",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.viscousPathLaw_translate",
+   "SpontaneousStochasticity.Deductions.Results.viscousPathLaw_dilate"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Operators",
+   "SpontaneousStochasticity.Deductions.Results.Operators"
+  ]
+ },
+ {
+  "result": "Proposition 7.10",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.thresholds"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Thresholds"
+  ]
+ },
+ {
+  "result": "Lemma 7.11",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.commonThresholds"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exits"
+  ]
+ },
+ {
+  "result": "Lemma 7.12",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.tightnessI",
+   "SpontaneousStochasticity.Deductions.Results.exitGrid"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exits",
+   "SpontaneousStochasticity.Deductions.Results.Exits"
+  ]
+ },
+ {
+  "result": "Lemma 7.13",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.exitGrid"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exits"
+  ]
+ },
+ {
+  "result": "Proposition 8.1",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.commonEvent"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exits"
+  ]
+ },
+ {
+  "result": "Proposition 8.2",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.limitCovarianceA",
+   "SpontaneousStochasticity.Deductions.Results.limitCovarianceB",
+   "SpontaneousStochasticity.Deductions.Results.limitCovarianceC"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Operators",
+   "SpontaneousStochasticity.Deductions.Results.Operators",
+   "SpontaneousStochasticity.Deductions.Results.Operators"
+  ]
+ },
+ {
+  "result": "Corollary 8.3",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.severalParticles"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Invariance"
+  ]
+ },
+ {
+  "result": "Lemma 8.4",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.dissInvariance",
+   "SpontaneousStochasticity.Deductions.Results.dissInvarianceIi"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Invariance",
+   "SpontaneousStochasticity.Deductions.Results.Invariance"
+  ]
+ },
+ {
+  "result": "Lemma 8.5",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.dissResolvent"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Invariance"
+  ]
+ },
+ {
+  "result": "Lemma 8.6",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.weightedEnergy"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Invariance"
+  ]
+ },
+ {
+  "result": "Lemma 9.1",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.heatComparison",
+   "SpontaneousStochasticity.Deductions.Results.pointwiseHeat"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.FixedTime",
+   "SpontaneousStochasticity.Deductions.Results.FixedTime"
+  ]
+ },
+ {
+  "result": "Lemma 9.2",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.greenInCubes"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exits"
+  ]
+ },
+ {
+  "result": "Lemma 9.3",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.diffusiveScales"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Thresholds"
+  ]
+ },
+ {
+  "result": "Lemma 9.4",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.thresholds"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Thresholds"
+  ]
+ },
+ {
+  "result": "Lemma 9.5",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.prescribedCrossing"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.FixedTime"
+  ]
+ },
+ {
+  "result": "Lemma 9.6",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.comparisonChain"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Exact.Comparison"
+  ]
+ },
+ {
+  "result": "Lemma 9.7",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.shellVelocity"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.FixedTime"
+  ]
+ },
+ {
+  "result": "Lemma 9.8",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.flipResponse"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.FixedTime"
+  ]
+ },
+ {
+  "result": "Lemma 10.1",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.cells"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Lemma 10.2",
+  "theorems": [
+   "SpontaneousStochasticity.Cellprob.cellCost_moments"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Cellprob.CostMoment"
+  ]
+ },
+ {
+  "result": "Lemma 10.3",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.killedSemigroup"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Lemma 10.4",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.loadsResiduals"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Proposition 10.5",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.relaxedEnergy"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Lemma 10.6",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.graphOnPaths"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Lemma 10.7",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.uniformSobolev"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Current"
+  ]
+ },
+ {
+  "result": "Lemma 10.8",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.commutator"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Commutator"
+  ]
+ },
+ {
+  "result": "Lemma 10.9",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.localDissipation"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Domain"
+  ]
+ },
+ {
+  "result": "Proposition 11.1",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.resolventDissipation"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Variance"
+  ]
+ },
+ {
+  "result": "Proposition 11.2",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.dissDilation"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Autocorrelation"
+  ]
+ },
+ {
+  "result": "Lemma 12.1",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.twoPointBalanceTranslated"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Yaglom"
+  ]
+ },
+ {
+  "result": "Theorem 12.2",
+  "theorems": [
+   "SpontaneousStochasticity.Yaglom.yaglomGlobal"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.Yaglom.YaglomGlobal"
+  ]
+ },
+ {
+  "result": "Theorem 12.3",
+  "theorems": [
+   "SpontaneousStochasticity.Yaglom.yaglomLocal"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.Yaglom.YaglomLocal"
+  ]
+ },
+ {
+  "result": "Proposition 12.5",
+  "theorems": [
+   "SpontaneousStochasticity.Yaglom.yaglomMass"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.Yaglom.YaglomMass"
+  ]
+ },
+ {
+  "result": "Lemma 12.6",
+  "theorems": [
+   "SpontaneousStochasticity.Deductions.Results.angularFlux"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Deductions.Results.Yaglom"
+  ]
+ },
+ {
+  "result": "Lemma A.1",
+  "theorems": [
+   "SpontaneousStochasticity.Gaussian.existsUnique_gaussianZeroShellLaw",
+   "SpontaneousStochasticity.Gaussian.isGaussianZeroShellLaw_gaussianZeroShellLaw",
+   "SpontaneousStochasticity.Gaussian.shellLaw_gaussianShellLaw"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Statements.Gaussian.ExistsUniqueGaussianZeroShellLaw",
+   "SpontaneousStochasticity.Statements.Gaussian.IsGaussianZeroShellLawGaussianZeroShellLaw",
+   "SpontaneousStochasticity.Statements.Gaussian.ShellLawGaussianShellLaw"
+  ]
+ },
+ {
+  "result": "Lemma A.2",
+  "theorems": [
+   "SpontaneousStochasticity.Classical.laplace_transform_uniqueness"
+  ],
+  "modules": [
+   "SpontaneousStochasticity.Classical.Laplace"
+  ]
+ }
+]

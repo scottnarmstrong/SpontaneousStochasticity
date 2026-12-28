@@ -1,0 +1,46 @@
+\begin{proof}[Proof of Lemma~\ref{l.yaglom.balance}]
+We prove the balance for a smooth stream, pass to the stream of the model by the uniqueness and the energy identity of Lemma~\ref{l.diss.resolvent}, and then let~$r\downarrow0$.
+
+Let~$\h\in C_c^\infty(\Rd;\Rskew)$, and let~$w=\theta^\nu_\h$. The current~$j=(\nu\Id-\h)\nabla w$ belongs to~$L^2(\Rd;\Rd)$, and~$-\nabla\cdot j=f-\lambda w$, by~\eqref{e.yaglom.scalar}.
+
+By~\eqref{e.yaglom.dictionary}, for functions in~$C_c^\infty(\Rd)$ the fields~$\mathbf Y$ and~$-4\mathbf F$ of Remark~\ref{r.yaglom.fluxes} have the same flux through the sphere of radius~$r$. Both fluxes are continuous on~$H^1(\Rd)$, because~$\h$ and~$\nabla\cdot\h$ are bounded, so they agree for~$w$, for which the flux of~$\mathbf Y$, divided by the area of the sphere, is~\eqref{e.yaglom.flux}. Since~$-\h\nabla w=j-\nu\nabla w$, this gives
+\begin{equation*}
+\mathsf Y^\nu_\h(r)=-4\fint_{\partial B_1}\int_{\Rd}(j\cdot e)\,\delta_{re}w\,dx\,d\sigma(e)+4\nu\fint_{\partial B_1}\bigl\langle e\cdot\nabla w,\delta_{re}w\bigr\rangle\,d\sigma(e)\,.
+\end{equation*}
+By~\eqref{e.yaglom.angular}, with~$s=1$, the constant window, and~$w$,~$j$ and~$f-\lambda w$ in place of~$W$,~$J$ and~$g$, the first mean is~$r/d$ times the mean of~$\langle f-\lambda w,w(\cdot+y)\rangle$ over~$y\in B_r$. Dividing by~$r$, we obtain~\eqref{e.yaglom.balance} for~$\mathsf Y^\nu_\h$ and~$\theta^\nu_\h$.
+
+Next, let~$\h_n$ be as in the statement, and let~$w_n=\theta^\nu_{\h_n}$. Testing the equation of~$w_n$ with~$w_n$ gives~$\lambda\|w_n\|_2^2+\nu\|\nabla w_n\|_2^2=\langle f,w_n\rangle$, since the antisymmetric part drops out, so the sequence is bounded in~$H^1(\Rd)$. Let~$\overline w$ be the weak limit of a subsequence. For~$\phi\in C_c^\infty(\Rd)$, the equation of~$w_n$ reads
+\begin{equation*}
+\lambda\langle w_n,\phi\rangle+\int_{\Rd}\nabla w_n\cdot(\nu\Id+\h_n)\nabla\phi\,dx=\langle f,\phi\rangle\,,
+\end{equation*}
+and~$(\nu\Id+\h_n)\nabla\phi\to(\nu\Id+\ktilde)\nabla\phi$ in~$L^2(\Rd;\Rd)$. So~$\overline w$ satisfies~\eqref{e.diss.weak.resolvent} for the stream~$-\k$, and~$\overline w=\theta^\nu$ by the uniqueness in Lemma~\ref{l.diss.resolvent}. Hence~$w_n\to\theta^\nu$ weakly in~$H^1(\Rd)$ and, by~\eqref{e.diss.resolvent.energy},
+\begin{equation*}
+\lambda\|w_n\|_2^2+\nu\|\nabla w_n\|_2^2=\langle f,w_n\rangle\longrightarrow\langle f,\theta^\nu\rangle=\lambda\|\theta^\nu\|_2^2+\nu\|\nabla\theta^\nu\|_2^2\,.
+\end{equation*}
+These are the squares of an equivalent Hilbert norm on~$H^1(\Rd)$, so~$w_n\to\theta^\nu$ in norm.
+
+The right side of~\eqref{e.yaglom.balance}, with a function~$u\in H^1(\Rd)$ in place of~$\theta^\nu$, is the sum of two bounded quadratic forms and a bounded linear form of~$u$, so it is continuous on~$H^1(\Rd)$. Hence the fluxes~$\mathsf Y^\nu_{\h_n}(r)$ converge, and their limit satisfies~\eqref{e.yaglom.balance}; in particular, it does not depend on the sequence. Sequences as in the statement exist: since~$\ktilde$ is continuous (Proposition~\ref{p.omega.reg}), we may mollify~$\eta_n\ktilde$ at the scale~$1/n$, where~$\eta_n\in C_c^\infty(B_{2n})$ is equal to one on~$B_n$.
+
+Finally, we fix~$\nu$ and let~$r\downarrow0$. The difference quotients~$r^{-1}\delta_{re}\theta^\nu$ are means of translates of~$e\cdot\nabla\theta^\nu$, so they converge to~$e\cdot\nabla\theta^\nu$ in~$L^2(\Rd)$, uniformly in~$e$. Since the mean of~$(e\cdot z)^2$ over the unit sphere is~$|z|^2/d$ for~$z\in\Rd$, the first term on the right of~\eqref{e.yaglom.balance} converges to~$(4/d)\,\nu\|\nabla\theta^\nu\|_2^2$. Translations are continuous in~$L^2(\Rd)$, so the second term converges to~$-(4/d)\langle f-\lambda\theta^\nu,\theta^\nu\rangle$, which is~$-(4/d)\,\nu\|\nabla\theta^\nu\|_2^2$ by~\eqref{e.diss.resolvent.energy}. So the two limits cancel.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.yaglom.global}]
+The function~$u^\nu$ of Section~\ref{ss.diss.stationary}, for the stream~$-\k$, is~$\theta^\nu$, and its limit~$u$ is~$\theta=(\lambda-L)^{-1}f$. By the proof of Proposition~\ref{p.resolvent.dissipation},~$\theta^\nu\to\theta$ in~$L^2(\Rd)$ as~$\nu\downarrow0$, and by~\eqref{e.diss.stationary} the dissipation~$\nu\|\nabla\theta^\nu\|_2^2$ converges to~$\langle f,\theta\rangle-\lambda\|\theta\|_2^2$, which is~$\mathscr D(\theta)$ because~$L\theta=\lambda\theta-f$.
+
+We pass to the limit in the two terms on the right of~\eqref{e.yaglom.balance}. By~\eqref{e.diss.resolvent.energy},~$\|\theta^\nu\|_2\leq\lambda^{-1}\|f\|_2$ and~$\nu\|\nabla\theta^\nu\|_2^2\leq(4\lambda)^{-1}\|f\|_2^2$. Since~$\|\delta_{re}\theta^\nu\|_2\leq2\|\theta^\nu\|_2$, the first term satisfies
+\begin{equation}
+\label{e.yaglom.diffusive}
+\frac{4\nu}r\,\biggl|\fint_{\partial B_1}\bigl\langle e\cdot\nabla\theta^\nu,\delta_{re}\theta^\nu\bigr\rangle\,d\sigma(e)\biggr|\leq\frac{8\nu}r\,\|\nabla\theta^\nu\|_2\|\theta^\nu\|_2\leq\frac{4\|f\|_2^2}{\lambda^{\nf32}}\,\frac{\sqrt\nu}r\,.
+\end{equation}
+Translations are isometries of~$L^2(\Rd)$, so the integrand of the second term differs from~$\langle f-\lambda\theta,\theta(\cdot+y)\rangle$ by at most~$3\|f\|_2\|\theta^\nu-\theta\|_2$, for every~$y$. Therefore, for every~$r>0$,
+\begin{equation*}
+\lim_{\nu\downarrow0}\frac{\mathsf Y^\nu(r)}r=-\frac4d\fint_{B_r}\bigl\langle f-\lambda\theta,\theta(\cdot+y)\bigr\rangle\,dy\,.
+\end{equation*}
+As~$r\downarrow0$, the right side tends to~$-(4/d)\langle f-\lambda\theta,\theta\rangle=-(4/d)\,\mathscr D(\theta)$, because translations are continuous in~$L^2(\Rd)$. This is~\eqref{e.yaglom.law}.
+
+Let now~$r_\nu\to0$ and~$r_\nu/\sqrt\nu\to\infty$. At~$r=r_\nu$, the first term tends to zero, by~\eqref{e.yaglom.diffusive}. In the second, the integrand differs from~$\langle f-\lambda\theta,\theta\rangle$ by at most
+\begin{equation*}
+3\|f\|_2\|\theta^\nu-\theta\|_2+2\|f\|_2\sup_{|y|\leq r_\nu}\|\delta_y\theta\|_2\,,
+\end{equation*}
+which tends to zero. So the quotient tends to~$-(4/d)\,\mathscr D(\theta)$.
+\end{proof}

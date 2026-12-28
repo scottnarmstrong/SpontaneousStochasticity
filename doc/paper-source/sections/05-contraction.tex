@@ -1,0 +1,494 @@
+\section{The contraction across a block of shells}
+\label{s.contraction}
+
+This section proves Proposition~\ref{p.contraction}. We add a block of~$h$ shells to the cutoff coefficient~$\a_m$ and follow the two quantities of Section~\ref{ss.ideas.toy} across it. Proposition~\ref{p.adding.shells} computes the diffusivity and its derivative in the viscosity above the block, and Proposition~\ref{p.local.block} bounds the local pairing above the block by the sensitivity below it.
+
+The mechanism is that of a constant medium. If a small stationary skew field~$s\h$ is added to the medium~$s\Id$, then to first order in~$\h$ the stationary gradient with slope~$e$ is~$e+\mathbf q$, where~$\mathbf q=-\RSZ(\h e)$, and the reversed field~$-s\h$ gives~$e-\mathbf q$. To second order, the energy of the gradient is~$1+\E[|\mathbf q|^2]$, and the pairing of the two gradients is
+\begin{equation*}
+\E\bigl[(e+\mathbf q)\cdot(e-\mathbf q)\bigr]=1-\E\bigl[|\mathbf q|^2\bigr]\,.
+\end{equation*}
+The diffusivity gains what the pairing loses. Below a block of shells the medium is not constant. The slopes of this computation become the stationary gradients of~$\a_m$ and~$\a_m^t$, whose pairing is~$\partial_\nu\shom_m$ by~\eqref{e.adjoint.form}, and the expansion is justified by the independence of the new shells from those below them: the conditional expectation given the shells up to~$m$ removes the first-order term of the gradient, and it turns the second-order term of the flux into a constant, which the projection~$\RSZ$ annihilates.
+
+Throughout this section,~$\nu>0$ is fixed,~$m<n$ are integers,~$h\coloneqq n-m$, and
+\begin{equation*}
+\h\coloneqq\shom_m^{-1}\k_{n,m}
+\end{equation*}
+is the block of new shells~\eqref{e.contraction.shells} in units of the diffusivity below it. We write~$\a_m^\pm\coloneqq\nu\Id\pm\k_m$ for~$\a_m$ and~$\a_m^t$, so that~$\a_n^\pm=\a_m^\pm\pm\shom_m\h$, and~$\|X\|_p\coloneqq\E[|X|^p]^{\nf1p}$ for a random variable~$X$ and~$p\geq1$. For a cube~$U$, let
+\begin{equation*}
+\mathsf H(U)\coloneqq\sum_{i=1}^23^{im}\|\nabla^i\h\|_{L^\infty(U)}\,.
+\end{equation*}
+The field~$\h$ is a function of the shells~$\bfj_k$ with~$m<k\leq n$, so it is independent of~$\mathcal F_{\leq m}$ (Lemma~\ref{l.shell.law}), and it has mean zero. By Lemma~\ref{l.shell.block.bounds}, if~$h\leq\gamma^{-1}$ and~$U$ is a cube of scale at most~$m+5$, then, for every~$p\geq1$,
+\begin{equation}
+\label{e.block.moments}
+\|\mathsf H(U)\|_p\leq C(p\gamma)^{\nf12}
+\end{equation}
+and
+\begin{equation}
+\label{e.block.sup}
+\bigl\|\,\|\h\|_{L^\infty(U)}\bigr\|_p\leq C(p\gamma h)^{\nf12}\,.
+\end{equation}
+The norm~$\mathsf Y_m$, the mollifier~$\zeta_m$ and the estimates for solutions at the scale~$m$ are those of Section~\ref{ss.fc.toolkit}; pairs at a scale and the partition of unity~$\chi_{m,y}$ are those of Section~\ref{ss.fc.pairing}.
+
+\subsection{The diffusivity and its derivative across a block}
+\label{ss.contraction.adding}
+
+A block of~$h\leq\gamma^{-\nf12}$ shells multiplies the diffusivity by~$1+\mu$ and its derivative in the viscosity by~$1-\mu$, where~$\mu$ is the mean square of the gradient part of the block.
+
+\begin{proposition}[Adding a block of shells]
+\label{p.adding.shells}
+There exists~$C(d,\cstar)<\infty$ such that, for every~$\nu>0$ and all integers~$m<n$ with~$h=n-m\leq\gamma^{-\nf12}$, the number
+\begin{equation}
+\label{e.adding.mu}
+\mu\coloneqq\E\bigl[|\RSZ(\h e)|^2\bigr]=\frac{\cstar\log3}{\shom_m^2}\sum_{m<k\leq n}3^{2\gamma k}\,,
+\end{equation}
+which is the same for every unit vector~$e$, satisfies
+\begin{equation}
+\label{e.adding.diffusivity}
+\bigl|\shom_n-(1+\mu)\shom_m\bigr|\leq C\gamma h^{\nf12}\,\shom_m
+\end{equation}
+and
+\begin{equation}
+\label{e.adding.derivative}
+\bigl|\nu\,\partial_\nu\shom_n-(1-\mu)\,\nu\,\partial_\nu\shom_m\bigr|\leq C\gamma h^{\nf12}\,\shom_m\,\varrho_m\,.
+\end{equation}
+\end{proposition}
+
+In~\eqref{e.adding.mu},~$\h e$ stands for the stationary field with the value~$\h(0)e$ at the origin. The fields~$\RSZ(\bfj_ke)$ are independent and have mean zero, by Lemma~\ref{l.stationary.riesz}\ref{i.sr.shell}, so the equality in~\eqref{e.adding.mu} follows from~\eqref{e.riesz.shell}. By Lemma~\ref{l.shom.scaling} and~$\gamma h\leq1$ we have~$\mu\leq40\gamma h$, and~$\mu\geq\nf14(\log3)\gamma h$ if~$m\geq\mact(\nu)$. So~$\mu$ is of the order~$\gamma h$ above the active scale, and the coefficient~$\gamma h^{\nf12}$ of the errors in~\eqref{e.adding.diffusivity} and~\eqref{e.adding.derivative} is smaller by the factor~$h^{-\nf12}$.
+
+\begin{proof}
+We expand the stationary gradients of~$\a_n^\pm$ around those of~$\a_m^\pm$ to first order in the new shells, with a remainder whose conditional expectation given~$\mathcal F_{\leq m}$ is of second order. The heart of the proof is Step~4, where this conditional expectation is taken.
+
+Fix a unit vector~$e$. For either sign and~$p\in\Rd$, let~$u_p^\pm\coloneqq u_p(\cdot;\a_m^\pm)$ and~$v^\pm\coloneqq u_e(\cdot;\a_n^\pm)$ be the stationary potentials, normalized to vanish at the origin, and let
+\begin{equation*}
+w^\pm\coloneqq v^\pm-u_e^\pm\,.
+\end{equation*}
+Every estimate in the proof is a moment bound, and the order of the moment decreases from step to step: it is 32 for the potentials, 24 for their mollified gradients, 16 for~$w^\pm$, 12 for its first-order expansion, 8 for the remainder, and 6 and 4 for the conditional expectation. This leaves room in H\"older's inequality for the multiplier~$\mathsf M_m(0)$ of Lemma~\ref{l.local.estimates}, which has 64 moments~\eqref{e.local.moments}, and for the variables~$\mathsf D_m(0)$,~$\mathsf H(\cu_{m+5})$ and~$\|\h\|_{L^\infty(\cu_{m+5})}$, which have moments of every order, bounded by~\eqref{e.local.defect},~\eqref{e.block.moments} and~\eqref{e.block.sup}. The constants~$C$ depend only on~$(d,\cstar)$.
+
+We start from Lemma~\ref{l.below.cutoff} at~$r=m$ and at~$r=n$, which gives, for~$|p|\leq1$,
+\begin{equation}
+\label{e.adding.initial}
+\bigl\|\mathsf Y_m(u_p^\pm,0;\cu_{m+5})\bigr\|_{32}+\bigl\|\mathsf Y_m(v^\pm,0;\cu_{m+5})\bigr\|_{32}\leq C\,.
+\end{equation}
+
+\emph{Step 1.} We show that~$w^\pm$ is of the order~$(\gamma h)^{\nf12}$: with the load~$\mathbf F^\pm\coloneqq\pm\shom_m\,v^\pm\,\nabla\cdot\h$,
+\begin{equation}
+\label{e.adding.w}
+\bigl\|\mathsf Y_m(w^\pm,\mathbf F^\pm;\cu_{m+3})\bigr\|_{16}\leq C(\gamma h)^{\nf12}\,.
+\end{equation}
+Since~$\a_n^\pm=\a_m^\pm\pm\shom_m\h$ and~$v^\pm(0)=0$, Lemma~\ref{l.skew.divergence} shows that~$v^\pm$ solves the equation of~$\a_m^\pm$ with the load~$\mathbf F^\pm$ in every cube. So does~$w^\pm$, because~$u_e^\pm$ is~$\a_m^\pm$-harmonic. By~\eqref{e.forcing.holder} on~$\cu_{m+5}$,
+\begin{equation}
+\label{e.adding.load}
+\shom_m^{-1}3^{(1-\beta)m}[\mathbf F^\pm]_{C^{0,1-\beta}(\cu_{m+5})}\leq C\,\mathsf H(\cu_{m+5})\,3^{-\beta m}[v^\pm]_{C^{0,1-\beta}(\cu_{m+5})}\,,
+\end{equation}
+and by~\eqref{e.adding.initial} the norm of order~$24$ of the right side is at most~$C\gamma^{\nf12}$.
+
+We next mollify the equations and project onto gradients, as in the proof of Lemma~\ref{l.mollified.gradient}. For a function~$g\in H^1(\cu_{m+1})$, let
+\begin{equation*}
+\mathbf J^\pm[g]\coloneqq\shom_m^{-1}\bigl(\zeta_m*((\a_m^\pm-\shom_m\Id)\nabla g)\bigr)(0)
+\end{equation*}
+and
+\begin{equation*}
+\mathbf C[g]\coloneqq\bigl(\zeta_m*(\h\nabla g)\bigr)(0)-\h(0)\nabla(\zeta_m*g)(0)\,.
+\end{equation*}
+The first is bounded by~\eqref{e.local.flux} if~$g$ solves the equation of~$\a_m^\pm$ with a load in~$\cu_{m+1}$, and the second by~\eqref{e.commutator}, which gives~$|\mathbf C[g]|\leq C\mathsf H(\cu_m)3^{-\beta m}[g]_{C^{0,1-\beta}(\cu_m)}$. The values at the origin of the mollified fluxes of~$v^\pm$ and of~$u_e^\pm$, divided by~$\shom_m$, are
+\begin{equation*}
+\shom_m^{-1}\bigl(\zeta_m*(\a_n^\pm\nabla v^\pm)\bigr)(0)=\nabla(\zeta_m*v^\pm)(0)+\mathbf J^\pm[v^\pm]\pm\bigl(\zeta_m*(\h\nabla v^\pm)\bigr)(0)
+\end{equation*}
+and
+\begin{equation*}
+\shom_m^{-1}\bigl(\zeta_m*(\a_m^\pm\nabla u_e^\pm)\bigr)(0)=\nabla(\zeta_m*u_e^\pm)(0)+\mathbf J^\pm[u_e^\pm]\,.
+\end{equation*}
+Both are stationary fields with divergence-free realizations. The first terms on the right are averages of shifts of the stationary gradients; so they are square integrable, and their difference~$\nabla(\zeta_m*w^\pm)(0)$ belongs to~$\Lpoto$. By~\eqref{e.local.flux},~\eqref{e.adding.initial} and~\eqref{e.adding.load}, the norms of order~$24$ of~$\mathbf J^\pm[v^\pm]$ and~$\mathbf J^\pm[u_e^\pm]$ are at most~$C\gamma^{\nf12}$. By~\eqref{e.mollified.holder} and~\eqref{e.commutator},
+\begin{equation*}
+\bigl|\bigl(\zeta_m*(\h\nabla v^\pm)\bigr)(0)\bigr|\leq C\bigl(\|\h\|_{L^\infty(\cu_m)}+\mathsf H(\cu_m)\bigr)3^{-\beta m}[v^\pm]_{C^{0,1-\beta}(\cu_m)}\,,
+\end{equation*}
+whose norm of order~$24$ is at most~$C(\gamma h)^{\nf12}$. So both mollified fluxes are square integrable, and by~\eqref{e.flux.adjoint} the projection~$\RSZ$ annihilates them. Subtracting, we obtain
+\begin{equation}
+\label{e.adding.identity}
+\nabla(\zeta_m*w^\pm)(0)=-\RSZ\Bigl(\mathbf J^\pm[w^\pm]\pm\bigl(\zeta_m*(\h\nabla v^\pm)\bigr)(0)\Bigr)
+\end{equation}
+and, by~\eqref{e.riesz.Lp} at~$p=24$,
+\begin{equation}
+\label{e.adding.w.mollified}
+\bigl\|\nabla(\zeta_m*w^\pm)(0)\bigr\|_{24}\leq C(\gamma h)^{\nf12}\,.
+\end{equation}
+By stationarity the same bound holds for~$\nabla(\zeta_m*w^\pm)(x)$ at every~$x$, hence for~$\|\nabla(\zeta_m*w^\pm)\|_{\L^2(\cu_{m+4})}$. We now apply~\eqref{e.local.gradient} with~$i=3$ and~$z=0$:
+\begin{multline*}
+\mathsf Y_m(w^\pm,\mathbf F^\pm;\cu_{m+3})\leq\mathsf M_m(0)\Bigl(\|\nabla(\zeta_m*w^\pm)\|_{\L^2(\cu_{m+4})}
+\\
++\mathsf D_m(0)\,\shom_m^{-\nf12}\|\nu^{\nf12}\nabla w^\pm\|_{\L^2(\cu_{m+5})}+\shom_m^{-1}3^{(1-\beta)m}[\mathbf F^\pm]_{C^{0,1-\beta}(\cu_{m+5})}\Bigr)\,.
+\end{multline*}
+The three terms in the parentheses have norms of order~$24$ at most~$C(\gamma h)^{\nf12}$,~$C\gamma^{\nf12}$ and~$C\gamma^{\nf12}$, by~\eqref{e.adding.w.mollified}, by~\eqref{e.adding.initial} and by~\eqref{e.adding.load}. Since~$\nf1{64}+\nf1{24}\leq\nf1{16}$, H\"older's inequality gives~\eqref{e.adding.w}.
+
+\emph{Step 2.} We identify the first-order term. Let~$\mathbf q^\pm\coloneqq\mp\RSZ(\h e)$. We show that
+\begin{equation}
+\label{e.adding.first}
+\bigl\|\nabla(\zeta_m*w^\pm)(0)-\mathbf q^\pm\bigr\|_{12}\leq C\gamma^{\nf12}\,.
+\end{equation}
+In~\eqref{e.adding.identity} we write
+\begin{equation*}
+\bigl(\zeta_m*(\h\nabla v^\pm)\bigr)(0)=\h(0)e+\h(0)\bigl(\nabla(\zeta_m*v^\pm)(0)-e\bigr)+\mathbf C[v^\pm]\,,
+\end{equation*}
+and obtain
+\begin{equation*}
+\nabla(\zeta_m*w^\pm)(0)-\mathbf q^\pm=-\RSZ\Bigl(\mathbf J^\pm[w^\pm]\pm\h(0)\bigl(\nabla(\zeta_m*v^\pm)(0)-e\bigr)\pm\mathbf C[v^\pm]\Bigr)\,.
+\end{equation*}
+We bound the three fields on the right in the norm of order~$12$. By~\eqref{e.local.flux} on~$\cu_{m+1}$,
+\begin{equation*}
+\bigl|\mathbf J^\pm[w^\pm]\bigr|\leq C\,\mathsf D_m(0)\,\shom_m^{-\nf12}\|\nu^{\nf12}\nabla w^\pm\|_{\L^2(\cu_{m+1})}+C\bigl(1+\mathsf D_m(0)^2\bigr)\shom_m^{-1}3^{(1-\beta)m}[\mathbf F^\pm]_{C^{0,1-\beta}(\cu_{m+1})}\,.
+\end{equation*}
+In the first term the two factors are of the orders~$\gamma^{\nf12}$ and~$(\gamma h)^{\nf12}$, by~\eqref{e.adding.w}, and the second term is of the order~$\gamma^{\nf12}$, by~\eqref{e.adding.load}. The second field is the product of~$\h(0)$ and of~$\nabla(\zeta_m*w^\pm)(0)+\nabla(\zeta_m*u_e^\pm)(0)-e$, which are both of the order~$(\gamma h)^{\nf12}$, by~\eqref{e.block.sup},~\eqref{e.adding.w.mollified} and Lemma~\ref{l.mollified.gradient}; and~$\gamma h\leq\gamma^{\nf12}$, because~$h\leq\gamma^{-\nf12}$. The third field is at most~$C\mathsf H(\cu_m)3^{-\beta m}[v^\pm]_{C^{0,1-\beta}(\cu_m)}$, which is of the order~$\gamma^{\nf12}$. Now~\eqref{e.riesz.Lp} at~$p=12$ gives~\eqref{e.adding.first}.
+
+We record three properties of~$\mathbf q^\pm$. By Lemma~\ref{l.stationary.riesz}\ref{i.sr.shell}, it is a function of the shells~$\bfj_k$ with~$m<k\leq n$; so it is independent of~$\mathcal F_{\leq m}$, it has mean zero, and~$\E[|\mathbf q^\pm|^2]=\mu$. By~\eqref{e.riesz.Lp} and~\eqref{e.block.sup},~$\|\mathbf q^\pm\|_{64}\leq C(\gamma h)^{\nf12}$. The projection commutes with the shifts, so the value at~$x$ of the realization of~$\mathbf q^\pm$, which we denote by~$\mathbf q^\pm(x)$, is the projection of the field with the value~$\mp\h(x)e$ at the origin. Since~$|\h(x)-\h(0)|\leq C\mathsf H(\cu_{m+5})$ for~$x\in\cu_{m+4}$, we get
+\begin{equation}
+\label{e.adding.q}
+\bigl\|\mathbf q^\pm(x)-\mathbf q^\pm(0)\bigr\|_{24}\leq C\gamma^{\nf12}\quad\text{for every }x\in\cu_{m+4}\,.
+\end{equation}
+
+\emph{Step 3.} We subtract from~$w^\pm$ the stationary potential of~$\a_m^\pm$ whose slope is the value of~$\mathbf q^\pm$ at the origin. For a random vector~$\mathbf p$, let~$u^\pm_{\mathbf p}\coloneqq\sum_{i=1}^d\mathbf p_iu^\pm_{e_i}$, and let
+\begin{equation*}
+r^\pm\coloneqq w^\pm-u^\pm_{\mathbf q^\pm(0)}\,.
+\end{equation*}
+We show that
+\begin{equation}
+\label{e.adding.remainder}
+\bigl\|\mathsf Y_m(r^\pm,\mathbf F^\pm;\cu_{m+3})\bigr\|_8\leq C\gamma^{\nf12}\,.
+\end{equation}
+For every sample, the function~$u^\pm_{\mathbf q^\pm(0)}$ is~$\a_m^\pm$-harmonic, so~$r^\pm$ solves the equation of~$\a_m^\pm$ with the load~$\mathbf F^\pm$. For~$x\in\cu_{m+4}$,
+\begin{multline*}
+\nabla(\zeta_m*r^\pm)(x)=\bigl(\nabla(\zeta_m*w^\pm)(x)-\mathbf q^\pm(x)\bigr)+\bigl(\mathbf q^\pm(x)-\mathbf q^\pm(0)\bigr)
+\\
+-\sum_{i=1}^d\mathbf q_i^\pm(0)\bigl(\nabla(\zeta_m*u^\pm_{e_i})(x)-e_i\bigr)\,.
+\end{multline*}
+The three terms have norms of order~$12$ at most~$C\gamma^{\nf12}$: the first by~\eqref{e.adding.first} and stationarity, the second by~\eqref{e.adding.q}, and the third by Lemma~\ref{l.mollified.gradient} and the bound on~$\|\mathbf q^\pm\|_{64}$. Hence the norm of order~$12$ of~$\|\nabla(\zeta_m*r^\pm)\|_{\L^2(\cu_{m+4})}$ is at most~$C\gamma^{\nf12}$.
+
+By~\eqref{e.adding.initial} and the bound on~$\|\mathbf q^\pm\|_{64}$, the energy~$\shom_m^{-\nf12}\|\nu^{\nf12}\nabla r^\pm\|_{\L^2(\cu_{m+5})}$ has a norm of order~$16$ at most~$C$. In~\eqref{e.local.gradient} the energy is multiplied by~$\mathsf D_m(0)$, so this bound of order one suffices: with~$i=3$ and~$z=0$, the three terms in the parentheses of~\eqref{e.local.gradient} for the pair~$(r^\pm,\mathbf F^\pm)$ have norms of order~$12$ at most~$C\gamma^{\nf12}$. Since~$\nf1{64}+\nf1{12}\leq\nf18$, this gives~\eqref{e.adding.remainder}.
+
+\emph{Step 4.} We take the conditional expectation given~$\mathcal F_{\leq m}$. By Lemma~\ref{l.shell.law}, the shells up to~$m$ and the shells above~$m$ are independent, so this conditional expectation is the integral over the shells above~$m$, with the shells up to~$m$ fixed. Since the potentials vanish at the origin,~\eqref{e.adding.initial} shows that~$w^\pm$ is square integrable with values in~$H^1(\cu_{m+5})$, and~$\mathbf F^\pm$ with values in the continuous fields on~$\overline\cu_{m+5}$. Let
+\begin{equation*}
+\overline w^\pm\coloneqq\E\bigl[w^\pm\,\big|\,\mathcal F_{\leq m}\bigr]
+\end{equation*}
+be this integral of~$w^\pm$ on~$\cu_{m+5}$, and define~$\overline{\mathbf F}^\pm$ from~$\mathbf F^\pm$ in the same way; the gradient of~$\overline w^\pm$ is the realization of~$\E[\nabla w^\pm\,|\,\mathcal F_{\leq m}]$. We show that~$\overline w^\pm$ solves the equation of~$\a_m^\pm$ with the load~$\overline{\mathbf F}^\pm$ in~$\cu_{m+5}$, and that
+\begin{equation}
+\label{e.adding.mean}
+\bigl\|\mathsf Y_m(\overline w^\pm,\overline{\mathbf F}^\pm;\cu_{m+1})\bigr\|_4\leq C\gamma h^{\nf12}\,.
+\end{equation}
+The coefficient~$\a_m^\pm$ is a function of the shells up to~$m$, so integrating the weak form of the equation of~$w^\pm$ over the shells above~$m$ gives the equation of~$\overline w^\pm$.
+
+The potentials~$u^\pm_{e_i}$ are~$\mathcal F_{\leq m}$-measurable, by Proposition~\ref{p.stationary.gradients}, while~$\mathbf q^\pm(0)$ and~$\nabla\cdot\h$ are functions of the shells above~$m$ with mean zero. Hence the conditional expectation of~$u^\pm_{\mathbf q^\pm(0)}$ vanishes, so that
+\begin{equation*}
+\overline w^\pm=\E\bigl[r^\pm\,\big|\,\mathcal F_{\leq m}\bigr]\,,
+\end{equation*}
+and the conditional expectation of~$\shom_mu_e^\pm\nabla\cdot\h$ vanishes, so that
+\begin{equation*}
+\overline{\mathbf F}^\pm=\pm\shom_m\,\E\bigl[w^\pm\,\nabla\cdot\h\,\big|\,\mathcal F_{\leq m}\bigr]\,.
+\end{equation*}
+Seminorms are convex, so Jensen's inequality for the conditional expectation and~\eqref{e.adding.remainder} give
+\begin{equation}
+\label{e.adding.mean.crude}
+\Bigl\|3^{-\beta m}[\overline w^\pm]_{C^{0,1-\beta}(\cu_{m+3})}+\shom_m^{-\nf12}\|\nu^{\nf12}\nabla\overline w^\pm\|_{\L^2(\cu_{m+3})}\Bigr\|_8\leq C\gamma^{\nf12}\,,
+\end{equation}
+while~\eqref{e.forcing.holder} on~$\cu_{m+3}$ and~\eqref{e.adding.w} give
+\begin{equation}
+\label{e.adding.mean.load}
+\Bigl\|\shom_m^{-1}3^{(1-\beta)m}[\overline{\mathbf F}^\pm]_{C^{0,1-\beta}(\cu_{m+3})}\Bigr\|_{12}\leq C\bigl\|\mathsf H(\cu_{m+3})\bigr\|_{48}\bigl\|\mathsf Y_m(w^\pm,\mathbf F^\pm;\cu_{m+3})\bigr\|_{16}\leq C\gamma h^{\nf12}\,.
+\end{equation}
+The load of the conditional expectation is thus of second order. The bound~\eqref{e.adding.mean.crude} is still of first order, and we improve it through the mollified gradient.
+
+We apply the conditional expectation to~\eqref{e.adding.identity}. It commutes with~$\RSZ$, by Lemma~\ref{l.stationary.riesz}\ref{i.sr.conditional}, since~$\mathcal F_{\leq m}$ is invariant under the shifts, and with the mollification; and~$\mathbf J^\pm[w^\pm]$ is a linear function of~$\nabla w^\pm$ with~$\mathcal F_{\leq m}$-measurable coefficients, so its conditional expectation is~$\mathbf J^\pm[\overline w^\pm]$. In the remaining term we write~$\nabla v^\pm=\nabla u_e^\pm+\nabla w^\pm$:
+\begin{equation*}
+\bigl(\zeta_m*(\h\nabla v^\pm)\bigr)(0)=\bigl(\zeta_m*(\h\nabla u_e^\pm)\bigr)(0)+\h(0)\mathbf q^\pm+\h(0)\bigl(\nabla(\zeta_m*w^\pm)(0)-\mathbf q^\pm\bigr)+\mathbf C[w^\pm]\,.
+\end{equation*}
+The conditional expectation of the first term on the right vanishes, because~$\h$ has mean zero and is independent of~$\mathcal F_{\leq m}$, and~$\nabla u_e^\pm$ is~$\mathcal F_{\leq m}$-measurable. The second term is the second-order term of the flux. It is of the same order as~$\mu$, but it is a function of the shells above~$m$: its conditional expectation is the constant vector~$\E[\h(0)\mathbf q^\pm]$, which changes the mean flux and which~$\RSZ$ annihilates. Therefore
+\begin{equation*}
+\nabla(\zeta_m*\overline w^\pm)(0)=-\RSZ\Bigl(\mathbf J^\pm[\overline w^\pm]\pm\E\Bigl[\h(0)\bigl(\nabla(\zeta_m*w^\pm)(0)-\mathbf q^\pm\bigr)+\mathbf C[w^\pm]\,\Big|\,\mathcal F_{\leq m}\Bigr]\Bigr)\,.
+\end{equation*}
+The three fields on the right are of second order. By~\eqref{e.block.sup} and~\eqref{e.adding.first}, the norm of order~$8$ of~$\h(0)(\nabla(\zeta_m*w^\pm)(0)-\mathbf q^\pm)$ is at most~$C(\gamma h)^{\nf12}\gamma^{\nf12}$. By~\eqref{e.commutator} and~\eqref{e.adding.w}, the norm of order~$12$ of~$\mathbf C[w^\pm]$ is at most~$C\gamma^{\nf12}(\gamma h)^{\nf12}$. By~\eqref{e.local.flux} on~$\cu_{m+1}$ for the pair~$(\overline w^\pm,\overline{\mathbf F}^\pm)$,
+\begin{equation*}
+\bigl|\mathbf J^\pm[\overline w^\pm]\bigr|\leq C\,\mathsf D_m(0)\,\shom_m^{-\nf12}\|\nu^{\nf12}\nabla\overline w^\pm\|_{\L^2(\cu_{m+1})}+C\bigl(1+\mathsf D_m(0)^2\bigr)\shom_m^{-1}3^{(1-\beta)m}[\overline{\mathbf F}^\pm]_{C^{0,1-\beta}(\cu_{m+1})}\,,
+\end{equation*}
+whose norm of order~$6$ is at most~$C\gamma+C\gamma h^{\nf12}$, by~\eqref{e.adding.mean.crude} and~\eqref{e.adding.mean.load}. The conditional expectation does not increase these norms, so~\eqref{e.riesz.Lp} at~$p=6$ gives
+\begin{equation*}
+\bigl\|\nabla(\zeta_m*\overline w^\pm)(0)\bigr\|_6\leq C\gamma h^{\nf12}\,,
+\end{equation*}
+and by stationarity the same holds at every point. Finally we apply~\eqref{e.local.gradient} with~$i=1$ and~$z=0$ to the pair~$(\overline w^\pm,\overline{\mathbf F}^\pm)$ in~$\cu_{m+3}$:
+\begin{multline*}
+\mathsf Y_m(\overline w^\pm,\overline{\mathbf F}^\pm;\cu_{m+1})\leq\mathsf M_m(0)\Bigl(\|\nabla(\zeta_m*\overline w^\pm)\|_{\L^2(\cu_{m+2})}
+\\
++\mathsf D_m(0)\,\shom_m^{-\nf12}\|\nu^{\nf12}\nabla\overline w^\pm\|_{\L^2(\cu_{m+3})}+\shom_m^{-1}3^{(1-\beta)m}[\overline{\mathbf F}^\pm]_{C^{0,1-\beta}(\cu_{m+3})}\Bigr)\,.
+\end{multline*}
+The terms in the parentheses have norms of order~$6$ at most~$C\gamma h^{\nf12}$,~$C\gamma$ and~$C\gamma h^{\nf12}$, and~$\nf1{64}+\nf16\leq\nf14$. This proves~\eqref{e.adding.mean}. Note that the local estimate is applied to the conditional expectation, which is itself a solution; applied to~$w^\pm$ it gives only~\eqref{e.adding.w}.
+
+\emph{Step 5.} We prove~\eqref{e.adding.derivative}. By~\eqref{e.shom.derivative},
+\begin{equation*}
+\partial_\nu\shom_n-\partial_\nu\shom_m=\E\bigl[\nabla u_e^+\cdot\nabla w^-\bigr]+\E\bigl[\nabla w^+\cdot\nabla u_e^-\bigr]+\E\bigl[\nabla w^+\cdot\nabla w^-\bigr]\,.
+\end{equation*}
+Let~$\phi\coloneqq3^d\chi_{m,0}$, which is supported in~$\cu_m$, has the mean one on~$\cu_m$ and satisfies~$\|\phi\|_{L^\infty}+3^m\|\nabla\phi\|_{L^\infty}\leq C(d)$. By stationarity, each of the three expectations is the expectation of the average over~$\cu_m$ of the product times~$\phi$. In the first, the potential~$u_e^+$ is~$\mathcal F_{\leq m}$-measurable, so we may replace~$w^-$ by~$\overline w^-$. The pair~$(u_e^+,0)$ is a forward pair at the scale~$m$ on~$\cu_{m+1}$ and~$(\overline w^-,\overline{\mathbf F}^-)$ is an adjoint pair, so~\eqref{e.pairing.scaling} gives
+\begin{multline*}
+\Bigl|\nu\,\E\bigl[\nabla u_e^+\cdot\nabla w^-\bigr]\Bigr|=\biggl|\E\biggl[\nu\fint_{\cu_m}\phi\,\nabla u_e^+\cdot\nabla\overline w^-\biggr]\biggr|
+\\
+\leq C\shom_m\,\E\Bigl[\Nhol_m(u_e^+,0;\cu_{m+1})\,\Nhol_m(\overline w^-,\overline{\mathbf F}^-;\cu_{m+1})\,\Thol_m(\cu_m)\Bigr]\,.
+\end{multline*}
+By H\"older's inequality with the exponents~$(32,4,4)$, and by~\eqref{e.adding.initial},~\eqref{e.adding.mean} and~\eqref{e.pairing.base}, the right side is at most~$C\gamma h^{\nf12}\shom_m\varrho_m$. The second expectation is bounded in the same way.
+
+In the third expectation we use Step~3. Since~$\mathbf q^-=-\mathbf q^+$, we have on~$\cu_{m+1}$
+\begin{equation*}
+\nabla w^+\cdot\nabla w^-=-\nabla u^+_{\mathbf q^+(0)}\cdot\nabla u^-_{\mathbf q^+(0)}+\nabla r^+\cdot\nabla w^-+\nabla u^+_{\mathbf q^+(0)}\cdot\nabla r^-\,.
+\end{equation*}
+The vector~$\mathbf q^+(0)$ is independent of~$\mathcal F_{\leq m}$ and the potentials~$u^\pm_{e_i}$ are~$\mathcal F_{\leq m}$-measurable. By stationarity and~\eqref{e.adjoint.form},
+\begin{equation*}
+\E\biggl[\fint_{\cu_m}\phi\,\nabla u^+_{\mathbf q^+(0)}\cdot\nabla u^-_{\mathbf q^+(0)}\biggr]=\sum_{i,j=1}^d\E\bigl[\mathbf q^+_i\mathbf q^+_j\bigr]\,\E\bigl[\nabla u^+_{e_i}\cdot\nabla u^-_{e_j}\bigr]=\mu\,\partial_\nu\shom_m\,.
+\end{equation*}
+This is the loss of the pairing. The other two products are bounded by~\eqref{e.pairing.scaling}. On~$\cu_{m+1}$, the norms~$\Nhol_m$ of the pairs~$(r^\pm,\mathbf F^\pm)$ are of the order~$\gamma^{\nf12}$ in~$L^8(\P)$, by~\eqref{e.adding.remainder}; those of~$(w^-,\mathbf F^-)$ and of~$(u^+_{\mathbf q^+(0)},0)$ are of the order~$(\gamma h)^{\nf12}$ in~$L^{16}(\P)$, by~\eqref{e.adding.w} and by~\eqref{e.adding.initial} with the bound on~$\|\mathbf q^+\|_{64}$. Since~$\Thol_m(\cu_m)$ belongs to~$L^4(\P)$, with the norm~$\varrho_m$, H\"older's inequality gives
+\begin{equation*}
+\biggl|\E\biggl[\nu\fint_{\cu_m}\phi\,\bigl(\nabla r^+\cdot\nabla w^-+\nabla u^+_{\mathbf q^+(0)}\cdot\nabla r^-\bigr)\biggr]\biggr|\leq C\gamma^{\nf12}(\gamma h)^{\nf12}\,\shom_m\,\varrho_m\,.
+\end{equation*}
+Collecting the terms and multiplying by~$\nu$ gives~\eqref{e.adding.derivative}.
+
+\emph{Step 6.} We prove~\eqref{e.adding.diffusivity}. By~\eqref{e.sg.energy},
+\begin{equation*}
+\shom_n-\shom_m=2\nu\,\E\bigl[\nabla u_e^+\cdot\nabla w^+\bigr]+\nu\,\E\bigl[|\nabla w^+|^2\bigr]\,.
+\end{equation*}
+We argue as in Step~5, with the Cauchy--Schwarz inequality in place of~\eqref{e.pairing.scaling}; the energies on~$\cu_m$ are bounded by the norms~$\mathsf Y_m$ on~$\cu_{m+1}$. The first term on the right equals~$2\,\E[\nu\fint_{\cu_m}\phi\,\nabla u_e^+\cdot\nabla\overline w^+]$, which is at most~$C\gamma h^{\nf12}\shom_m$ in absolute value, by~\eqref{e.adding.initial} and~\eqref{e.adding.mean}. In the second term we write
+\begin{equation*}
+|\nabla w^+|^2=\bigl|\nabla u^+_{\mathbf q^+(0)}\bigr|^2+2\nabla u^+_{\mathbf q^+(0)}\cdot\nabla r^++|\nabla r^+|^2\,.
+\end{equation*}
+By independence, stationarity and~\eqref{e.forward.form}, the first term on the right contributes~$\E[|\mathbf q^+|^2]\shom_m=\mu\shom_m$: this is the gain of the diffusivity. By~\eqref{e.adding.remainder} and~\eqref{e.adding.initial}, the other two terms contribute at most
+\begin{equation*}
+C\shom_m\bigl((\gamma h)^{\nf12}\gamma^{\nf12}+\gamma\bigr)\leq C\gamma h^{\nf12}\,\shom_m\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{The local pairing across a block}
+\label{ss.contraction.local}
+
+We bound the local pairing above a block by the sensitivity below it, plus a quarter of the local pairing below it. A pair at the scale~$m+h$ is, on each cube of scale~$m$, a pair at the scale~$m$ whose load contains the new shells. So the local pairing at the scale~$m+h$ is at most a constant times an average of the local pairings on the cubes of scale~$m$; this alone loses a constant. The gain comes from the mean. On a group of neighbouring cubes of scale~$m$, the pair is close to a pair of solutions with affine data whose slopes are the same in every cube of the group, and the average over the group of the pairings of such solutions is close to its expectation, which is the sensitivity. The next lemma bounds the fluctuations of such averages.
+
+\begin{lemma}[Sums of local random variables]
+\label{l.fourth.moment}
+There exists~$C(d)<\infty$ such that, for every~$m\in\Z$, every finite set~$S\subseteq3^{m-1}\Zd$, every~$p\in\{2,4\}$ and all random variables~$Y_y\in L^p(\P)$,~$y\in S$, such that~$Y_y$ is measurable with respect to~$\mathcal F_{\leq m}(y+\cu_{m+2})$,
+\begin{equation}
+\label{e.fourth.moment}
+\Bigl\|\sum_{y\in S}\bigl(Y_y-\E[Y_y]\bigr)\Bigr\|_p\leq C|S|^{\nf12}\max_{y\in S}\|Y_y\|_p\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let~$Z_1,\ldots,Z_N$ be independent random variables with mean zero and~$\|Z_i\|_p\leq1$. The variance of their sum is at most~$N$. For~$p=4$ we expand the fourth power of the sum: a product in which some index occurs exactly once has mean zero, so only the~$N$ fourth powers and the~$3N(N-1)$ products~$Z_i^2Z_j^2$ with~$i\neq j$ remain, and each has mean at most one. Hence~$\|Z_1+\dots+Z_N\|_p\leq3^{\nf14}N^{\nf12}$ for both values of~$p$.
+
+Let~$j(d)$ be the least integer with~$3^j\geq9+\sqrt d$. If~$y$ and~$y'$ are distinct points of~$S$ with~$y-y'\in3^{m+j}\Zd$, then the cubes~$y+\cu_{m+2}$ and~$y'+\cu_{m+2}$ are at distance at least~$3^{m+j}-3^{m+2}\geq\sqrt d\,3^m$. By Lemma~\ref{l.shell.law}, the variables~$Y_y$ with~$y$ in one residue class of~$3^{m-1}\Zd$ modulo~$3^{m+j}\Zd$ are therefore independent. There are~$3^{d(j+1)}$ classes, and~$\|Y_y-\E[Y_y]\|_p\leq2\|Y_y\|_p$. We apply the first paragraph in each class and sum over the classes with the Cauchy--Schwarz inequality. This gives~\eqref{e.fourth.moment} with~$C=3\cdot3^{d(j+1)/2}$.
+\end{proof}
+
+\begin{proposition}[The local pairing across a block]
+\label{p.local.block}
+There exist a constant~$A(d,\cstar)\in[1,\infty)$ and an integer~$h_0(d,\cstar)\geq1$ such that, for every~$\nu>0$,~$m\in\Z$ and every integer~$h$ with~$h_0\leq h\leq\gamma^{-\nf12}$,
+\begin{equation}
+\label{e.local.block}
+\varrho_{m+h}\leq A\,\vartheta_m+\tfrac14\varrho_m\,.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let~$n=m+h$. We first bound the expectation of~$\Thol_n(\cu_n)$ by a constant times~$\vartheta_m$ plus a small multiple of~$\varrho_m$ (Steps~1 to~4), and then pass from the expectation to the fourth moment (Step~5). The heart of the proof is Step~3, where a pair at the scale~$n$ is replaced, on a group of cubes of scale~$m$, by solutions with affine data.
+
+The proof has two integer parameters~$k,l\geq2$, which are chosen in Step~5 and depend only on~$(d,\cstar)$, and we assume that~$h\geq k+l+2$. Constants~$C$ depend only on~$(d,\cstar)$, and constants~$C'$ on~$(d,\cstar,k,l)$. For a cube~$U$ we write
+\begin{equation*}
+\mathcal E(U)\coloneqq\mathcal E_{\nf1{32},\infty,2}(U;\a_m,\shom_m)
+\end{equation*}
+and~$\mathsf Z(U)\coloneqq\mathsf Z_{\nf14}(U;\a_m,\shom_m)$; neither changes if~$\a_m$ is transposed.
+
+Let~$U$ be a cube of scale~$m+i$ with~$i\in\N_0$. By Lemma~\ref{l.cutoff.fields} and the monotonicity of~$\mathsf Z_s$ in~$s$, we have~$\|\mathsf Z(U)\|_p\leq C3^{di}p^4$ and~$\|\mathcal E(U)\|_p\leq C3^{di}p^2\gamma^{\nf12}$ for every~$p\geq1$. If~$i\geq5$, then~$U$ is a union of~$3^{d(i-5)}$ cubes of scale~$m+5$, so~\eqref{e.block.moments} gives~$\|\mathsf H(U)\|_p\leq C3^{di}(p\gamma)^{\nf12}$.
+
+Fix a forward pair~$(f,\mathbf F)$ and an adjoint pair~$(g,\mathbf G)$ at the scale~$n$ on~$\cu_{n+1}$, whose norms~$\Nhol_n$ on~$\cu_{n+1}$ are at most one, and a function~$\phi\in C^1_c(\cu_n)$ with~$\|\phi\|_{L^\infty}+3^n\|\nabla\phi\|_{L^\infty}\leq1$. The estimates below hold almost surely for all such data at once, and the random variables on their right sides do not depend on the data.
+
+Let~$U\subseteq\cu_{n+1}$ be a cube of scale~$m+i$,~$i\in\N_0$, with centre~$x_U$. By Lemma~\ref{l.skew.divergence}, in~$U$ the function~$f$ solves the equation of~$\a_m$ with the load
+\begin{equation*}
+\mathbf F_U\coloneqq\mathbf F+\shom_m\bigl(f-f(x_U)\bigr)\nabla\cdot\h\,,
+\end{equation*}
+and~$g$ solves the equation of~$\a_m^t$ with the load~$\mathbf G_U\coloneqq\mathbf G-\shom_m(g-g(x_U))\nabla\cdot\h$. We have~$\beta h\leq C_{\mathrm{reg}}$, because~$h\leq\gamma^{-\nf12}$, and~$\shom_n\leq6\shom_m$, by~\eqref{e.shom.ratio}. The normalization at the scale~$n$ therefore gives~$3^{-\beta m}[f]_{C^{0,1-\beta}(U)}\leq3^{\beta h}\leq C$ and~$\shom_m^{-1}3^{(1-\beta)m}[\mathbf F]_{C^{0,1-\beta}(U)}\leq6\cdot3^{-(1-\beta)h}\leq6\cdot3^{-h/2}$. With~\eqref{e.forcing.holder} we get
+\begin{equation}
+\label{e.block.top}
+\shom_m^{-1}3^{(1-\beta)m}[\mathbf F_U]_{C^{0,1-\beta}(U)}\leq C\bigl(3^{-\frac h2}+3^i\mathsf H(U)\bigr)\,,
+\end{equation}
+and the same bounds hold for~$g$ and~$\mathbf G_U$. In particular, on every cube~$U=y+\cu_{m+1}\subseteq\cu_{n+1}$, the pair~$(f,\mathbf F_U)$ is a forward pair and~$(g,\mathbf G_U)$ is an adjoint pair at the scale~$m$, with
+\begin{equation}
+\label{e.block.pairs}
+\Nhol_m(f,\mathbf F_U;U)+\Nhol_m(g,\mathbf G_U;U)\leq C\bigl(1+\mathsf H(U)\bigr)\,.
+\end{equation}
+
+\emph{Step 1.} We localize to the cubes of scale~$m$, in groups. For~$x\in3^{m+k}\Zd$, the \emph{group}
+\begin{equation*}
+G_x\coloneqq3^{m-1}\Zd\cap(x+\cu_{m+k})
+\end{equation*}
+has~$3^{d(k+1)}$ points. Let~$S'$ be the set of the~$x\in3^{m+k}\Zd$ whose group contains a point~$y$ such that~$y+\nf23\cu_m$ meets~$\cu_n$, and let~$S$ be the union of the groups~$G_x$,~$x\in S'$. Then~$|S'|\leq3^{d(h-k+1)}$, hence~$|S|\leq3^{d(h+2)}$, and~$x+\cu_{m+k+l+1}\subseteq\cu_{n+1}$ for every~$x\in S'$, because~$h\geq k+l+2$.
+
+The functions~$\chi_{m,y}$,~$y\in3^{m-1}\Zd$, sum to one, and those with~$y\notin S$ vanish on the support of~$\phi$. Hence
+\begin{equation}
+\label{e.block.partition}
+\nu\fint_{\cu_n}\phi\,\nabla f\cdot\nabla g=3^{-dh}\sum_{y\in S}\nu\fint_{y+\cu_m}\phi\chi_{m,y}\,\nabla f\cdot\nabla g\,.
+\end{equation}
+The function~$\phi\chi_{m,y}\in C^1_c(y+\cu_m)$ satisfies~$\|\phi\chi_{m,y}\|_{L^\infty}+3^m\|\nabla(\phi\chi_{m,y})\|_{L^\infty}\leq C(d)$. By~\eqref{e.pairing.scaling} at the scale~$m$ and~\eqref{e.block.pairs}, the term of~$y$ in the sum is at most~$C\shom_m(1+\mathsf H(y+\cu_{m+1}))^2\Thol_m(y+\cu_m)$ in absolute value. Since~$\shom_m\leq2\shom_n$, taking the supremum over the data gives
+\begin{equation}
+\label{e.block.crude}
+\Thol_n(\cu_n)\leq C3^{-dh}\sum_{y\in S}\bigl(1+\mathsf H(y+\cu_{m+1})\bigr)^2\,\Thol_m(y+\cu_m)\,.
+\end{equation}
+This bound has no gain; it is used in Step~5.
+
+\emph{Step 2.} We compute the mean of the pairing of two solutions with affine data. For~$y,p\in\Rd$, let~$u^\pm_{y,p}\coloneqq u_{y+\cu_{m+2},p}(\cdot;\a_m^\pm)$ be the~$\a_m^\pm$-harmonic function in~$y+\cu_{m+2}$ with the boundary values~$\ell_p$. It is linear in~$p$, so
+\begin{equation*}
+p\cdot\mathbf M_yp'\coloneqq\frac\nu{\shom_m}\fint_{y+\cu_m}\chi_{m,y}\,\nabla u^+_{y,p}\cdot\nabla u^-_{y,p'}
+\end{equation*}
+defines a random matrix~$\mathbf M_y$, which is measurable with respect to~$\mathcal F_{\leq m}(y+\cu_{m+2})$ and satisfies~$\mathbf M_y=\mathbf M_0\circ\tau_y$. We show that, for every finite set~$G\subseteq3^{m-1}\Zd$,
+\begin{equation}
+\label{e.block.matrix}
+\E\biggl[\Bigl|\sum_{y\in G}\mathbf M_y\Bigr|\biggr]\leq3^{-d}|G|\,\vartheta_m+C\bigl(\gamma^{\nf12}|G|+|G|^{\nf12}\bigr)\varrho_m\,.
+\end{equation}
+By~\eqref{e.local.osc} with zero load and~\eqref{e.dirichlet.corrector}, for~$|p|\leq1$,
+\begin{equation}
+\label{e.block.dirichlet}
+\Nhol_m(u^\pm_{y,p},0;y+\cu_{m+1})\leq C\,\mathsf M_m(y)\bigl(1+\mathcal E(y+\cu_{m+2})\bigr)^2\,.
+\end{equation}
+So~\eqref{e.pairing.scaling} gives~$|\mathbf M_y|\leq C\mathsf M_m(y)^2(1+\mathcal E(y+\cu_{m+2}))^4\Thol_m(y+\cu_m)$, and~$\|\mathbf M_y\|_2\leq C\varrho_m$ by H\"older's inequality. Lemma~\ref{l.fourth.moment} at~$p=2$, applied to the entries, then gives
+\begin{equation*}
+\Bigl\|\sum_{y\in G}\bigl(\mathbf M_y-\E[\mathbf M_y]\bigr)\Bigr\|_2\leq C|G|^{\nf12}\varrho_m\,.
+\end{equation*}
+Since~$\E[\mathbf M_y]=\E[\mathbf M_0]$, it remains to show that
+\begin{equation}
+\label{e.block.matrix.mean}
+\biggl|\E[\mathbf M_0]-3^{-d}\,\frac{\nu\,\partial_\nu\shom_m}{\shom_m}\,\Id\biggr|\leq C\gamma^{\nf12}\varrho_m\,.
+\end{equation}
+Let~$u_p^\pm=u_p(\cdot;\a_m^\pm)$ be the stationary potentials. The function~$\chi_{m,0}$ has the mean~$3^{-d}$ on~$\cu_m$, so stationarity and~\eqref{e.adjoint.form} give
+\begin{equation*}
+\frac\nu{\shom_m}\,\E\biggl[\fint_{\cu_m}\chi_{m,0}\,\nabla u_p^+\cdot\nabla u_{p'}^-\biggr]=3^{-d}\,\frac{\nu\,\partial_\nu\shom_m}{\shom_m}\,p\cdot p'\,.
+\end{equation*}
+The differences~$d_p^\pm\coloneqq u_p^\pm-u^\pm_{0,p}$ are~$\a_m^\pm$-harmonic in~$\cu_{m+2}$, and
+\begin{equation*}
+\nabla u_p^+\cdot\nabla u_{p'}^--\nabla u^+_{0,p}\cdot\nabla u^-_{0,p'}=\nabla d_p^+\cdot\nabla u_{p'}^-+\nabla u^+_{0,p}\cdot\nabla d_{p'}^-\,.
+\end{equation*}
+We claim that, for~$|p|\leq1$,
+\begin{equation}
+\label{e.block.osc}
+\Bigl\|3^{-m}\bigl\|d_p^\pm-(d_p^\pm)_{\cu_{m+2}}\bigr\|_{\L^2(\cu_{m+2})}\Bigr\|_{16}\leq C\gamma^{\nf12}\,.
+\end{equation}
+Then~\eqref{e.local.osc} bounds~$\Nhol_m(d_p^\pm,0;\cu_{m+1})$ by~$\mathsf M_m(0)$ times a variable of the order~$\gamma^{\nf12}$ in~$L^{16}(\P)$, and~\eqref{e.pairing.scaling}, with~\eqref{e.below.cutoff} for~$u_{p'}^-$ and~\eqref{e.block.dirichlet} for~$u^+_{0,p}$, gives~\eqref{e.block.matrix.mean} by H\"older's inequality. To prove~\eqref{e.block.osc}, we write~$d_p^\pm$ as the sum of~$u_p^\pm-\zeta_m*u_p^\pm$, of~$\zeta_m*u_p^\pm-\ell_p$ and of~$\ell_p-u^\pm_{0,p}$. For the first, Lemma~\ref{l.radial.comparison}\ref{i.radial.osc} with zero load gives
+\begin{equation*}
+3^{-m}\|u_p^\pm-\zeta_m*u_p^\pm\|_{\L^2(\cu_{m+2})}\leq C\,\mathcal E(\cu_{m+3})\,\shom_m^{-\nf12}\|\nu^{\nf12}\nabla u_p^\pm\|_{\L^2(\cu_{m+3})}\,.
+\end{equation*}
+For the second, the Poincar\'e inequality bounds the oscillation by~$C\|\nabla(\zeta_m*u_p^\pm)-p\|_{\L^2(\cu_{m+2})}$, whose norm of order~$24$ is at most~$C\gamma^{\nf12}$ by~\eqref{e.mollified.gradient} and stationarity. The third is bounded by~\eqref{e.dirichlet.corrector}. With~\eqref{e.below.cutoff} and the moments of~$\mathcal E$, this gives~\eqref{e.block.osc}.
+
+\emph{Step 3.} Fix~$x\in S'$, and let~$Q\coloneqq x+\cu_{m+k+l}$ and~$Q'\coloneqq x+\cu_{m+k+l+1}$. We show that there are vectors~$p,p'\in\Rd$ with~$|p|+|p'|\leq C$, which depend on the data, and a random variable~$\mathsf E_x\geq0$, which does not, such that~$\|\mathsf E_x\|_8\leq C'(\gamma^{\nf12}+3^{-h/2})$ and, for every~$y\in G_x$, with~$U\coloneqq y+\cu_{m+2}$,
+\begin{equation}
+\label{e.block.affine}
+\mathsf Y_m\bigl(f-u^+_{y,p},\mathbf F_U;y+\cu_{m+1}\bigr)+\mathsf Y_m\bigl(g-u^-_{y,p'},\mathbf G_U;y+\cu_{m+1}\bigr)\leq\mathsf M_m(y)\bigl(C3^{-l}+\mathsf E_x\bigr)\,.
+\end{equation}
+We give the argument for~$f$. Let~$v_0$ be the harmonic function in~$Q$ with~$v_0=f$ on~$\partial Q$, and let~$p\coloneqq\nabla v_0(x)$.
+
+We first compare~$f$ with~$v_0$, in the normalization of the scale~$m+k+l$. By~\eqref{e.block.top} at~$i=k+l+1$, the load satisfies
+\begin{equation*}
+\Lambda\coloneqq\shom_m^{-1}3^{(1-\beta)(m+k+l)}[\mathbf F_{Q'}]_{C^{0,1-\beta}(Q')}\leq C'\bigl(3^{-\frac h2}+\mathsf H(Q')\bigr)\,.
+\end{equation*}
+The oscillation~$3^{-(m+k+l)}\|f-(f)_{Q'}\|_{\L^2(Q')}$ is at most~$C3^{-\beta(m+k+l)}[f]_{C^{0,1-\beta}(Q')}\leq C$, so the Caccioppoli inequality~\eqref{e.cutoff.caccioppoli} at~$j=m+k+l$ gives
+\begin{equation*}
+\shom_m^{-\nf12}\|\nu^{\nf12}\nabla f\|_{\L^2(Q)}\leq C\,\mathsf Z(Q')^2\,(1+\Lambda)\,.
+\end{equation*}
+Let~$v\in f+H^1_0(Q)$ solve~$-\shom_m\Delta v=\nabla\cdot\mathbf F_{Q'}$. By~\eqref{e.radial.basic} and~\eqref{e.holder.fractional},
+\begin{equation*}
+3^{-(m+k+l)}\|f-v\|_{\L^2(Q)}\leq C\,\mathcal E(Q)\,\mathsf Z(Q')^2\,(1+\Lambda)+C\bigl(1+\mathcal E(Q)^2\bigr)\Lambda\,.
+\end{equation*}
+The difference~$v-v_0\in H^1_0(Q)$ solves~$-\shom_m\Delta(v-v_0)=\nabla\cdot(\mathbf F_{Q'}-\mathbf F_{Q'}(x))$, so the energy estimate and the Poincar\'e inequality give~$3^{-(m+k+l)}\|v-v_0\|_{\L^2(Q)}\leq C\Lambda$. Altogether,
+\begin{equation}
+\label{e.block.harmonic}
+3^{-(m+k+l)}\|f-v_0\|_{\L^2(Q)}\leq C\,\mathcal E(Q)\,\mathsf Z(Q')^2\,(1+\Lambda)+C\bigl(1+\mathcal E(Q)^2\bigr)\Lambda\,.
+\end{equation}
+
+Next,~$v_0$ is nearly affine on the group. By the maximum principle, the oscillation of~$v_0$ in~$Q$ is at most that of~$f$ on~$\partial Q$, which is at most~$C3^{m+k+l}$. The interior estimates for harmonic functions therefore give
+\begin{equation*}
+|\nabla v_0|+3^{m+k+l}\,|\nabla^2v_0|\leq C\quad\text{in }x+\cu_{m+k+l-1}\,,
+\end{equation*}
+with constants which do not depend on~$k$ and~$l$. In particular~$|p|\leq C$. Let~$y\in G_x$. Since~$k,l\geq2$, the cube~$U=y+\cu_{m+2}$ lies in~$x+\cu_{m+k+l-1}$, and~$|y-x|\leq\sqrt d\,3^{m+k}$. Hence~$|\nabla v_0(y)-p|\leq C3^{-l}$, and Taylor's formula at~$y$ gives
+\begin{equation}
+\label{e.block.taylor}
+\bigl|v_0(z)-v_0(y)-p\cdot(z-y)\bigr|\leq C3^{m-l}\quad\text{for every }z\in U\,.
+\end{equation}
+
+Finally we apply~\eqref{e.local.osc} to~$f-u^+_{y,p}$, which solves the equation of~$\a_m$ with the load~$\mathbf F_U$ in~$U$. Up to an additive constant, this function is the sum of~$f-v_0$, of the function in~\eqref{e.block.taylor} and of~$\ell_p-u^+_{y,p}$. By~\eqref{e.block.harmonic},~\eqref{e.block.taylor} and~\eqref{e.dirichlet.corrector}, its oscillation satisfies
+\begin{multline*}
+3^{-m}\bigl\|f-u^+_{y,p}-(f-u^+_{y,p})_U\bigr\|_{\L^2(U)}\leq C'\Bigl(\mathcal E(Q)\,\mathsf Z(Q')^2\,(1+\Lambda)+\bigl(1+\mathcal E(Q)^2\bigr)\Lambda\Bigr)
+\\
++C3^{-l}+C\,\mathcal E(U)\bigl(1+\mathcal E(U)\bigr)\,,
+\end{multline*}
+where the constant~$C'$ accounts for the ratios of the volumes and of the scales of~$Q$ and~$U$. The load~$\mathbf F_U$ is bounded by~\eqref{e.block.top} at~$i=2$, and~$\Lambda$ by~$C'(3^{-h/2}+\mathsf H(Q'))$, which does not depend on the data. Since~$\mathsf Z\geq1$, the bound~\eqref{e.block.affine} therefore holds for~$f$ with
+\begin{equation*}
+\mathsf E_x\coloneqq C'\bigl(1+\mathcal E(Q)\bigr)^2\,\mathsf Z(Q')^2\,\Bigl(\mathcal E(Q)+3^{-\frac h2}+\mathsf H(Q')\Bigr)+C\max_{y\in G_x}\mathcal E(y+\cu_{m+2})\bigl(1+\mathcal E(y+\cu_{m+2})\bigr)\,.
+\end{equation*}
+The same variable serves for~$g$, and the bound on~$\|\mathsf E_x\|_8$ follows from the moments of~$\mathcal E$,~$\mathsf Z$ and~$\mathsf H$.
+
+\emph{Step 4.} We show that
+\begin{equation}
+\label{e.block.first}
+\E\bigl[\Thol_n(\cu_n)\bigr]\leq C\vartheta_m+\Bigl(C\bigl(3^{-\frac{dk}2}+3^{-l}\bigr)+C'\bigl(\gamma^{\nf12}+3^{-\frac h2}\bigr)\Bigr)\varrho_m\,.
+\end{equation}
+Let~$x\in S'$ and~$y\in G_x$, and let~$p$ and~$p'$ be as in Step~3. We freeze the test function at~$x$: the function~$(\phi-\phi(x))\chi_{m,y}$ and~$3^m$ times its gradient are bounded by~$C3^{k-h}$, because~$|\nabla\phi|\leq3^{-n}$ and the points of the support of~$\chi_{m,y}$ are at distance at most~$C3^{m+k}$ from~$x$. We also write
+\begin{equation*}
+\nabla f\cdot\nabla g=\nabla u^+_{y,p}\cdot\nabla u^-_{y,p'}+\nabla\bigl(f-u^+_{y,p}\bigr)\cdot\nabla g+\nabla u^+_{y,p}\cdot\nabla\bigl(g-u^-_{y,p'}\bigr)\,.
+\end{equation*}
+By the definition of~$\mathbf M_y$, by~\eqref{e.pairing.scaling} and by~\eqref{e.block.pairs},~\eqref{e.block.dirichlet} and~\eqref{e.block.affine},
+\begin{equation}
+\label{e.block.term}
+\biggl|\nu\fint_{y+\cu_m}\phi\chi_{m,y}\,\nabla f\cdot\nabla g-\phi(x)\,\shom_m\,p\cdot\mathbf M_yp'\biggr|\leq C\shom_m\,\mathsf R_y\,\Thol_m(y+\cu_m)\,,
+\end{equation}
+where
+\begin{equation*}
+\mathsf R_y\coloneqq3^{k-h}\bigl(1+\mathsf H(y+\cu_{m+1})\bigr)^2+\mathsf M_m(y)^2\bigl(1+\mathsf H(y+\cu_{m+1})+\mathcal E(y+\cu_{m+2})\bigr)^2\bigl(3^{-l}+\mathsf E_x\bigr)\,.
+\end{equation*}
+The variable~$\mathsf R_y$ does not depend on the data. We apply H\"older's inequality, with the local pairing in~$L^4(\P)$, the squared multiplier in~$L^{32}(\P)$ and~$\mathsf E_x$ in~$L^8(\P)$, and obtain
+\begin{equation*}
+\E\bigl[\mathsf R_y\,\Thol_m(y+\cu_m)\bigr]\leq\Bigl(C3^{-l}+C'\bigl(\gamma^{\nf12}+3^{-\frac h2}\bigr)\Bigr)\varrho_m\,.
+\end{equation*}
+The main terms of a group have the common factor~$\phi(x)$ and common slopes, so
+\begin{equation*}
+\Bigl|\sum_{y\in G_x}\phi(x)\,p\cdot\mathbf M_yp'\Bigr|\leq C\Bigl|\sum_{y\in G_x}\mathbf M_y\Bigr|\,,
+\end{equation*}
+and the right side does not depend on the data either. We sum~\eqref{e.block.term} over~$y\in G_x$ and~$x\in S'$, use~\eqref{e.block.partition} and~$\shom_m\leq2\shom_n$, and take the supremum over the data and then the expectation. By~\eqref{e.block.matrix} with~$|G_x|=3^{d(k+1)}$, and since~$|S'|\leq3^{d(h-k+1)}$ and~$|S|\leq3^{d(h+2)}$, this gives~\eqref{e.block.first}.
+
+\emph{Step 5.} We pass to the fourth moment and choose the parameters. In this step~$C(d,\cstar)\geq1$ denotes one constant, for which~\eqref{e.block.first} and the bounds for~$\Thol_n(\cu_n)$ and~$Z$ below hold. Let~$\mathsf H'_y\coloneqq(1+\mathsf H(y+\cu_{m+1}))^2-1$. In~\eqref{e.block.crude} we write~$\Thol_m(y+\cu_m)$ as the sum of its mean, which is at most~$\varrho_m$, and of its fluctuation. Since~$|S|\leq3^{d(h+2)}$, this gives~$\Thol_n(\cu_n)\leq C\varrho_m+Z$, where
+\begin{equation*}
+Z\coloneqq C3^{-dh}\,\biggl(\Bigl|\sum_{y\in S}\bigl(\Thol_m(y+\cu_m)-\E[\Thol_m(y+\cu_m)]\bigr)\Bigr|+\sum_{y\in S}\mathsf H'_y\,\Thol_m(y+\cu_m)\biggr)\,.
+\end{equation*}
+By Lemma~\ref{l.local.pairing.law}\ref{i.lp.law}, the variable~$\Thol_m(y+\cu_m)$ is measurable with respect to~$\mathcal F_{\leq m}(y+\cu_{m+1})$ and its norm in~$L^4(\P)$ is~$\varrho_m$. So Lemma~\ref{l.fourth.moment} at~$p=4$ bounds the norm of the first sum by~$C|S|^{\nf12}\varrho_m$. The variable~$\mathsf H'_y$ is a function of the shells above~$m$, so it is independent of~$\Thol_m(y+\cu_m)$, and~$\|\mathsf H'_y\|_4\leq C\gamma^{\nf12}$ by~\eqref{e.block.moments}; hence each term of the second sum has a norm at most~$C\gamma^{\nf12}\varrho_m$. Since~$|S|\leq3^{d(h+2)}$,
+\begin{equation*}
+\|Z\|_4\leq C\bigl(3^{-\frac{dh}2}+\gamma^{\nf12}\bigr)\varrho_m\,.
+\end{equation*}
+Let~$X\coloneqq\Thol_n(\cu_n)$. From~$0\leq X\leq C\varrho_m+Z$ we get~$X\leq\min\{X,C\varrho_m\}+Z$, and~$\min\{X,C\varrho_m\}^4\leq C^3\varrho_m^3X$. Hence
+\begin{equation*}
+\varrho_n=\|X\|_4\leq\bigl(C^3\varrho_m^3\,\E[X]\bigr)^{\nf14}+\|Z\|_4\,.
+\end{equation*}
+We insert~\eqref{e.block.first}, writing~$\eps\coloneqq C(3^{-dk/2}+3^{-l})+C'(\gamma^{\nf12}+3^{-h/2})$ for the coefficient of~$\varrho_m$ there, and use Young's inequality in the form~$a^{\nf34}b^{\nf14}\leq\nf34a+\nf14b$, with~$a=\nf16\varrho_m$ and~$b=6^3C^4\vartheta_m$:
+\begin{equation*}
+\bigl(C^3\varrho_m^3(C\vartheta_m+\eps\varrho_m)\bigr)^{\nf14}\leq\tfrac18\varrho_m+54\,C^4\vartheta_m+\bigl(C^3\eps\bigr)^{\nf14}\varrho_m\,.
+\end{equation*}
+We choose~$k$ and~$l$, depending only on~$(d,\cstar)$, so large that~$C^4(3^{-dk/2}+3^{-l})\leq\nf12\cdot16^{-4}$; this fixes~$C'$. We then choose~$h_0\geq k+l+2$ so large that~$C^3C'3^{-h_0/2}\leq\nf14\cdot16^{-4}$ and~$C3^{-dh_0/2}\leq\nf1{32}$. For~$\gamma_0$ small enough we have~$C^3C'\gamma^{\nf12}\leq\nf14\cdot16^{-4}$ and~$C\gamma^{\nf12}\leq\nf1{32}$~\eqref{e.gamma.small}. Then~$(C^3\eps)^{\nf14}\leq\nf1{16}$ and~$\|Z\|_4\leq\nf1{16}\varrho_m$ for every~$h\geq h_0$, and~\eqref{e.local.block} holds with~$A\coloneqq54\,C^4$.
+\end{proof}
+
+\subsection{Proof of the coupled contraction}
+\label{ss.contraction.rows}
+
+\begin{proof}[Proof of Proposition~\ref{p.contraction}]
+Let~$h\coloneqq\lfloor\gamma^{-\nf12}\rfloor$. For~$\gamma_0$ small enough we have~$\gamma^{-\nf12}\geq h_0$~\eqref{e.gamma.small}, with~$h_0$ as in Proposition~\ref{p.local.block}. Then~$h_0\leq h\leq\gamma^{-\nf12}$ and~$h\geq\nf12\gamma^{-\nf12}$, so Propositions~\ref{p.adding.shells} and~\ref{p.local.block} apply with~$n=m+h$, and~$\gamma h^{\nf12}\leq\gamma^{\nf34}$.
+
+Let~$m\geq\mact(\nu)$ and~$\mu_0\coloneqq\nf18\log3$. By the bounds on~$\mu$ stated after Proposition~\ref{p.adding.shells},
+\begin{equation*}
+\mu_0\gamma^{\nf12}\leq\mu\leq40\gamma^{\nf12}\,.
+\end{equation*}
+For~$\gamma_0$ small enough, the constant~$C$ of Proposition~\ref{p.adding.shells} satisfies~$C\gamma^{\nf14}\leq\mu_0$, and~$40\gamma^{\nf12}\leq1$~\eqref{e.gamma.small}. Then~\eqref{e.adding.diffusivity} gives~$\shom_{m+h}\geq(1+\mu-C\gamma^{\nf34})\shom_m\geq\shom_m$: the diffusivity does not decrease across the block. We divide~\eqref{e.adding.derivative} by~$\shom_{m+h}$ and obtain
+\begin{equation*}
+\vartheta_{m+h}\leq(1-\mu)\,\vartheta_m+C\gamma^{\nf34}\varrho_m\leq\bigl(1-\mu_0\gamma^{\nf12}\bigr)\vartheta_m+C\gamma^{\nf34}\varrho_m\,.
+\end{equation*}
+Let~$A$ be as in Proposition~\ref{p.local.block}, and let
+\begin{equation*}
+\omega\coloneqq\frac{\mu_0}{2A}\,\gamma^{\nf12}\,.
+\end{equation*}
+Adding~$\omega$ times~\eqref{e.local.block} to the last display gives
+\begin{equation*}
+\vartheta_{m+h}+\omega\varrho_{m+h}\leq\bigl(1-\tfrac12\mu_0\gamma^{\nf12}\bigr)\vartheta_m+\Bigl(\frac14+\frac{2AC}{\mu_0}\gamma^{\nf14}\Bigr)\omega\varrho_m\,.
+\end{equation*}
+For~$\gamma_0$ small enough we have~$2AC\mu_0^{-1}\gamma^{\nf14}\leq\nf14$~\eqref{e.gamma.small}, so the coefficient of~$\omega\varrho_m$ is at most~$\nf12$. Let~$c_{\mathrm b}\coloneqq\mu_0/(2A)$. Both coefficients are at most~$1-c_{\mathrm b}\gamma^{\nf12}$, which is~\eqref{e.contraction}; and~$\omega=c_{\mathrm b}\gamma^{\nf12}$ and~$c_{\mathrm b}\gamma^{-\nf12}\leq h\leq\gamma^{-\nf12}$, because~$A\geq1$ and~$\mu_0\leq1$.
+\end{proof}

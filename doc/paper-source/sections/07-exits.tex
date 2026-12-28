@@ -1,0 +1,676 @@
+\section{Exits and tightness}
+\label{s.exits}\label{s.tightness}
+
+This section proves Proposition~\ref{p.tightness}, along the lines of Section~\ref{ss.ideas.limit}. On the way it proves that, for almost every stream, the killed resolvents converge in operator norm as~$\nu\downarrow0$ (Proposition~\ref{p.closed.cube}), it proves a selection lemma for Markov families on the path space (Lemma~\ref{l.selection}), and it constructs the viscous laws for a stream which is only H\"older continuous and grows at infinity (Proposition~\ref{p.viscous.process}).
+
+All cubes in this section and the next have faces parallel to the coordinate axes. For an open set~$U\subseteq\Rd$ and a path~$X\in\PathSpace$, the exit time from~$U$ is~$\tau(U)\coloneqq\inf\{t\geq0:X_t\notin U\}$. For a bounded open cube~$Q$, we write~$C_0(Q)$ for the space of continuous functions on~$\overline Q$ which vanish on~$\partial Q$, with the supremum norm.
+
+\subsection{Convergence on closed cubes}
+\label{ss.exits.closed}
+
+We prove that, almost surely, the killed resolvents on the triadic cubes converge as~$\nu\downarrow0$, with a rate, in the operator norms of~$L^\infty$ and of~$L^2$ (Proposition~\ref{p.closed.cube}). The rate~\eqref{e.rate.resolvent} holds in expectation and only from~$L^\infty$ to~$L^1$, and the proof combines it with a H\"older bound at each fixed viscosity. Killed resolvents inherit the covariance of the shells under the dilations~$T_n$ and the translations~$\tau_z$ of the sample (Section~\ref{ss.model.sample}), which reduces the statement to the cube~$\cu_1$.
+
+\begin{lemma}[Scaling of killed resolvents]
+\label{l.killed.scaling}
+Let~$\bfj\in\Omegareg$, $z\in\Rd$ and~$n\in\Z$, let~$Q$ be a bounded open cube, $\nu,\lambda>0$ and~$f\in L^\infty(Q)$. For both signs and every~$y$ in the closure of~$3^{-n}(Q-z)$,
+\begin{equation*}
+R^{\pm\k(\bfj),Q}_{\nu,\lambda}f(z+3^ny)=3^{(2-\gamma)n}R^{\pm\k(T_n\tau_z\bfj),\,3^{-n}(Q-z)}_{3^{-\gamma n}\nu,\,3^{(2-\gamma)n}\lambda}\bigl[f(z+3^n\,\cdot\,)\bigr](y)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{p.omega.reg}, $T_n\tau_z\bfj\in\Omegareg$. By~\eqref{e.ktilde.cov}, $\ktilde(\bfj)(z+3^ny)$ equals~$3^{\gamma n}\ktilde(T_n\tau_z\bfj)(y)$ up to a constant antisymmetric matrix, which~\eqref{e.constant.skew} removes. So if~$u=R^{\pm\k(\bfj),Q}_{\nu,\lambda}f$, then the function~$v=u(z+3^n\cdot)$ belongs to~$H^1_0(3^{-n}(Q-z))$ and solves
+\begin{equation*}
+3^{(2-\gamma)n}\lambda v-\nabla\cdot\bigl(3^{-\gamma n}\nu\Id\pm\ktilde(T_n\tau_z\bfj)\bigr)\nabla v=3^{(2-\gamma)n}f(z+3^n\cdot)\,.\qedhere
+\end{equation*}
+\end{proof}
+
+At a fixed viscosity, the regularity estimate of Proposition~\ref{p.abk.regularity} bounds the killed resolvent from~$L^\infty$ into the H\"older space of exponent~$\nf12$, with a random constant which has moments of high order.
+
+\begin{lemma}[H\"older norm at fixed viscosity]
+\label{l.holder.moments}
+There exists~$C(d,\cstar)<\infty$ such that, for every~$\nu>0$, almost surely, for both signs, every~$\lambda>0$ and every~$f\in L^\infty(\cu_1)$,
+\begin{equation}
+\label{e.holder.moments}
+\bigl\|R^{\pm\k,\cu_1}_{\nu,\lambda}f\bigr\|_{L^\infty(\cu_1)}+\bigl[R^{\pm\k,\cu_1}_{\nu,\lambda}f\bigr]_{C^{0,\nf12}(\overline\cu_1)}\leq C\bigl(1+\lambda^{-1}\bigr)3^{X_1(0,\nf12;\nu)/4}\,\|f\|_{L^\infty(\cu_1)}\,,
+\end{equation}
+where~$X_1(0,\nf12;\nu)$ is the minimal scale separation of Proposition~\ref{p.abk.regularity}, and
+\begin{equation}
+\label{e.depth.moment}
+\E\bigl[3^{2dX_1(0,\nf12;\nu)}\bigr]\leq C\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let~$u=R^{\pm\k,\cu_1}_{\nu,\lambda}f$. By Lemma~\ref{l.cube.resolvent}(iii), $u$ is bounded by~$\lambda^{-1}\|f\|_{L^\infty(\cu_1)}$, and it solves the equation~$-\nabla\cdot(\nu\Id\pm\ktilde)\nabla u=f-\lambda u$ in~$H^1_0(\cu_1)$. By Lemma~\ref{l.newtonian.field}, the right side is the divergence of a field~$\g$ with
+\begin{equation*}
+[\g]_{C^{0,\nf12}(\overline\cu_1)}\leq C(d)\|f\|_{L^\infty(\cu_1)}\,,
+\end{equation*}
+and by~\eqref{e.shom.size}, $\shom_1(\nu)\geq\nf12\nueff(3)\geq\nf12\cstar^{\nf12}$. For~$\gamma_0$ small enough we have~$C_{\mathrm{reg}}\gamma^{\nf12}\leq\nf12$~\eqref{e.gamma.small}, so that Proposition~\ref{p.abk.regularity} applies with~$y=0$, $m=1$ and the exponent~$\alpha=\nf12$. In its estimate~\eqref{e.thmC.holder} on~$V=\overline\cu_1$, the norm of~$u$ minus its mean is at most~$2\lambda^{-1}\|f\|_{L^\infty(\cu_1)}$, and the estimate is~\eqref{e.holder.moments}.
+
+For~$\gamma_0$ small enough we also have~\eqref{e.gamma.small}
+\begin{equation*}
+32\,d\,C_{\mathrm{reg}}\,\gamma\log3\leq1\,.
+\end{equation*}
+The tail bound of Proposition~\ref{p.abk.regularity} at~$\alpha=\nf12$ then gives, for every integer~$k\geq2C_{\mathrm{reg}}$,
+\begin{equation*}
+\P\bigl[X_1(0,\nf12;\nu)\geq k\bigr]\leq C_{\mathrm{reg}}\exp\Bigl(-\frac{k}{8C_{\mathrm{reg}}\gamma}\Bigr)\leq C_{\mathrm{reg}}3^{-4dk}\,.
+\end{equation*}
+Multiplying by~$3^{2dk}$ and summing over~$k$ gives~\eqref{e.depth.moment}; the terms with~$k<2C_{\mathrm{reg}}$ contribute at most~$2C_{\mathrm{reg}}3^{4dC_{\mathrm{reg}}}$.
+\end{proof}
+
+\begin{proposition}[Convergence on closed cubes]
+\label{p.closed.cube}
+Let~$\kappa_1(d,\cstar)$ be the exponent of Proposition~\ref{p.rate}, and let~$\kappa_2\coloneqq\kappa_1/(4d)$. There exists an event~$\Omega_{\mathrm{cc}}\subseteq\Omegareg$ of probability one with the following property. For every~$\bfj\in\Omega_{\mathrm{cc}}$, both signs, every~$M\in\Z$, $z\in3^{M-2}\Zd$ and~$\lambda>0$, there exist an operator~$R^{\pm\k,z+\cu_M}_{0,\lambda}$, bounded from~$L^\infty(z+\cu_M)$ to~$C_0(z+\cu_M)$ and on~$L^2(z+\cu_M)$, and a constant~$C'<\infty$, which depends on~$(\bfj,M,z,\lambda)$, such that, for every~$0<\nu\leq1$,
+\begin{multline}
+\label{e.closed.rate}
+\bigl\|R^{\pm\k,z+\cu_M}_{\nu,\lambda}-R^{\pm\k,z+\cu_M}_{0,\lambda}\bigr\|_{L^\infty(z+\cu_M)\to L^\infty(z+\cu_M)}\\
++\bigl\|R^{\pm\k,z+\cu_M}_{\nu,\lambda}-R^{\pm\k,z+\cu_M}_{0,\lambda}\bigr\|_{L^2(z+\cu_M)\to L^2(z+\cu_M)}\leq C'\nu^{\kappa_2}\,.
+\end{multline}
+The operators~$R^{\k,z+\cu_M}_{0,\lambda}$ and~$R^{-\k,z+\cu_M}_{0,\lambda}$ are adjoint in~$L^2(z+\cu_M)$.
+\end{proposition}
+
+For~$f\in L^\infty(z+\cu_M)$, the function~$R^{\pm\k,z+\cu_M}_{0,\lambda}f$ is thus the uniform limit on~$z+\overline\cu_M$ of the continuous representatives of~$R^{\pm\k,z+\cu_M}_{\nu,\lambda}f$. In particular, for the cubes~$\cu_M$, $M\in\N$, the killed resolvents converge on cubes in the sense of Section~\ref{ss.ideas.limit}, and~$R^{\pm\k,\cu_M}_{0,\lambda}$ is the operator denoted there by~$R^{\pm\k,M}_{0,\lambda}$. The bounds of Lemma~\ref{l.cube.resolvent}(ii) and~(iii) pass to the limit: the operator~$R^{\pm\k,z+\cu_M}_{0,\lambda}$ preserves nonnegativity and has norm at most~$\lambda^{-1}$ on~$L^\infty(z+\cu_M)$ and on~$L^2(z+\cu_M)$.
+
+\begin{proof}
+We prove the rate on the cube~$\cu_1$ at the discount~$\lambda=1$, first in expectation over one dyadic interval of viscosities (Steps~1--3) and then almost surely (Step~4), and we pass to the other discounts and cubes in Step~5. The heart of the proof is Step~2. The H\"older bound of Lemma~\ref{l.holder.moments} has a random constant which depends on the viscosity, and the lemma bounds its moments only at each fixed viscosity. But the resolvent is Lipschitz in the logarithm of the viscosity as an operator on~$L^2$, and for this reason an average of the H\"older constants over a short interval of viscosities bounds the distance of the resolvent from its local means at every viscosity of the interval.
+
+Fix~$a\in(0,1]$. For~$s\in[0,1]$, let~$U^\pm_s\coloneqq R^{\pm\k,\cu_1}_{a2^{-s},1}$, and let
+\begin{equation*}
+H_s\coloneqq1+\max_\pm\,\sup\Bigl\{\|U^\pm_sf\|_{L^\infty(\cu_1)}+[U^\pm_sf]_{C^{0,\nf12}(\overline\cu_1)}\,:\,\|f\|_{L^\infty(\cu_1)}\leq1\Bigr\}
+\end{equation*}
+and
+\begin{equation*}
+A\coloneqq\biggl(\int_0^1H_s^{8d}\,ds\biggr)^{\frac1{8d}}\,.
+\end{equation*}
+By Lemma~\ref{l.holder.moments}, $\E[H_s^{8d}]\leq C(d,\cstar)$ for every~$s\in[0,1]$, so that~$\E[A]\leq\E[A^{8d}]^{1/(8d)}\leq C(d,\cstar)$, by Tonelli's theorem.
+
+\emph{Step 1.} We show that the resolvent is Lipschitz in the logarithm of the viscosity, as an operator on~$L^2(\cu_1)$: for both signs and all~$s,t\in[0,1]$,
+\begin{equation}
+\label{e.closed.lipschitz}
+\bigl\|U^\pm_s-U^\pm_t\bigr\|_{L^2(\cu_1)\to L^2(\cu_1)}\leq|s-t|\,.
+\end{equation}
+Let~$\mu,\nu>0$ and~$f,g\in L^2(\cu_1)$. By~\eqref{e.two.viscosity} and the energy bound of Lemma~\ref{l.cube.resolvent}(ii) at~$\lambda=1$, for the two streams,
+\begin{equation*}
+\bigl|\bigl\langle g,\bigl(R^{\pm\k,\cu_1}_{\nu,1}-R^{\pm\k,\cu_1}_{\mu,1}\bigr)f\bigr\rangle_{L^2(\cu_1)}\bigr|\leq\frac{|\nu-\mu|}{4\sqrt{\mu\nu}}\,\|f\|_{L^2(\cu_1)}\|g\|_{L^2(\cu_1)}\,.
+\end{equation*}
+For~$\nu=a2^{-s}$ and~$\mu=a2^{-t}$, the quotient~$|\nu-\mu|/\sqrt{\mu\nu}=2^{|s-t|/2}-2^{-|s-t|/2}$ is a convex function of~$|s-t|\in[0,1]$ which vanishes at zero and is less than one at one. This gives~\eqref{e.closed.lipschitz}.
+
+\emph{Step 2.} We compare the resolvents with their local means. For~$v\in C(\overline\cu_1)$, $x\in\overline\cu_1$ and~$0<r\leq1$, let~$m_rv(x)$ be the mean of~$v$ over the set~$\cu_1\cap(x+2r\cu_0)$, which has measure at least~$r^d$ and whose points lie within the distance~$\sqrt d\,r$ of~$x$. We claim that there exists~$C(d)<\infty$ such that, for both signs, every~$s\in[0,1]$, every~$0<r\leq1$ and every~$f$ with~$\|f\|_{L^\infty(\cu_1)}\leq1$,
+\begin{equation}
+\label{e.closed.means}
+\bigl\|U^\pm_sf-m_rU^\pm_sf\bigr\|_{L^\infty(\cu_1)}\leq CAr^{\nf38}\,.
+\end{equation}
+Fix a sign, which we omit, and~$x\in\overline\cu_1$, and let~$t\in[0,1]$. By the definition of~$H_t$, the two means of~$U_tf$ at~$x$ differ from~$U_tf(x)$ by at most~$(\sqrt d\,r)^{\nf12}H_t$, hence
+\begin{equation*}
+\bigl|(m_r-m_{r/2})U_tf(x)\bigr|\leq2d^{\nf14}r^{\nf12}H_t\,.
+\end{equation*}
+By the Cauchy--Schwarz inequality on the two sets of the means and by~\eqref{e.closed.lipschitz}, replacing~$t$ by~$s$ changes the left side by at most
+\begin{equation*}
+\bigl|(m_r-m_{r/2})(U_s-U_t)f(x)\bigr|\leq2\bigl(\nf r2\bigr)^{-\frac d2}\bigl\|(U_s-U_t)f\bigr\|_{L^2(\cu_1)}\leq C(d)\,r^{-\frac d2}|s-t|\,.
+\end{equation*}
+Let~$I\subseteq[0,1]$ be an interval of length~$r^d$ which contains~$s$. We add the two bounds and average over~$t\in I$. By H\"older's inequality, the mean of~$H_t$ over~$I$ is at most~$|I|^{-1/(8d)}A=r^{-\nf18}A$, and~$|s-t|\leq r^d$ on~$I$. Since~$A\geq1$ and~$d\geq2$, we obtain
+\begin{equation*}
+\bigl|(m_r-m_{r/2})U_sf(x)\bigr|\leq C(d)\bigl(Ar^{\nf38}+r^{\frac d2}\bigr)\leq C(d)Ar^{\nf38}\,.
+\end{equation*}
+The function~$U_sf$ is continuous on~$\overline\cu_1$ (Lemma~\ref{l.cube.holder}), so~$m_{2^{-i}r}U_sf(x)\to U_sf(x)$ as~$i\to\infty$. Summing the last bound over the radii~$2^{-i}r$, $i\in\N_0$, gives~\eqref{e.closed.means}.
+
+\emph{Step 3.} We bound the variation of the resolvents over the interval~$[\nf a2,a]$ of viscosities. Let
+\begin{equation*}
+\Delta(a)\coloneqq\sup_{\mu,\nu\in[\nf a2,a]}\,\max_\pm\,\bigl\|R^{\pm\k,\cu_1}_{\mu,1}-R^{\pm\k,\cu_1}_{\nu,1}\bigr\|_{L^\infty(\cu_1)\to L^\infty(\cu_1)}\,.
+\end{equation*}
+We show that there exists~$C(d,\cstar,\gamma)<\infty$ such that
+\begin{equation}
+\label{e.closed.dyadic}
+\E\bigl[\Delta(a)\bigr]\leq Ca^{\frac{3\kappa_1}{8d+3}}\,.
+\end{equation}
+Let~$s,t\in[0,1]$, $0<r\leq1$ and~$\|f\|_{L^\infty(\cu_1)}\leq1$. A mean over a set of measure at least~$r^d$ is at most~$r^{-d}$ times the norm in~$L^1(\cu_1)$. So~\eqref{e.closed.means}, at~$s$ and at~$t$, gives
+\begin{equation*}
+\bigl\|(U^\pm_s-U^\pm_t)f\bigr\|_{L^\infty(\cu_1)}\leq2CAr^{\nf38}+r^{-d}\,\bigl\|U^\pm_s-U^\pm_t\bigr\|_{L^\infty(\cu_1)\to L^1(\cu_1)}\,.
+\end{equation*}
+The last norm is the supremum of~$\langle g,(U^\pm_s-U^\pm_t)f\rangle$ over~$f$ and~$g$ in the unit ball of~$L^\infty(\cu_1)$, so it is the same for the two signs, whose resolvents are adjoint (Lemma~\ref{l.cube.resolvent}(i)). We take the supremum over~$s$, $t$, $f$ and the sign, and then the expectation. By~\eqref{e.rate.resolvent} with~$M=1$ and~$\lambda=1$, at the viscosity~$a$, and by the bound on~$\E[A]$,
+\begin{equation*}
+\E\bigl[\Delta(a)\bigr]\leq C\bigl(r^{\nf38}+r^{-d}a^{\kappa_1}\bigr)\,,
+\end{equation*}
+with a constant~$C(d,\cstar,\gamma)<\infty$. The choice~$r=a^{\kappa_1/(d+\nf38)}$ gives~\eqref{e.closed.dyadic}.
+
+\emph{Step 4.} We prove the proposition for the cube~$\cu_1$ and the discount~$\lambda=1$. The exponent in~\eqref{e.closed.dyadic} is larger than~$\kappa_2$, so the random variable
+\begin{equation*}
+\Xi\coloneqq\sum_{i\in\N_0}2^{\kappa_2i}\Delta(2^{-i})
+\end{equation*}
+has finite expectation, and it is finite almost surely. Let~$0<\mu\leq\nu\leq1$, with~$2^{-i-1}\leq\nu\leq2^{-i}$. Passing from~$\nu$ to~$\mu$ through the points~$2^{-l}$, $l>i$, which lie between them, we obtain
+\begin{equation*}
+\bigl\|R^{\pm\k,\cu_1}_{\mu,1}-R^{\pm\k,\cu_1}_{\nu,1}\bigr\|_{L^\infty(\cu_1)\to L^\infty(\cu_1)}\leq\sum_{l\geq i}\Delta(2^{-l})\leq2^{-\kappa_2i}\,\Xi\leq2\,\Xi\,\nu^{\kappa_2}\,.
+\end{equation*}
+Where~$\Xi<\infty$, the operators~$R^{\pm\k,\cu_1}_{\nu,1}$ therefore converge, as~$\nu\downarrow0$, in the norm of operators on~$L^\infty(\cu_1)$. They map into~$C_0(\cu_1)$ (Lemma~\ref{l.cube.holder}), which is closed, and so does their limit~$R^{\pm\k,\cu_1}_{0,1}$.
+
+The difference~$R^{\k,\cu_1}_{\mu,1}-R^{\k,\cu_1}_{\nu,1}$ and its adjoint in~$L^2(\cu_1)$, which is the difference for~$-\k$, both have norm at most~$2\,\Xi\,\nu^{\kappa_2}$ on~$L^\infty(\cu_1)$. By Schur's test, the norm of the difference on~$L^2(\cu_1)$ is at most the geometric mean of these two norms, so it has the same bound. So the resolvents converge also in the norm of operators on~$L^2(\cu_1)$, to an extension of~$R^{\pm\k,\cu_1}_{0,1}$. This is~\eqref{e.closed.rate} with~$C'=4\,\Xi$, and the limits for~$\k$ and~$-\k$ are adjoint because the resolvents are.
+
+\emph{Step 5.} We pass to the other discounts and cubes. Let~$\lambda>0$ and~$\mu,\nu>0$. The resolvent identity between the discounts~$\lambda$ and~$1$, used at the viscosity~$\nu$ on the left and at~$\mu$ on the right, gives
+\begin{equation*}
+R^{\pm\k,\cu_1}_{\nu,\lambda}-R^{\pm\k,\cu_1}_{\mu,\lambda}=\bigl(\Id+(1-\lambda)R^{\pm\k,\cu_1}_{\nu,\lambda}\bigr)\bigl(R^{\pm\k,\cu_1}_{\nu,1}-R^{\pm\k,\cu_1}_{\mu,1}\bigr)\bigl(\Id+(1-\lambda)R^{\pm\k,\cu_1}_{\mu,\lambda}\bigr)\,.
+\end{equation*}
+By Lemma~\ref{l.cube.resolvent}(ii) and~(iii), the outer factors have norm at most~$1+|1-\lambda|/\lambda$ on~$L^\infty(\cu_1)$ and on~$L^2(\cu_1)$. So the conclusions of Step~4 hold at every discount~$\lambda>0$, with~$C'=4(1+|1-\lambda|/\lambda)^2\,\Xi$.
+
+Let~$\Omega_{\mathrm{cc}}$ be the set of~$\bfj\in\Omegareg$ such that~$\Xi(T_{M-1}\tau_z\bfj)<\infty$ for every~$M\in\Z$ and~$z\in3^{M-2}\Zd$. It has probability one, because these countably many maps preserve~$\P$ (Lemma~\ref{l.shell.law}).
+
+Let~$\bfj\in\Omega_{\mathrm{cc}}$, and fix such~$M$ and~$z$. By Lemma~\ref{l.killed.scaling} with~$n=M-1$, the change of variables~$x=z+3^{M-1}y$ turns the killed resolvent of~$\bfj$ on~$z+\cu_M$, at the viscosity~$\nu$ and the discount~$\lambda$, into
+\begin{equation*}
+3^{(2-\gamma)(M-1)}R^{\pm\k(T_{M-1}\tau_z\bfj),\,\cu_1}_{3^{-\gamma(M-1)}\nu,\,3^{(2-\gamma)(M-1)}\lambda}\,.
+\end{equation*}
+The change of variables preserves the norms of operators on~$L^\infty$ and on~$L^2$. So the proposition holds on~$z+\cu_M$ for the viscosities~$\nu\leq\min\{1,3^{\gamma(M-1)}\}$. If~$M\leq0$, the remaining viscosities are bounded below, and for them~\eqref{e.closed.rate} holds with a larger constant~$C'$, since all the operators have norm at most~$\lambda^{-1}$.
+\end{proof}
+
+\subsection{Selection by stopped resolvents}
+\label{ss.exits.selection}
+
+We prove that Markov families on the path space converge if they are tight and if their discounted occupation functions up to the exits from cubes converge uniformly, and that the limit is the only law under which the processes~\eqref{e.intro.stopped.test} are martingales (Lemma~\ref{l.selection}). Section~\ref{ss.exits.laws} applies the lemma to diffusions with smooth streams, to construct the viscous laws, and Section~\ref{ss.limit.selection} applies it to the viscous laws as~$\nu\downarrow0$.
+
+The path space~$\PathSpace$ carries the topology of locally uniform convergence and the filtration~$(\mathcal F_t)_{t\geq0}$ generated by the coordinate process~$X$. A \emph{Markov family} is a family~$(\Pnu^x)_{x\in\Rd}$ of laws on~$\PathSpace$ such that~$\Pnu^x[X_0=x]=1$, the function~$x\mapsto\Pnu^x[A]$ is Borel for every Borel set~$A\subseteq\PathSpace$, and, for every~$x\in\Rd$, $t\geq0$ and every bounded Borel function~$F$ on~$\PathSpace$,
+\begin{equation*}
+\Enu^x\bigl[F(X_{t+\cdot})\,\big|\,\mathcal F_t\bigr]=\Enu^{X_t}[F]\qquad\Pnu^x\text{-almost surely.}
+\end{equation*}
+The family is \emph{strong Markov} if the same holds at every stopping time~$\sigma$, on the event~$\{\sigma<\infty\}$. For a bounded open cube~$Q$, $\lambda>0$ and bounded Borel functions~$f$ on~$\Rd$ and~$u$ on~$\overline Q$, we consider the process
+\begin{equation}
+\label{e.stopped.process}
+e^{-\lambda(t\wedge\tau(Q))}u\bigl(X_{t\wedge\tau(Q)}\bigr)+\int_0^{t\wedge\tau(Q)}e^{-\lambda s}f(X_s)\,ds\,,\qquad t\geq0\,,
+\end{equation}
+which is~\eqref{e.intro.stopped.test} when~$Q=\cu_M$. A function in~$C^\infty_c(Q)$ is extended by zero to~$\Rd$.
+
+An exit time is not a continuous function of the path, which may touch the boundary of a cube without leaving it. In a family of concentric cubes this is the exception. For a cube~$Q$ with centre~$x_0$ and~$r>0$, we write~$Q_r\coloneqq x_0+r(Q-x_0)$.
+
+\begin{lemma}[Exit times of concentric cubes]
+\label{l.exit.continuity}
+Let~$\mathbf Q$ be a law on~$\PathSpace$ and let~$Q$ be a bounded open cube. For almost every~$r>0$, the exit time~$\tau(Q_r)$ is continuous at~$\mathbf Q$-almost every path.
+\end{lemma}
+
+\begin{proof}
+For every path~$X$, the function~$r\mapsto\tau(Q_r)(X)$ is nondecreasing and left-continuous. Let~$r'<r<r''$, and let paths~$X^{(i)}$ converge to~$X$ locally uniformly. Up to any time before~$\tau(Q_{r'})(X)$, the path~$X$ stays at a positive distance from the complement of~$Q_r$, and at the time~$\tau(Q_{r''})(X)$, if it is finite, $X$ is at a positive distance from~$Q_r$. Hence
+\begin{equation*}
+\tau(Q_{r'})(X)\leq\liminf_{i\to\infty}\tau(Q_r)(X^{(i)})\leq\limsup_{i\to\infty}\tau(Q_r)(X^{(i)})\leq\tau(Q_{r''})(X)\,.
+\end{equation*}
+So~$\tau(Q_r)$ is continuous at~$X$ unless~$r$ is one of the countably many jumps of~$r\mapsto\tau(Q_r)(X)$. The pairs~$(r,X)$ such that~$r$ is such a jump form a Borel set, by the left-continuity, and its section at each~$X$ is countable. By Fubini's theorem, its section at almost every~$r$ is~$\mathbf Q$-null.
+\end{proof}
+
+\begin{lemma}[Selection by stopped resolvents]
+\label{l.selection}
+Let~$\mathcal Q$ be a collection of bounded open cubes which contains~$\cu_M$ for every~$M\in\N$, and let~$(\Pnu^x_n)_{x\in\Rd}$, $n\in\N$, be Markov families. Suppose that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every compact set~$K\subseteq\Rd$, the laws~$\{\Pnu^x_n:n\in\N,\ x\in K\}$ are tight in~$\PathSpace$;
+\item for every~$Q\in\mathcal Q$, $\lambda>0$ and~$f\in C^\infty_c(Q)$, the functions
+\begin{equation}
+\label{e.selection.occupation}
+u_n(x)\coloneqq\Enu^x_n\biggl[\int_0^{\tau(Q)}e^{-\lambda s}f(X_s)\,ds\biggr]\,,\qquad x\in\overline Q\,,
+\end{equation}
+are continuous on~$\overline Q$ and converge uniformly on~$\overline Q$, as~$n\to\infty$, to a function~$u^Q_{\lambda,f}$.
+\end{enumerate}
+Then there exists a strong Markov family~$(\Pnu^x)_{x\in\Rd}$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Whenever~$x_n\to x$, the laws~$\Pnu^{x_n}_n$ converge weakly to~$\Pnu^x$. The map~$x\mapsto\Pnu^x$ is continuous, and for every compact set~$K\subseteq\Rd$,
+\begin{equation*}
+\lim_{n\to\infty}\,\sup_{x\in K}\,\dLP\bigl(\Pnu^x_n,\Pnu^x\bigr)=0\,.
+\end{equation*}
+\item For every~$x\in\Rd$, $\Pnu^x$ is the only law on~$\PathSpace$ which gives probability one to the paths started at~$x$ and under which, for every~$M\in\N$ with~$x\in\cu_M$, every~$\lambda>0$ and~$f\in C^\infty_c(\cu_M)$, the process~\eqref{e.stopped.process} with~$Q=\cu_M$ and~$u=u^{\cu_M}_{\lambda,f}$ is a martingale.
+\item For every~$Q\in\mathcal Q$, $\lambda>0$, $f\in C^\infty_c(Q)$ and~$x\in\overline Q$,
+\begin{equation*}
+u^Q_{\lambda,f}(x)=\Enu^x\biggl[\int_0^{\tau(Q)}e^{-\lambda s}f(X_s)\,ds\biggr]\,.
+\end{equation*}
+\item If, for all~$R,T>0$,
+\begin{equation}
+\label{e.selection.far}
+\lim_{|x|\to\infty}\,\limsup_{n\to\infty}\,\Pnu^x_n\bigl[X_s\in B_R\text{ for some }s\in[0,T]\bigr]=0\,,
+\end{equation}
+then the operators~$P_t$, $t\geq0$, given by~$P_tf(x)=\Enu^x[f(X_t)]$, form a~$C_0$-Feller semigroup.
+\end{enumerate}
+\end{lemma}
+
+By~(ii), the limit family depends on the sequence only through the functions~$u^{\cu_M}_{\lambda,f}$. In particular, every subsequence of the families has the same limit, and so has every other sequence of Markov families which satisfies~(a), and~(b) with the same limits.
+
+\begin{proof}
+Steps~1 and~2 show that every limit point of the laws~$\Pnu^{x_n}_n$, with~$x_n\to x$, has the martingales of~(ii), and Step~3 shows that there is only one such law. Steps~4--7 prove the convergence, the Markov properties and the Feller property. The heart of the proof is Step~3, in which the law is not assumed to belong to a Markov family.
+
+\emph{Step 1.} We show that Markov families have the martingales of their occupation functions. Let~$(\Pnu^x)_{x\in\Rd}$ be a Markov family, $Q$ a bounded open cube, $\lambda>0$ and~$f$ a bounded Borel function on~$\Rd$, and let~$u(x)$ be the expectation under~$\Pnu^x$ of~$\int_0^{\tau(Q)}e^{-\lambda s}f(X_s)\,ds$, for~$x\in\Rd$. Then, under each~$\Pnu^y$, the process~\eqref{e.stopped.process} is the martingale
+\begin{equation*}
+\Enu^y\biggl[\int_0^{\tau(Q)}e^{-\lambda s}f(X_s)\,ds\,\bigg|\,\mathcal F_t\biggr]\,,\qquad t\geq0\,.
+\end{equation*}
+Indeed, a path from a point outside~$Q$ has~$\tau(Q)=0$, so~$u$ vanishes outside~$Q$. On the event~$\{\tau(Q)\leq t\}$, the integral is~$\mathcal F_t$-measurable and~$u(X_{\tau(Q)})=0$. On~$\{\tau(Q)>t\}$, the exit time is~$t$ plus the exit time of the path~$X_{t+\cdot}$, and by the Markov property at the time~$t$ the conditional expectation of the integral over~$[t,\tau(Q)]$ is~$e^{-\lambda t}u(X_t)$.
+
+\emph{Step 2.} Let~$x_n\to x$, and let~$\mathbf Q$ be the weak limit of a subsequence of the laws~$\Pnu^{x_n}_n$. We show that, for every~$Q\in\mathcal Q$ which contains~$x$, every~$\lambda>0$ and~$f\in C^\infty_c(Q)$, the process~\eqref{e.stopped.process} with~$u=u^Q_{\lambda,f}$ is a martingale under~$\mathbf Q$.
+
+The functions~$u_n$ and~$u$ vanish on~$\partial Q$, and we extend them by zero to continuous functions on~$\Rd$. For~$0<r<1$ and a continuous function~$v$ on~$\Rd$, let
+\begin{equation*}
+\Phi^{r}_t(v)\coloneqq e^{-\lambda(t\wedge\tau(Q_r))}v\bigl(X_{t\wedge\tau(Q_r)}\bigr)+\int_0^{t\wedge\tau(Q_r)}e^{-\lambda s}f(X_s)\,ds
+\end{equation*}
+be the process~\eqref{e.stopped.process} stopped at the exit from the smaller cube~$Q_r$. By Step~1 and optional stopping, $\Phi^r(u_n)$ is a martingale under~$\Pnu^{x_n}_n$. Let~$0\leq s<t$, and let~$G$ be a bounded continuous function of the values of the path at finitely many times in~$[0,s]$. Since~$|\Phi^r_t(u_n)-\Phi^r_t(u)|\leq\|u_n-u\|_{L^\infty(Q)}$, we have
+\begin{equation*}
+\bigl|\Enu^{x_n}_n\bigl[\bigl(\Phi^r_t(u)-\Phi^r_s(u)\bigr)G\bigr]\bigr|\leq2\|u_n-u\|_{L^\infty(Q)}\|G\|_\infty\,,
+\end{equation*}
+which tends to zero as~$n\to\infty$. By Lemma~\ref{l.exit.continuity}, for almost every~$r$ the exit time~$\tau(Q_r)$ is continuous at~$\mathbf Q$-almost every path. For such~$r$, the bounded function~$(\Phi^r_t(u)-\Phi^r_s(u))G$ on~$\PathSpace$ is continuous at~$\mathbf Q$-almost every path, because~$u$ is continuous. By the mapping theorem~\cite[Theorem~2.7]{Billingsley99}, its expectations along the subsequence converge to its integral against~$\mathbf Q$, which therefore vanishes.
+
+We now let~$r\uparrow1$ through such values. The exit times~$\tau(Q_r)$ increase to~$\tau(Q)$, by the continuity of the path, so~$\Phi^r_t(u)$ converges to the process~\eqref{e.stopped.process} at the time~$t$, boundedly. By dominated convergence and a monotone class argument, this process is a martingale under~$\mathbf Q$. The limit is taken along the smaller cubes, and never at the boundary of~$Q$ itself.
+
+\emph{Step 3.} We prove the uniqueness in~(ii). Let~$x\in\Rd$, and let~$\mathbf Q$ and~$\mathbf Q'$ be two laws as in~(ii). Fix~$M\in\N$ with~$x\in\cu_M$, and write~$\tau\coloneqq\tau(\cu_M)$. We show by induction on~$k\in\N_0$ that, for all times~$0\leq t_1\leq\cdots\leq t_k$ and all bounded Borel functions~$g_1,\ldots,g_k$ on~$\cu_M$,
+\begin{equation}
+\label{e.selection.killed}
+\int\prod_{i=1}^kg_i(X_{t_i})\,\indc_{\{t_k<\tau\}}\,d\mathbf Q=\int\prod_{i=1}^kg_i(X_{t_i})\,\indc_{\{t_k<\tau\}}\,d\mathbf Q'\,.
+\end{equation}
+For~$k=0$ we let~$t_0=0$ and the product is one; both sides are then equal to one, because~$x\in\cu_M$.
+
+Let~$\lambda\in\N$ and~$f\in C^\infty_c(\cu_M)$, and let~$u\coloneqq u^{\cu_M}_{\lambda,f}$, which is continuous on~$\overline\cu_M$ and vanishes on~$\partial\cu_M$. As~$t\to\infty$, the martingale~\eqref{e.stopped.process} converges to~$\int_0^\tau e^{-\lambda r}f(X_r)\,dr$: if~$\tau$ is finite then~$u(X_\tau)=0$, and otherwise~$e^{-\lambda t}u(X_t)\to0$. The martingale is bounded, so its value at a time~$s$ is the conditional expectation of this limit. On the event~$\{s<\tau\}$ this means that, for every bounded~$\mathcal F_s$-measurable function~$G$,
+\begin{equation}
+\label{e.selection.laplace}
+\int G\,\indc_{\{s<\tau\}}\,u(X_s)\,d\mathbf Q=\int_0^\infty e^{-\lambda t}\int G\,f(X_{s+t})\,\indc_{\{s+t<\tau\}}\,d\mathbf Q\,dt\,,
+\end{equation}
+by Fubini's theorem, and the same holds for~$\mathbf Q'$.
+
+Suppose that~\eqref{e.selection.killed} holds for some~$k$, and let~$s=t_k$ and~$G=\prod_{i\leq k}g_i(X_{t_i})$. The left side of~\eqref{e.selection.laplace} is the left side of~\eqref{e.selection.killed} with~$g_ku$ in place of~$g_k$, or~$u(x)$ if~$k=0$. So it is the same for~$\mathbf Q$ and~$\mathbf Q'$. Hence the function
+\begin{equation*}
+t\mapsto\int G\,f(X_{s+t})\,\indc_{\{s+t<\tau\}}\,d(\mathbf Q-\mathbf Q')
+\end{equation*}
+has a Laplace transform which vanishes at every~$\lambda\in\N$. This function is bounded, and it is continuous, because on every path~$t\mapsto f(X_{s+t})\indc_{\{s+t<\tau\}}$ is continuous: $f$ vanishes near~$\partial\cu_M$. So it vanishes identically, by Lemma~\ref{l.laplace.transform.uniqueness}. This is~\eqref{e.selection.killed} for~$k+1$ with~$g_{k+1}=f\in C^\infty_c(\cu_M)$ and~$t_{k+1}=s+t$. For fixed~$G$ and~$t_{k+1}$, the two sides of~\eqref{e.selection.killed} are integrals of~$g_{k+1}$ against finite signed measures on~$\cu_M$, which agree on~$C^\infty_c(\cu_M)$. So they agree on the bounded Borel functions, and in particular on~$g_{k+1}=1$. This completes the induction.
+
+As~$M\to\infty$, the exit times~$\tau(\cu_M)$ increase to infinity on every path. So~\eqref{e.selection.killed} gives, in the limit, that~$\mathbf Q$ and~$\mathbf Q'$ have the same finite-dimensional laws, and~$\mathbf Q=\mathbf Q'$.
+
+\emph{Step 4.} We prove~(i), (ii) and~(iii). Let~$x_n\to x$. By~(a) and Prokhorov's theorem~\cite[Theorem~5.1]{Billingsley99}, every subsequence of the laws~$\Pnu^{x_n}_n$ has a further subsequence which converges weakly. Its limit gives probability one to~$\{X_0=x\}$, and by Steps~2 and~3 it is the same for all subsequences and for all sequences~$x_n\to x$. We call it~$\Pnu^x$. This proves the convergence in~(i), and~(ii). The same argument applies along every subsequence of the families: if~$n_k\to\infty$ and~$y_k\to x$, then~$\Pnu^{y_k}_{n_k}\to\Pnu^x$.
+
+Let~$y_k\to x$. Choosing~$n_k\to\infty$ so that~$\dLP(\Pnu^{y_k}_{n_k},\Pnu^{y_k})\leq1/k$, we obtain~$\Pnu^{y_k}\to\Pnu^x$; so the limit laws are continuous in the starting point. If the convergence were not uniform on a compact set~$K$, there would be~$n_k\to\infty$ and points~$y_k\in K$, converging to some~$x$, with~$\dLP(\Pnu^{y_k}_{n_k},\Pnu^{y_k})$ bounded below, although both laws converge to~$\Pnu^x$. In the same way, for every bounded continuous function~$F$ on~$\PathSpace$, the function~$x\mapsto\Enu^x[F]$ is continuous, and
+\begin{equation}
+\label{e.selection.uniform}
+\lim_{n\to\infty}\,\sup_{x\in K}\,\bigl|\Enu^x_n[F]-\Enu^x[F]\bigr|=0\,.
+\end{equation}
+For~(iii), let~$x\in Q\in\mathcal Q$. By Step~2, the process~\eqref{e.stopped.process} with~$u=u^Q_{\lambda,f}$ is a bounded martingale under~$\Pnu^x$. It is equal to~$u^Q_{\lambda,f}(x)$ at the time zero, and as~$t\to\infty$ it converges to the integral in~(iii), as in Step~3. For~$x\in\partial Q$ both sides of~(iii) vanish.
+
+\emph{Step 5.} We prove the Markov property. Let~$x\in\Rd$ and~$t\geq0$, let~$F$ be a bounded continuous function on~$\PathSpace$, and let~$G$ be a bounded continuous function of the values of the path at finitely many times in~$[0,t]$. By the Markov property of the families,
+\begin{equation*}
+\Enu^x_n\bigl[G\,F(X_{t+\cdot})\bigr]=\Enu^x_n\bigl[G\,\Enu^{X_t}_n[F]\bigr]\,.
+\end{equation*}
+As~$n\to\infty$, the left side converges to~$\Enu^x[GF(X_{t+\cdot})]$. On the right side we replace~$\Enu^{X_t}_n[F]$ by~$\Enu^{X_t}[F]$: for every compact set~$K$,
+\begin{equation*}
+\Bigl|\Enu^x_n\Bigl[G\bigl(\Enu^{X_t}_n[F]-\Enu^{X_t}[F]\bigr)\Bigr]\Bigr|\leq\|G\|_\infty\Bigl(\sup_{y\in K}\bigl|\Enu^y_n[F]-\Enu^y[F]\bigr|+2\|F\|_\infty\sup_{l\in\N}\Pnu^x_l[X_t\notin K]\Bigr)\,.
+\end{equation*}
+This is small if~$K$ is large, by~(a), and then~$n$ is large, by~\eqref{e.selection.uniform}. After the replacement, the expectation converges to~$\Enu^x[G\,\Enu^{X_t}[F]]$, because~$y\mapsto\Enu^y[F]$ is bounded and continuous. So the identity holds for the limit family, and a monotone class argument extends it to bounded Borel~$F$ and bounded~$\mathcal F_t$-measurable~$G$. The limit family is Borel in the starting point, because it is continuous.
+
+\emph{Step 6.} We prove the strong Markov property. Let~$\sigma$ be a stopping time, and for~$l\in\N$ let~$\sigma_l\coloneqq2^{-l}(\lfloor2^l\sigma\rfloor+1)$, which is a stopping time with values in~$2^{-l}\N\cup\{\infty\}$. Let~$F$ be a bounded continuous function on~$\PathSpace$ and~$A\in\mathcal F_\sigma$. Each event~$A\cap\{\sigma_l=q\}$ belongs to~$\mathcal F_q$, so Step~5 at the times~$q\in2^{-l}\N$ gives
+\begin{equation*}
+\Enu^x\bigl[\indc_{A\cap\{\sigma<\infty\}}F(X_{\sigma_l+\cdot})\bigr]=\Enu^x\bigl[\indc_{A\cap\{\sigma<\infty\}}\Enu^{X_{\sigma_l}}[F]\bigr]\,.
+\end{equation*}
+As~$l\to\infty$, the times~$\sigma_l$ decrease to~$\sigma$. The paths are continuous, and so are~$F$ and~$y\mapsto\Enu^y[F]$, so both sides converge, and the identity holds with~$\sigma$ in place of~$\sigma_l$. A monotone class argument extends it to bounded Borel~$F$.
+
+\emph{Step 7.} We prove~(iv). By Step~5 the operators~$P_t$ form a semigroup, and by~(i) they map bounded continuous functions to continuous functions. The set of paths which enter~$B_R$ during~$[0,T]$ is open in~$\PathSpace$. So~\eqref{e.selection.far} holds for the limit family as well, by the portmanteau theorem~\cite[Theorem~2.1]{Billingsley99}: for all~$R,T>0$,
+\begin{equation*}
+\lim_{|x|\to\infty}\Pnu^x\bigl[X_s\in B_R\text{ for some }s\in[0,T]\bigr]=0\,.
+\end{equation*}
+Hence, for~$f\in C_c(\Rd)$, $P_tf(x)\to0$ as~$|x|\to\infty$, uniformly in~$t\in[0,T]$. Each~$P_t$ is a contraction of the supremum norm, so~$P_t$ maps~$C_0(\Rd)$ into itself.
+
+For the strong continuity, let~$f\in C_c(\Rd)$ and~$\eps>0$. By the decay just proved, there is a ball~$B_\rho$ outside which~$|P_tf|+|f|\leq\eps$ for all~$t\leq1$. The laws started in the closed ball form a compact set, by~(i), hence a tight family~\cite[Theorem~5.2]{Billingsley99}. So the probability that the path moves by more than a given distance before the time~$t$ tends to zero as~$t\downarrow0$, uniformly over these starting points. With the uniform continuity of~$f$, this gives~$P_tf\to f$ uniformly on the ball, and so~$\|P_tf-f\|_\infty\leq2\eps$ for small~$t$. The strong continuity on~$C_0(\Rd)$ follows by density.
+\end{proof}
+
+The second lemma of this subsection gives the duality between two families whose occupation functions are adjoint. We use it for the streams~$\k$ and~$-\k$, at positive and at zero viscosity.
+
+\begin{lemma}[Duality from occupation functions]
+\label{l.duality}
+Let~$(\Pnu^x)_{x\in\Rd}$ and~$(\widetilde\Pnu^x)_{x\in\Rd}$ be Markov families, with expectations~$\Enu^x$ and~$\widetilde\Enu^x$, and let~$P_tf(x)\coloneqq\Enu^x[f(X_t)]$ and~$\widetilde P_tf(x)\coloneqq\widetilde\Enu^x[f(X_t)]$. Suppose that, for every~$M,\lambda\in\N$ and all~$f,g\in C^\infty_c(\cu_M)$,
+\begin{equation}
+\label{e.duality.killed}
+\int_{\cu_M}g(x)\,\Enu^x\biggl[\int_0^{\tau(\cu_M)}e^{-\lambda s}f(X_s)\,ds\biggr]dx=\int_{\cu_M}f(x)\,\widetilde\Enu^x\biggl[\int_0^{\tau(\cu_M)}e^{-\lambda s}g(X_s)\,ds\biggr]dx\,.
+\end{equation}
+Then, for every~$t\geq0$ and all~$f,g\in C_c(\Rd)$,
+\begin{equation}
+\label{e.duality}
+\int_{\Rd}g\,P_tf\,dx=\int_{\Rd}f\,\widetilde P_tg\,dx
+\end{equation}
+and
+\begin{equation}
+\label{e.duality.lebesgue}
+\int_{\Rd}P_tf\,dx=\int_{\Rd}f\,dx\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let~$f,g\in C^\infty_c(\Rd)$ and~$\lambda\in\N$. The exit times~$\tau(\cu_M)$ increase to infinity on every path. So, as~$M\to\infty$, the inner expectation on the left of~\eqref{e.duality.killed} converges to~$\int_0^\infty e^{-\lambda s}P_sf(x)\,ds$ for every~$x$, and it is bounded by~$\lambda^{-1}\|f\|_\infty$; likewise on the right. By dominated convergence,
+\begin{equation*}
+\int_0^\infty e^{-\lambda s}\biggl(\int_{\Rd}g\,P_sf\,dx-\int_{\Rd}f\,\widetilde P_sg\,dx\biggr)ds=0\,.
+\end{equation*}
+The difference in parentheses is a bounded function of~$s$, and it is continuous because the paths are. So it vanishes identically, by Lemma~\ref{l.laplace.transform.uniqueness}. This is~\eqref{e.duality} for smooth~$f$ and~$g$, and it extends to~$C_c(\Rd)$ by uniform approximation with supports in a fixed compact set, since~$P_t$ and~$\widetilde P_t$ are contractions of the supremum norm. For~\eqref{e.duality.lebesgue}, let~$f\geq0$ and take~$0\leq g_i\uparrow1$ in~$C_c(\Rd)$. Then~$\widetilde P_tg_i\uparrow1$, and monotone convergence on both sides of~\eqref{e.duality} gives~\eqref{e.duality.lebesgue}, which extends to all~$f\in C_c(\Rd)$ by linearity.
+\end{proof}
+
+\subsection{The viscous laws}
+\label{ss.exits.laws}
+
+For~$\bfj\in\Omegareg$ and~$\nu>0$, we construct the diffusion with generator~$\nabla\cdot(\nu\Id\pm\ktilde)\nabla$ and express its killed resolvents through its exits from cubes (Proposition~\ref{p.viscous.process}). On~$\Omegareg$ the stream is locally H\"older continuous and grows at most like the square root of the distance, by~\eqref{e.ktilde.modulus} and~\eqref{e.ktilde.growth}. The laws are limits of diffusions with smooth compactly supported streams, by Lemma~\ref{l.selection}.
+
+The tightness comes from the next lemma, which bounds fast exits from a cube at positive viscosity. Its bound depends on the stream only through the oscillation~$\osc_U\h\coloneqq\sup_{x,y\in U}|\h(x)-\h(y)|$ on the cube. The prefactor is a power of the ratio of the oscillation to the viscosity, and the exponent is proportional to the side length of the cube divided by the sum of the viscosity and the oscillation. For a stream which grows like the square root of the distance, the bound therefore improves as the cube grows.
+
+\begin{lemma}[Discounted exits from a cube]
+\label{l.containment}
+There exists~$C(d)<\infty$ such that, for every~$x_0\in\Rd$, all~$r,\nu,\lambda>0$ and every bounded continuous~$\h:x_0+r\cu_0\to\Rskew$,
+\begin{equation}
+\label{e.containment}
+\sup_{x_0+\frac r3\cu_0}\Bigl(1-\lambda R^{\h,\,x_0+r\cu_0}_{\nu,\lambda}1\Bigr)\leq C\Bigl(1+\frac{\osc_{x_0+r\cu_0}\h}{\nu}\Bigr)^{C}\exp\biggl(-\frac{r\sqrt{\nu\lambda}}{C\bigl(\nu+\osc_{x_0+r\cu_0}\h\bigr)}\biggr)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let~$u\coloneqq1-\lambda R^{\h,\,x_0+r\cu_0}_{\nu,\lambda}1$. By Lemma~\ref{l.cube.resolvent}(iii), $0\leq u\leq1$. Moreover~$u-1\in H^1_0(x_0+r\cu_0)$ and~$\lambda u-\nabla\cdot\a\nabla u=0$, where by~\eqref{e.constant.skew} we may take~$\a=\nu\Id+\h-\h(x_0)$. Neither~$u$ nor the two sides of~\eqref{e.containment} change when~$\nu$, $\lambda$ and the stream are divided by the same number. Dividing by~$\nu+\osc_{x_0+r\cu_0}\h$, we may therefore assume that this number is one. Then~$|\a|\leq1$ and~$\xi\cdot\a\xi=\nu|\xi|^2$, and we must bound~$u$ by~$C\nu^{-C}\exp(-r\sqrt{\nu\lambda}/C)$.
+
+Let~$\eta$ be a Lipschitz function which vanishes on the boundary of~$x_0+r\cu_0$. We test the equation with~$\eta^2u$ and absorb the cross term by Young's inequality:
+\begin{equation*}
+\lambda\int\eta^2u^2\leq\frac1\nu\int u^2|\nabla\eta|^2\,.
+\end{equation*}
+Let~$s>0$ with~$s+4/\sqrt{\nu\lambda}\leq r$. We take~$\eta$ equal to one on~$x_0+s\cu_0$ and to zero outside the cube of side length~$s+4/\sqrt{\nu\lambda}$ centred at~$x_0$, with~$|\nabla\eta|\leq\sqrt{\nu\lambda}/2$, and obtain
+\begin{equation*}
+\int_{x_0+s\cu_0}u^2\leq\frac15\int_{x_0+(s+4/\sqrt{\nu\lambda})\cu_0}u^2\,.
+\end{equation*}
+Applied~$\lfloor r\sqrt{\nu\lambda}/8\rfloor$ times, starting from~$s=\nf r2$, this bounds the integral of~$u^2$ over~$x_0+\nf r2\,\cu_0$ by~$5^{1-r\sqrt{\nu\lambda}/8}r^d$.
+
+Since~$u\geq0$, it is a subsolution: $-\nabla\cdot\a\nabla u=-\lambda u\leq0$. Moser's iteration, as in the proof of the local maximum principle~\cite[Theorem~8.17]{GilbargTrudinger}, involves the coefficient only through the ratio of~$|\a|$ to the ellipticity constant, which is at most~$1/\nu$. Each step, from an exponent~$p$ to a fixed multiple of it, multiplies the bound by at most~$(Cp/\nu)^{C/p}$, and the product of these factors is a power of~$1/\nu$. So, for every~$y\in x_0+\nf r3\,\cu_0$,
+\begin{equation*}
+u(y)\leq C\nu^{-C}\biggl(r^{-d}\int_{B_{r/12}(y)}u^2\biggr)^{\nf12}\,.
+\end{equation*}
+The ball~$B_{r/12}(y)$ lies in~$x_0+\nf r2\,\cu_0$, and the two bounds give the claim.
+\end{proof}
+
+Fix~$\chi\in C^\infty_c(B_2)$ with~$0\leq\chi\leq1$ and~$\chi=1$ on~$B_1$, let~$\chi_r\coloneqq\chi(\cdot/r)$ for~$r>0$, and let~$\iota_n$, $n\in\N$, be a standard mollifier supported in~$B_{2^{-n}}$. For a path~$X\in\PathSpace$ and~$T,\delta>0$, let
+\begin{equation*}
+w_T(X,\delta)\coloneqq\sup\bigl\{|X_t-X_s|\,:\,0\leq s\leq t\leq T,\ t-s\leq\delta\bigr\}
+\end{equation*}
+be the modulus of continuity of~$X$ on~$[0,T]$. By the Arzel\`a--Ascoli criterion~\cite[Theorem~2.4.10]{KaratzasShreve91}, a family~$\mathcal P$ of laws on~$\PathSpace$ which give probability one to the paths started in a fixed compact set is tight if and only if, for all~$T,\eta>0$,
+\begin{equation}
+\label{e.tightness.criterion}
+\lim_{\delta\downarrow0}\,\sup_{\mathbf Q\in\mathcal P}\,\mathbf Q\bigl[w_T(X,\delta)>\eta\bigr]=0\,.
+\end{equation}
+
+\begin{proposition}[The viscous laws]
+\label{p.viscous.process}
+Let~$\bfj\in\Omegareg$. For either sign and every~$\nu>0$, there exists a Markov family~$(\Pnu^{\k,x}_\nu)_{x\in\Rd}$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The family is strong Markov and~$C_0$-Feller, and the map~$(\nu,x)\mapsto\Pnu^{\k,x}_\nu$ is continuous on~$(0,\infty)\times\Rd$. For fixed~$\nu$, the map~$(\bfj,x)\mapsto\Pnu^{\k(\bfj),x}_\nu$ is~$\mathcal F\otimes\mathcal B(\Rd)$-measurable on~$\Omegareg\times\Rd$.
+\item For every bounded open cube~$Q$, $\lambda\geq0$, $f\in C_b(Q)$ and~$x\in Q$,
+\begin{equation}
+\label{e.viscous.killed}
+R^{\k,Q}_{\nu,\lambda}f(x)=\Enu^{\k,x}_\nu\biggl[\int_0^{\tau(Q)}e^{-\lambda s}f(X_s)\,ds\biggr]\,,
+\end{equation}
+where the left side is the representative in~$C_0(Q)$ of Lemma~\ref{l.cube.holder}. In particular~$\Enu^{\k,x}_\nu[\tau(Q)]<\infty$.
+\end{enumerate}
+It is the only Markov family which satisfies~\eqref{e.viscous.killed} for the cubes~$\cu_M$, $M\in\N$, every~$\lambda>0$ and every~$f\in C^\infty_c(\cu_M)$.
+\end{proposition}
+
+By~(b), the resolvents of the family, killed at the exit from a cube, are the resolvents of the operator~$\nabla\cdot(\nu\Id+\ktilde)\nabla$ with zero boundary values, and this determines the family. In this sense~$\Pnu^{\k,x}_\nu$ is the law of the diffusion of Section~\ref{ss.assumptions} started at~$x$.
+
+\begin{proof}
+Fix~$\bfj\in\Omegareg$ and the sign~$+$. The proof applies Lemma~\ref{l.selection} to diffusions with smooth streams: Step~1 identifies their occupation functions, Step~2 proves the convergence of these functions, and Step~3 the tightness. The heart of the proof is the exit bound~\eqref{e.smooth.exit} in Step~3, which is uniform in the approximation because the stream grows slowly.
+
+The fields~$\h_n\coloneqq\iota_n*(\chi_n\ktilde)$, $n\in\N$, are smooth, compactly supported and antisymmetric. They converge to~$\ktilde$ locally uniformly as~$n\to\infty$, since~$\h_n=\iota_n*\ktilde$ on~$B_{n-1}$. Their values at~$x$ are averages of values of~$\chi_n\ktilde$ in~$B_1(x)$, so by~\eqref{e.ktilde.growth} there is~$S_0<\infty$, which depends on~$\bfj$, such that, for every~$n\in\N$ and~$x\in\Rd$,
+\begin{equation}
+\label{e.smooth.growth}
+|\h_n(x)|\leq S_0\,(1+|x|)^{\nf12}\,.
+\end{equation}
+Let~$b_n$ be the vector field with the components~$(b_n)_k\coloneqq\sum_{i=1}^d\partial_i(\h_n)_{ik}$, so that~$\nabla\cdot(\nu\Id+\h_n)\nabla\phi=\nu\Delta\phi+b_n\cdot\nabla\phi$ for smooth~$\phi$, by antisymmetry. For~$\nu>0$ and~$x\in\Rd$, let~$\Pnu^x_{\nu,n}$ be the law of the solution of
+\begin{equation*}
+X_t=x+\sqrt{2\nu}\,W_t+\int_0^tb_n(X_s)\,ds\,,\qquad t\geq0\,,
+\end{equation*}
+where~$W$ is a standard Brownian motion in~$\Rd$. The drift is smooth and bounded, so these laws form a Markov family.
+
+\emph{Step 1.} We show that, for every bounded open cube~$Q$, $\lambda>0$, $x\in\overline Q$ and every~$f$ which is the restriction to~$Q$ of a function in~$C^\infty_c(\Rd)$,
+\begin{equation}
+\label{e.smooth.killed}
+R^{\h_n,Q}_{\nu,\lambda}f(x)=\Enu^x_{\nu,n}\biggl[\int_0^{\tau(Q)}e^{-\lambda s}f(X_s)\,ds\biggr]\,.
+\end{equation}
+The function~$u\coloneqq R^{\h_n,Q}_{\nu,\lambda}f$ belongs to~$C_0(Q)$ (Lemma~\ref{l.cube.holder}), and it is smooth in~$Q$, because the coefficient and~$f$ are~\cite[Corollary~8.11]{GilbargTrudinger}. Let~$x\in Q$, and let~$0<r<1$ be so large that~$x\in Q_r$. By It\^o's formula up to the exit from~$Q_r$, for every~$t\geq0$,
+\begin{equation*}
+u(x)=\Enu^x_{\nu,n}\biggl[e^{-\lambda(t\wedge\tau(Q_r))}u\bigl(X_{t\wedge\tau(Q_r)}\bigr)+\int_0^{t\wedge\tau(Q_r)}e^{-\lambda s}f(X_s)\,ds\biggr]\,.
+\end{equation*}
+We let~$r\uparrow1$ and then~$t\to\infty$. The exit times~$\tau(Q_r)$ increase to~$\tau(Q)$, and~$u$ is continuous on~$\overline Q$ and vanishes on~$\partial Q$, so dominated convergence gives~\eqref{e.smooth.killed}. For~$x\in\partial Q$ both sides vanish.
+
+\emph{Step 2.} Let~$Q$ be a bounded open cube, $\lambda>0$ and~$f\in C^\infty_c(Q)$, and let~$\nu_n\to\nu$ in~$(0,\infty)$. We show that
+\begin{equation}
+\label{e.smooth.convergence}
+R^{\h_n,Q}_{\nu_n,\lambda}f\to R^{\k,Q}_{\nu,\lambda}f\qquad\text{uniformly on }\overline Q\,.
+\end{equation}
+The streams~$\h_n$ converge to~$\ktilde$ uniformly on~$Q$, so the functions on the left converge in~$H^1_0(Q)$, by Lemma~\ref{l.cube.comparison}(i). Each of them solves the equation without discount whose load is~$f$ minus~$\lambda$ times the solution, and this load is bounded by~$2\|f\|_\infty$. The streams are bounded on~$Q$, uniformly in~$n$, by~\eqref{e.smooth.growth}, and the viscosities are bounded from below. By Lemma~\ref{l.cube.holder}, the solutions are therefore uniformly H\"older continuous on the closed cube, and their convergence in~$L^2(Q)$ implies~\eqref{e.smooth.convergence}.
+
+\emph{Step 3.} We bound the exits of the smooth diffusions. Let~$0<a\leq b<\infty$ and~$T>0$. By~\eqref{e.smooth.killed} with~$f=1$ and~$\lambda=1/T$, the Laplace transform of the exit time from a cube is one minus~$\lambda$ times the killed resolvent of the function one. So Markov's inequality and Lemma~\ref{l.containment} give, for every~$n\in\N$, $\nu\in[a,b]$, $x_0\in\Rd$, $r>0$ and~$x\in x_0+\nf r3\,\cu_0$,
+\begin{equation}
+\label{e.smooth.exit}
+\Pnu^x_{\nu,n}\bigl[\tau(x_0+r\cu_0)\leq T\bigr]\leq e\,\Enu^x_{\nu,n}\bigl[e^{-\tau(x_0+r\cu_0)/T}\bigr]\leq C\Bigl(1+\frac\sigma a\Bigr)^C\exp\biggl(-\frac{r\sqrt{a/T}}{C(b+\sigma)}\biggr)\,,
+\end{equation}
+where~$C(d)<\infty$ and~$\sigma$ is any bound for the oscillation of~$\h_n$ on~$x_0+r\cu_0$. By~\eqref{e.smooth.growth}, we may take~$\sigma=2S_0(1+|x_0|+\sqrt d\,r)^{\nf12}$. We use~\eqref{e.smooth.exit} three times.
+
+First, for~$x_0=0$ the right side of~\eqref{e.smooth.exit} tends to zero as~$r\to\infty$, since~$\sigma$ is then at most a multiple of~$r^{\nf12}$. So, for every compact set~$K\subseteq\Rd$,
+\begin{equation}
+\label{e.smooth.large}
+\lim_{r\to\infty}\,\sup\Bigl\{\Pnu^x_{\nu,n}\bigl[\tau(r\cu_0)\leq T\bigr]\,:\,n\in\N,\ \nu\in[a,b],\ x\in K\Bigr\}=0\,.
+\end{equation}
+
+Second, let~$\eta>0$ and~$\rho\geq1$, and let~$0<\delta\leq T$. Suppose that a path stays in~$\rho\cu_0$ up to the time~$T$ and that~$w_T(X,\delta)>\eta$. Then there is an integer~$0\leq i\leq T/\delta$ such that the path moves by more than~$\eta$ between two times of the interval~$[i\delta,(i+2)\delta]$. During this interval it leaves the cube of side length~$d^{-\nf12}\eta$ centred at~$X_{i\delta}$, which lies in the ball of radius~$\nf\eta2$ about its centre.
+
+The oscillations of the streams~$\h_n$ on the cubes of this side length with centres in~$\rho\cu_0$ are bounded uniformly in~$n$ and in the centre, by~\eqref{e.smooth.growth}. So the Markov property at the times~$i\delta$ and~\eqref{e.smooth.exit}, with~$2\delta$ in place of~$T$, give, for every~$n\in\N$, $\nu\in[a,b]$ and~$x\in\Rd$,
+\begin{equation*}
+\Pnu^x_{\nu,n}\bigl[w_T(X,\delta)>\eta\,,\ \tau(\rho\cu_0)>T\bigr]\leq\Bigl(1+\frac T\delta\Bigr)C'\exp\bigl(-(C'\delta)^{-\nf12}\bigr)\,,
+\end{equation*}
+where~$C'<\infty$ depends on~$(d,a,b,\eta,\rho,S_0)$. The right side tends to zero as~$\delta\downarrow0$. With~\eqref{e.smooth.large} and the criterion~\eqref{e.tightness.criterion}, this shows that, for every compact set~$K\subseteq\Rd$,
+\begin{equation}
+\label{e.smooth.tight}
+\text{the laws }\bigl\{\Pnu^x_{\nu,n}\,:\,n\in\N,\ \nu\in[a,b],\ x\in K\bigr\}\text{ are tight.}
+\end{equation}
+
+Third, let~$R>0$ and let~$|x|_\infty\geq2R$, where~$|\cdot|_\infty$ is the maximum norm. The cube~$x+|x|_\infty\cu_0$ does not meet~$B_R$, so a path from~$x$ which enters~$B_R$ before the time~$T$ leaves this cube before~$T$. On this cube~$\sigma$ is at most a multiple of~$(1+|x|)^{\nf12}$, and~\eqref{e.smooth.exit} gives
+\begin{equation}
+\label{e.smooth.far}
+\lim_{|x|\to\infty}\,\sup\Bigl\{\Pnu^x_{\nu,n}\bigl[X_s\in B_R\text{ for some }s\in[0,T]\bigr]\,:\,n\in\N,\ \nu\in[a,b]\Bigr\}=0\,.
+\end{equation}
+
+\emph{Step 4.} We construct the laws and prove the first sentence of~\textup{(a)}. Let~$\nu_n\to\nu$ in~$(0,\infty)$. The Markov families~$(\Pnu^x_{\nu_n,n})_{x\in\Rd}$, $n\in\N$, satisfy the hypotheses of Lemma~\ref{l.selection}, with the collection of all bounded open cubes: (a) is~\eqref{e.smooth.tight}, for an interval~$[a,b]$ which contains the sequence~$(\nu_n)$, and~(b) holds by~\eqref{e.smooth.killed} and~\eqref{e.smooth.convergence}, with the limits~$R^{\k,Q}_{\nu,\lambda}f$. These limits do not depend on the sequence~$(\nu_n)$. So the lemma gives one strong Markov family~$(\Pnu^{\k,x}_\nu)_{x\in\Rd}$, for each~$\nu>0$, such that
+\begin{equation}
+\label{e.smooth.limit}
+\Pnu^{x_n}_{\nu_n,n}\to\Pnu^{\k,x}_\nu\quad\text{weakly, whenever }x_n\to x\text{ and }\nu_n\to\nu\text{ in }(0,\infty)\,.
+\end{equation}
+It satisfies~\eqref{e.viscous.killed} for~$\lambda>0$ and~$f\in C^\infty_c(Q)$, by part~(iii) of the lemma, and it is~$C_0$-Feller, by part~(iv) and~\eqref{e.smooth.far}. If~$(\nu_k,x_k)\to(\nu,x)$, we choose~$n_k\to\infty$ with~$\dLP(\Pnu^{x_k}_{\nu_k,n_k},\Pnu^{\k,x_k}_{\nu_k})\leq1/k$; by~\eqref{e.smooth.limit}, which holds also along subsequences, the laws~$\Pnu^{x_k}_{\nu_k,n_k}$ converge to~$\Pnu^{\k,x}_\nu$, and so do the laws~$\Pnu^{\k,x_k}_{\nu_k}$. This is the continuity in~$(\nu,x)$.
+
+\emph{Step 5.} We prove~\textup{(b)}, the uniqueness and the measurability. Let~$Q$ be a bounded open cube, $x\in Q$ and~$f\in C_b(Q)$. For~$\lambda>0$, let~$f_i\in C^\infty_c(Q)$ be bounded by~$\|f\|_\infty$ and converge to~$f$ locally uniformly in~$Q$. The functions~$f_i$ converge to~$f$ in~$L^2(Q)$, so their killed resolvents converge to that of~$f$ in~$L^2(Q)$, and uniformly on~$\overline Q$, as in Step~2. So~\eqref{e.viscous.killed} passes from~$f_i$ to~$f$, by dominated convergence on the right side.
+
+For~$\lambda=0$ we let~$\lambda\downarrow0$. The energy estimate and Poincar\'e's inequality bound the function~$u_\lambda=R^{\k,Q}_{\nu,\lambda}f$ in~$L^2(Q)$ uniformly in~$\lambda$. It solves the equation without discount and with the load~$f-\lambda u_\lambda$, which is bounded by~$2\|f\|_\infty$ and converges to~$f$ in~$L^2(Q)$. So the left side of~\eqref{e.viscous.killed} converges as before. On the right side, for~$f=1$ monotone convergence gives~$\Enu^{\k,x}_\nu[\tau(Q)]=R^{\k,Q}_{\nu,0}1(x)<\infty$, and then dominated convergence applies to every~$f$.
+
+Let~$(\Pnu^x)_{x\in\Rd}$ be a Markov family which satisfies~\eqref{e.viscous.killed} for the cubes~$\cu_M$, $M\in\N$, every~$\lambda>0$ and~$f\in C^\infty_c(\cu_M)$. By Step~1 of the proof of Lemma~\ref{l.selection}, the processes~\eqref{e.stopped.process} with~$Q=\cu_M$ and~$u=R^{\k,\cu_M}_{\nu,\lambda}f$ are martingales under each~$\Pnu^x$. So~$\Pnu^x=\Pnu^{\k,x}_\nu$, by part~(ii) of that lemma. Finally, the solution of the stochastic differential equation is a measurable function of the sample, the starting point and the Brownian path, because its drift is. So~$(\bfj,x)\mapsto\Pnu^{\k(\bfj),x}_\nu$ is measurable, as the pointwise limit of the maps~$(\bfj,x)\mapsto\Pnu^x_{\nu,n}$.
+\end{proof}
+
+The viscous laws inherit the covariance of the shells under the translations and the dilations of the sample. For~$m\in\Z$, the triadic dilation of a path is
+\begin{equation*}
+(\Theta_mX)_t\coloneqq3^{-m}X_{3^{(2-\gamma)m}t}\,,\qquad t\geq0\,.
+\end{equation*}
+
+\begin{lemma}[Covariance of the viscous laws]
+\label{l.stopped.identities}
+Let~$\bfj\in\Omegareg$, $\nu>0$, $x,z\in\Rd$ and~$m\in\Z$. For both signs, the law of~$X-z$ under~$\Pnu^{\k(\bfj),x+z}_\nu$ is~$\Pnu^{\k(\tau_z\bfj),x}_\nu$, and the law of~$\Theta_mX$ under~$\Pnu^{\k(\bfj),3^mx}_\nu$ is~$\Pnu^{\k(T_m\bfj),x}_{3^{-\gamma m}\nu}$.
+\end{lemma}
+
+\begin{proof}
+The laws of~$X-z$ under~$\Pnu^{\k(\bfj),x+z}_\nu$, $x\in\Rd$, form a Markov family. Let~$Q$ be a bounded open cube, $\lambda>0$ and~$f\in C^\infty_c(Q)$. The path~$X-z$ leaves~$Q$ when~$X$ leaves~$z+Q$, so by~\eqref{e.viscous.killed} on~$z+Q$ the occupation function~\eqref{e.selection.occupation} of this family is
+\begin{equation*}
+x\mapsto R^{\k(\bfj),z+Q}_{\nu,\lambda}\bigl[f(\,\cdot\,-z)\bigr](x+z)\,.
+\end{equation*}
+By Lemma~\ref{l.killed.scaling} with~$n=0$, this is~$R^{\k(\tau_z\bfj),Q}_{\nu,\lambda}f$. The uniqueness in Proposition~\ref{p.viscous.process}, for the sample~$\tau_z\bfj$, gives the first assertion.
+
+The laws of~$\Theta_mX$ under~$\Pnu^{\k(\bfj),3^mx}_\nu$, $x\in\Rd$, also form a Markov family. The path~$\Theta_mX$ leaves~$Q$ at the time~$3^{-(2-\gamma)m}\tau(3^mQ)(X)$, and the substitution~$s\mapsto3^{-(2-\gamma)m}s$ in the integral shows that the occupation function of this family is
+\begin{equation*}
+x\mapsto3^{-(2-\gamma)m}R^{\k(\bfj),3^mQ}_{\nu,\,3^{-(2-\gamma)m}\lambda}\bigl[f(3^{-m}\,\cdot\,)\bigr](3^mx)\,.
+\end{equation*}
+By Lemma~\ref{l.killed.scaling} with~$z=0$ and~$n=m$, this is~$R^{\k(T_m\bfj),Q}_{3^{-\gamma m}\nu,\lambda}f$, and the uniqueness for the sample~$T_m\bfj$ at the viscosity~$3^{-\gamma m}\nu$ gives the second assertion.
+\end{proof}
+
+\subsection{Exits at fixed and at vanishing viscosity}
+\label{ss.exits.abk}
+
+We give the viscous laws the exit estimates of Proposition~\ref{p.abk.exit}, bound the tails of the threshold in these estimates, and prove that fast exits from a large cube remain unlikely as~$\nu\downarrow0$ (Lemma~\ref{l.vanishing.exit}).
+
+By~\eqref{e.viscous.killed} with~$\lambda=0$ and~$f=1$ and by the strong Markov property, the families of Proposition~\ref{p.viscous.process} are admissible in the sense of Section~\ref{ss.model.abk}, for both signs. So Proposition~\ref{p.abk.exit} applies to them. Its exit bound~\eqref{e.exit.bound} is the next statement, which is the estimate~\eqref{e.visc.exit.threshold} of Section~\ref{ss.ideas.limit}. Here~$b_{m,\nu}(t)$ is as in~\eqref{e.exit.scale}, and~$S_{m,\nu}(z)$ is the threshold~\eqref{e.exit.threshold}, a fixed multiple of~$3^{Y_m(z;\nu)}$ for the random integer~$Y_m(z;\nu)$ of Proposition~\ref{p.abk.exit}.
+
+\begin{proposition}[Exits of the viscous laws]
+\label{p.abk.transfer}
+There exists~$c(d,\cstar)>0$ such that, for every~$\nu>0$, $m\in\Z$ and~$z\in\Rd$, on the event~$\Omegareg\cap\{S_{m,\nu}(z)<\infty\}$, which has probability one, for both signs and every~$t>0$ with~$b_{m,\nu}(t)\geq S_{m,\nu}(z)$,
+\begin{equation}
+\label{e.abk.exit}
+\sup_{x\in z+\cu_{m-1}}\Pnu^{\pm\k,x}_\nu\bigl[\tau(z+\cu_m)\leq t\bigr]\leq e^{-cb_{m,\nu}(t)}\,.
+\end{equation}
+\end{proposition}
+
+The event has probability one by~\eqref{e.exit.Y.tail}. The same tail bound shows that the threshold has a tail which is uniform in the scale, the position and the viscosity. In the next lemma, $\ell_\gamma=1+|\log\gamma|$, as in Section~\ref{ss.model.sample}.
+
+\begin{lemma}[Tails of the threshold]
+\label{l.abk.threshold}
+There exist constants~$c,C,u_0\in(0,\infty)$, depending only on~$(d,\cstar)$, such that, for every~$m\in\Z$, $\nu>0$ and~$z\in\Rd$, the law of~$S_{m,\nu}(z)$ does not depend on~$z$,
+\begin{equation}
+\label{e.abk.threshold}
+\P\bigl[S_{m,\nu}(z)>u\bigr]\leq\exp\bigl(-c\gamma^{-1}\ell_\gamma^{-6}u\bigr)\qquad\text{for every }u\geq u_0\,,
+\end{equation}
+and
+\begin{equation}
+\label{e.abk.threshold.all}
+\P\bigl[S_{m,\nu}(z)>u\bigr]\leq Ce^{-cu}\qquad\text{for every }u\geq0\,.
+\end{equation}
+Consequently~$\E[S_{m,\nu}(z)^p]^{\nf1p}\leq C$ for every~$1\leq p\leq c\gamma^{-1}\ell_\gamma^{-6}$.
+\end{lemma}
+
+\begin{proof}
+Since~$Y_m(z;\nu)=Y_m(0;\nu)\circ\tau_z$ and~$\tau_z$ preserves~$\P$ (Lemma~\ref{l.shell.law}), the law does not depend on~$z$. Let~$C'(d,\cstar)$ be the constant of~\eqref{e.exit.Y.tail}. For~$\gamma_0$ small enough we have~\eqref{e.gamma.small}
+\begin{equation}
+\label{e.threshold.gamma}
+\gamma^{-1}\ell_\gamma^{-6}\geq\max\bigl\{1,\,2C'\log2\bigr\}\,.
+\end{equation}
+By~\eqref{e.exit.threshold}, $S_{m,\nu}(z)$ is~$3^{Y_m(z;\nu)}$ times a prefactor, and the number~$u_0\coloneqq48\delta_0^{-2}$ is at least three times this prefactor. For~$u\geq u_0$, the event~$\{S_{m,\nu}(z)>u\}$ is therefore~$\{Y_m(z;\nu)>N\}$ for an integer~$N\geq1$ with~$3^N\geq u/u_0$, and~\eqref{e.exit.Y.tail} gives
+\begin{equation*}
+\P\bigl[S_{m,\nu}(z)>u\bigr]\leq2\exp\bigl(-(C'u_0)^{-1}\gamma^{-1}\ell_\gamma^{-6}u\bigr)\,.
+\end{equation*}
+By~\eqref{e.threshold.gamma}, the factor~$2$ is absorbed by halving the exponent, which is~\eqref{e.abk.threshold} with~$c=(2C'u_0)^{-1}$. Since~$\gamma^{-1}\ell_\gamma^{-6}\geq1$, \eqref{e.abk.threshold.all} follows, with~$C=e^{cu_0}$ to cover~$u<u_0$. Integrating~\eqref{e.abk.threshold} bounds the norm of~$(S_{m,\nu}(z)-u_0)_+$ in~$L^p(\P)$ by~$p\gamma\ell_\gamma^6/c$, which is at most one in the stated range.
+\end{proof}
+
+We now let~$\nu\downarrow0$. By~\eqref{e.viscous.killed} with~$f=1$, for every bounded open cube~$Q$, $\lambda>0$ and~$x\in\overline Q$,
+\begin{equation}
+\label{e.exit.laplace}
+\Enu^{\pm\k,x}_\nu\bigl[e^{-\lambda\tau(Q)}\bigr]=1-\lambda R^{\pm\k,Q}_{\nu,\lambda}1(x)\,,
+\end{equation}
+and the right side is continuous on~$\overline Q$. The next lemma says that fast exits from a large cube remain unlikely as~$\nu\downarrow0$. Its rates are
+\begin{equation*}
+\lambda_n\coloneqq3^{-(2-\gamma)(n-1)}\,,\qquad n\in\Z\,.
+\end{equation*}
+
+\begin{lemma}[Exits at vanishing viscosity]
+\label{l.vanishing.exit}
+There exists~$c(d,\cstar,\gamma)>0$ with the following property. For~$m,n\in\Z$ with~$m-n\ge d+3$ and $z\in3^{m-2}\Zd$, there is an event~$A_{m,n}(z)\in\mathcal F$, contained in~$\Omega_{\mathrm{cc}}$ and of probability at least~$1-e^{-c3^{m-n}}$, on which there exists~$0<\nu_*\le3^{\gamma n}$ such that for both signs, all~$x\in z+\overline\cu_{m-1}$, $0<\nu\le\nu_*$ and $t>0$,
+\begin{equation}
+\label{e.small.viscosity.exit}
+\Pnu^{\pm\k,x}_\nu[\tau(z+\cu_m)\le t]\le e^{\lambda_n t-c3^{m-n}}\,.
+\end{equation}
+On~$A_{m,n}(z)$ we also have $1-\lambda_n(R_{0,\lambda_n}^{\pm\k,z+\cu_m}1)(x)\le e^{-2c3^{m-n}}$ for both signs and every~$x\in z+\overline\cu_{m-1}$.
+\end{lemma}
+
+\begin{proof}
+Proposition~\ref{p.abk.exit} bounds the Laplace transform of the exit time at the diffusive rate of a smaller scale, and we compare this rate with~$\lambda_n$. Let~$m$, $n$ and~$z$ be as in the statement, and let~$0<\nu\leq3^{\gamma n}$. Since~$m-n\geq d+3$, we have~$3^{m-n}\geq16$. So, by~\eqref{e.exit.transform} for the viscous laws, on the event~$\Omegareg\cap\{Y_m(z;\nu)\leq m-n\}$, for both signs and with~$t_n\coloneqq3^{2n}/\nueff(3^n)$,
+\begin{equation}
+\label{e.exit.transform.laws}
+\sup_{x\in z+\cu_{m-1}}\Enu^{\pm\k,x}_\nu\Bigl[\exp\bigl(-\tau(z+\cu_m)/t_n\bigr)\Bigr]\leq\exp\bigl(-c'3^{m-n}\bigr)\,,
+\end{equation}
+where~$c'(d,\cstar)>0$ is the constant of~\eqref{e.exit.transform}. Since~$\nu\leq3^{\gamma n}$, we have~$\nueff(3^n)\leq(1+\cstar/\gamma)^{\nf12}3^{\gamma n}$, and therefore
+\begin{equation*}
+\lambda_nt_n=\frac{3^{2-\gamma}\,3^{\gamma n}}{\nueff(3^n)}\geq3^{2-\gamma}\bigl(1+\cstar/\gamma\bigr)^{-\nf12}\,.
+\end{equation*}
+Let~$p\in(0,1]$ be the smaller of one and the right side. Then~$e^{-\lambda_n\tau}\leq(e^{-\tau/t_n})^p$ for every~$\tau\geq0$, and Jensen's inequality for the concave function~$v\mapsto v^p$ turns~\eqref{e.exit.transform.laws} into
+\begin{equation}
+\label{e.exit.discount}
+\sup_{x\in z+\overline\cu_{m-1}}\Enu^{\pm\k,x}_\nu\bigl[e^{-\lambda_n\tau(z+\cu_m)}\bigr]\leq\exp\bigl(-pc'3^{m-n}\bigr)\,;
+\end{equation}
+the supremum extends to the closed cube because the left side is continuous in~$x$, by~\eqref{e.exit.laplace}.
+
+By~\eqref{e.exit.Y.tail} and~\eqref{e.threshold.gamma}, the probability of~$\{Y_m(z;\nu)>m-n\}$ is at most~$\exp(-(2C')^{-1}3^{m-n})$, with the constant~$C'(d,\cstar)$ of~\eqref{e.exit.Y.tail}. We show that the lemma holds with the constant
+\begin{equation*}
+c\coloneqq\min\bigl\{1,\,\nf12pc',\,(2C')^{-1}\bigr\}\,,
+\end{equation*}
+which depends only on~$(d,\cstar,\gamma)$, and with the event
+\begin{equation*}
+A_{m,n}(z)\coloneqq\Omega_{\mathrm{cc}}\cap\limsup_{i\to\infty}\bigl\{Y_m(z;2^{-i}3^{\gamma n})\leq m-n\bigr\}\,.
+\end{equation*}
+Fatou's lemma, applied to the complements, gives
+\begin{equation*}
+\P\bigl[A_{m,n}(z)^c\bigr]\leq\liminf_{i\to\infty}\P\bigl[Y_m(z;2^{-i}3^{\gamma n})>m-n\bigr]\leq e^{-c3^{m-n}}\,.
+\end{equation*}
+On~$A_{m,n}(z)$, the bound~\eqref{e.exit.discount} holds at the viscosity~$2^{-i}3^{\gamma n}$ for infinitely many~$i$, and its right side is at most~$e^{-2c3^{m-n}}$. By~\eqref{e.exit.laplace} and Proposition~\ref{p.closed.cube}, as~$\nu\downarrow0$ the Laplace transforms in~\eqref{e.exit.discount} converge to~$1-\lambda_nR^{\pm\k,z+\cu_m}_{0,\lambda_n}1$, uniformly for starting points in~$z+\overline\cu_m$. So this function is at most~$e^{-2c3^{m-n}}$ on~$z+\overline\cu_{m-1}$, which is the last assertion of the lemma. By the same convergence, there is~$\nu_*\in(0,3^{\gamma n}]$ such that the left side of~\eqref{e.exit.discount} is at most~$e^{-c3^{m-n}}$ for both signs and all~$0<\nu\leq\nu_*$. Markov's inequality then gives, for~$x\in z+\overline\cu_{m-1}$ and~$t>0$,
+\begin{equation*}
+\Pnu^{\pm\k,x}_\nu\bigl[\tau(z+\cu_m)\leq t\bigr]\leq e^{\lambda_nt}\,\Enu^{\pm\k,x}_\nu\bigl[e^{-\lambda_n\tau(z+\cu_m)}\bigr]\leq e^{\lambda_nt-c3^{m-n}}\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{Tightness}
+\label{ss.exits.tight}
+
+We prove Proposition~\ref{p.tightness}. The exit bounds of Lemma~\ref{l.vanishing.exit}, on one grid of cubes at a large and at a small scale, bound the modulus of continuity of the paths under the viscous laws at small viscosities (Lemma~\ref{l.exit.grid}). Section~\ref{s.limit} uses the same lemma for the decay at infinity in the Feller property and for the modulus of continuity of the limit.
+
+From now on, $c(d,\cstar,\gamma)\in(0,1]$ is the constant for which we proved Lemma~\ref{l.vanishing.exit}. For~$N\in\N$, let~$k_N$ be the least integer~$k\geq d+3$ with~$c3^k\geq8dN$, and let
+\begin{equation}
+\label{e.grid.delta}
+\delta_N\coloneqq\frac{c\,3^{k_N}}{4\lambda_{-N-k_N}}=\frac c4\,3^{-(2-\gamma)(N+1)}\,3^{-(1-\gamma)k_N}\,.
+\end{equation}
+By the choice of~$k_N$, there is~$C(d,\cstar,\gamma)<\infty$ such that
+\begin{equation}
+\label{e.grid.kN}
+\frac{8d}c\,N\leq3^{k_N}\leq CN\,.
+\end{equation}
+The grid of level~$N$ consists of the cubes~$z+\cu_m$ with~$m\in\{N,-N\}$ and~$z\in3^{m-2}\Zd\cap\cu_{N+3}$, and we ask that the events of Lemma~\ref{l.vanishing.exit} hold on all but finitely many grids:
+\begin{equation}
+\label{e.omega.sel}
+\Omega_{\mathrm{sel}}\coloneqq\Omega_{\mathrm{cc}}\cap\bigcup_{N_0\in\N}\,\bigcap_{N\geq N_0}\,\bigcap_{m\in\{N,-N\}}\,\bigcap_{z\in3^{m-2}\Zd\cap\cu_{N+3}}A_{m,m-k_N}(z)\,.
+\end{equation}
+
+\begin{lemma}[A common exit grid]
+\label{l.exit.grid}
+The event~$\Omega_{\mathrm{sel}}$ has probability one. Let~$\bfj\in\Omega_{\mathrm{sel}}$. For both signs, every compact set~$K\subseteq\Rd$ and every~$T>0$, there exists~$N_0\in\N$ such that, for every~$N\geq N_0$, there is~$\nu_N>0$ with
+\begin{equation}
+\label{e.grid.modulus}
+\sup_{0<\nu\leq\nu_N}\,\sup_{x\in K}\,\Pnu^{\pm\k,x}_\nu\bigl[w_T(X,\delta_N)>\sqrt d\,3^{-N}\bigr]\leq\Bigl(2+\frac T{\delta_N}\Bigr)e^{-4dN}\,.
+\end{equation}
+Moreover, for all~$R,T>0$,
+\begin{equation}
+\label{e.grid.far}
+\lim_{|x|\to\infty}\,\limsup_{\nu\downarrow0}\,\Pnu^{\pm\k,x}_\nu\bigl[X_s\in B_R\text{ for some }s\in[0,T]\bigr]=0\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The grid of level~$N$ has at most~$2\cdot3^{(2N+6)d}$ cubes, and for each of them the event~$A_{m,m-k_N}(z)$ fails with probability at most~$e^{-c3^{k_N}}\leq e^{-8dN}$, by Lemma~\ref{l.vanishing.exit} and~\eqref{e.grid.kN}. Since~$9e^{-8}<1$, these probabilities are summable over the cubes and over~$N$, and~$\P[\Omega_{\mathrm{sel}}]=1$ by the Borel--Cantelli lemma.
+
+Let~$\bfj\in\Omega_{\mathrm{sel}}$, and fix a sign,~$K$,~$T$ and~$R$. By~\eqref{e.grid.kN}, $k_N<N$ for all large~$N$, and then~$\lambda_{N-k_N}\leq1$. Let~$N_0$ be so large that, for every~$N\geq N_0$, all the events in~\eqref{e.omega.sel} of level~$N$ hold, $K\cup B_R\subseteq\cu_{N-1}$ and~$\lambda_{N-k_N}T\leq4dN$.
+
+For~$N\geq N_0$, let~$\nu_N>0$ be the smallest of the viscosities~$\nu_*$ which Lemma~\ref{l.vanishing.exit} gives on the finitely many events of level~$N$, and let~$0<\nu\leq\nu_N$. Then~\eqref{e.small.viscosity.exit} holds for every cube of the grid of level~$N$, with~$n=m-k_N$. For the cube~$\cu_N$ it gives
+\begin{equation}
+\label{e.grid.large}
+\sup_{x\in K}\Pnu^{\pm\k,x}_\nu\bigl[\tau(\cu_N)\leq T\bigr]\leq\exp\bigl(\lambda_{N-k_N}T-c3^{k_N}\bigr)\leq e^{-4dN}\,,
+\end{equation}
+and for the small cubes, at the time~$2\delta_N$, for which~$2\lambda_{-N-k_N}\delta_N=\nf c2\,3^{k_N}$,
+\begin{equation}
+\label{e.grid.small}
+\sup_{y\in z+\overline\cu_{-N-1}}\Pnu^{\pm\k,y}_\nu\bigl[\tau(z+\cu_{-N})\leq2\delta_N\bigr]\leq\exp\bigl(-\tfrac c2\,3^{k_N}\bigr)\leq e^{-4dN}\qquad\bigl(z\in3^{-N-2}\Zd\cap\cu_{N+3}\bigr)\,.
+\end{equation}
+Suppose that a path stays in~$\cu_N$ up to the time~$T$ and that~$w_T(X,\delta_N)>\sqrt d\,3^{-N}$. Then it moves by more than~$\sqrt d\,3^{-N}$ between two times in an interval~$[i\delta_N,(i+2)\delta_N]$, for an integer~$0\leq i\leq T/\delta_N$. Let~$z$ be a point of~$3^{-N-2}\Zd$ nearest to~$X_{i\delta_N}$ in the maximum norm. Then~$z\in\cu_{N+3}$ and~$X_{i\delta_N}\in z+\overline\cu_{-N-1}$, and the cube~$z+\cu_{-N}$ has diameter~$\sqrt d\,3^{-N}$, so the path leaves it during this interval. The Markov property at the times~$i\delta_N$ and the bounds~\eqref{e.grid.large} and~\eqref{e.grid.small} give~\eqref{e.grid.modulus}.
+
+For~\eqref{e.grid.far}, let~$N\geq N_0$ and let~$x$ satisfy~$\nf12\,3^{N+1}\leq|x|_\infty<\nf12\,3^{N+2}$. Let~$z$ be a point of~$3^{N-2}\Zd$ nearest to~$x$ in the maximum norm. Then~$z\in\cu_{N+3}$ and~$x\in z+\overline\cu_{N-1}$, and every point~$y$ of~$z+\overline\cu_N$ has
+\begin{equation*}
+|y|_\infty\geq\tfrac12\,3^{N+1}-\tfrac12\,3^{N-2}-\tfrac12\,3^N>\tfrac12\,3^N\,.
+\end{equation*}
+So this cube does not meet~$\cu_N$, which contains~$B_R$. A path from~$x$ which enters~$B_R$ before the time~$T$ therefore leaves~$z+\cu_N$ before~$T$, and~\eqref{e.small.viscosity.exit} bounds the probability of this event by~$e^{-4dN}$ for all~$\nu\leq\nu_N$, as in~\eqref{e.grid.large}. Every~$x$ with~$|x|_\infty\geq\nf12\,3^{N_0+1}$ is of this form for some~$N\geq N_0$, and~$N\to\infty$ as~$|x|\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.tightness}]
+Let~$\bfj\in\Omega_{\mathrm{sel}}$, and fix a sign, a compact set~$K$ and~$T,\eta,\eps>0$. By~\eqref{e.grid.delta} and~\eqref{e.grid.kN}, there is~$C(d,\cstar,\gamma)<\infty$ such that
+\begin{equation}
+\label{e.grid.count}
+\frac1{\delta_N}\leq CN^{1-\gamma}\,3^{(2-\gamma)N}\,,
+\end{equation}
+so the right side of~\eqref{e.grid.modulus} tends to zero as~$N\to\infty$. By Lemma~\ref{l.exit.grid}, we can therefore fix~$N$ and~$\nu_N>0$ such that~$\sqrt d\,3^{-N}<\eta$ and
+\begin{equation*}
+\sup_{0<\nu\leq\nu_N}\,\sup_{x\in K}\,\Pnu^{\pm\k,x}_\nu\bigl[w_T(X,\delta)>\eta\bigr]<\eps\qquad\text{for every }0<\delta\leq\delta_N\,,
+\end{equation*}
+since the modulus of continuity is nondecreasing in~$\delta$. The laws~$\Pnu^{\pm\k,x}_\nu$ with~$\nu_N\leq\nu\leq1$ and~$x\in K$ form a compact set, by the continuity in Proposition~\ref{p.viscous.process}(a). This set is tight~\cite[Theorem~5.2]{Billingsley99}, and~\eqref{e.tightness.criterion} holds for it. Hence
+\begin{equation*}
+\limsup_{\delta\downarrow0}\,\sup_{0<\nu\leq1}\,\sup_{x\in K}\,\Pnu^{\pm\k,x}_\nu\bigl[w_T(X,\delta)>\eta\bigr]\leq\eps\,.
+\end{equation*}
+Since~$\eps$ is arbitrary, the criterion~\eqref{e.tightness.criterion} gives the tightness, at every~$\bfj\in\Omega_{\mathrm{sel}}$.
+\end{proof}

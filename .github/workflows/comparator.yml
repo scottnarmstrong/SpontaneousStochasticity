@@ -1,0 +1,145 @@
+name: Comparator
+
+# Checks with the `lake comparator` of the project's toolchain that the library
+# proves the theorems stated in Comparator/Main/Challenge.lean and in
+# Comparator/Model/Challenge.lean, which import only Mathlib and definitions from
+# the three public dependencies: the statements in the Challenge and the Solution and all
+# definitions behind them must be identical, only the three standard axioms may
+# occur, and Lean's kernel and the independent kernels NanoDa and con-ron must
+# accept the proofs.
+#
+# It builds nothing. It starts when "Build and verify" has succeeded on main,
+# and uses the build which that run saved.
+"on":
+  workflow_run:
+    workflows: ["Build and verify"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A run in progress is never cancelled: one comparator run takes hours and
+# builds nothing that a later run could resume from.
+concurrency:
+  group: comparator-${{ github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  comparator:
+    name: Check Challenge against Solution (${{ matrix.set }})
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [Main, Model]
+    # After a build run: only if it succeeded, was a push to main or a manual
+    # run of main, and ran on this repository's own commit.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # The commit the build run built; the commit of the run itself when
+      # started manually.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      # The exported environments of the Challenge and the Solution (about
+      # 5 GB), the build artifacts (about 8 GB), the toolchain, and the NanoDa
+      # replay need more disk than a hosted runner has free at start; without
+      # this step the replay ends with "no space left on device". Only remove
+      # preinstalled, unused SDKs on disposable hosted runners, and fail at once
+      # if less than 30 GiB is available.
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          # Only remove preinstalled, unused SDKs on disposable hosted runners.
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/.ghcup \
+              /usr/share/swift /usr/local/share/boost /usr/local/share/powershell /usr/local/share/chromium \
+              /usr/share/miniconda /usr/local/julia* /opt/microsoft /opt/google /home/linuxbrew
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          test "$available_kib" -ge 31457280
+
+      # The comparator can need about 20 GB of memory (the export and the kernels),
+      # more than the runner has. A swap file turns an out-of-memory kill into a slow
+      # step. Some runners have a second disk on /mnt, on
+      # others /mnt belongs to the only disk. In both cases the file leaves
+      # 26 GiB free on its disk, which is enough for the comparator.
+      - name: Add swap
+        run: |
+          set -Eeuo pipefail
+          free_kib="$( (df -Pk /mnt 2>/dev/null || true) | awk 'NR==2 {print $4}')"
+          swap_gib=$(( ${free_kib:-0} / 1048576 - 26 ))
+          if (( swap_gib > 24 )); then swap_gib=24; fi
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]] && (( swap_gib >= 2 )); then
+            sudo fallocate -l "${swap_gib}G" /mnt/ci-swap
+            sudo chmod 600 /mnt/ci-swap
+            sudo mkswap /mnt/ci-swap
+            sudo swapon /mnt/ci-swap
+          else
+            echo "No swap file added."
+          fi
+          free -h
+          df -h . /mnt
+
+      - name: Check Lean source requirements
+        run: python3 scripts/check-sources.py
+
+      # Install the toolchain from `lean-toolchain` and fetch the Mathlib cache.
+      # The action's own cache is off; the build cache is restored below.
+      - name: Set up Lean and Mathlib cache
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      # The exact entry that the "Build and verify" run saved: its commit, run
+      # id and attempt. If the build run's save failed (for instance on the
+      # cache quota), the most recent entry of the same commit is used; with
+      # none at all the step fails, and so does this run, because a cold build
+      # does not fit in this job. For a manual run the key never matches and the
+      # most recent entry of the commit is used. This workflow saves no cache.
+      - name: Restore the build run's artifacts
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/CoarseGraining/.lake/build
+            .lake/packages/MarkovProcess/.lake/build
+            .lake/packages/superdiffusion_formalization/.lake/build
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.event.workflow_run.head_sha || github.sha }}-${{ github.event.workflow_run.id || 'manual' }}-${{ github.event.workflow_run.run_attempt || '0' }}
+          restore-keys: |
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.event.workflow_run.head_sha || github.sha }}-
+          fail-on-cache-miss: true
+
+      - name: Install bubblewrap for lake comparator's sandbox
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor,
+        # which bwrap needs; the runner is disposable.
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      # `lake comparator` finds the Challenge, the Solution and the library
+      # built, exports both environments and replays the Solution through the
+      # Lean kernel and the toolchain's independent kernels.
+      - name: Run the toolchain's lake comparator
+        timeout-minutes: 300
+        run: |
+          trap 'df -h .; free -h' EXIT
+          ./scripts/verify-comparator.sh ${{ matrix.set }}

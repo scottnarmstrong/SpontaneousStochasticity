@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Comparator.Model.Challenge",
+  "solution_module": "Comparator.Model.Solution",
+  "theorem_names": [
+    "SpontaneousStochasticity.omegaReg_properties",
+    "SpontaneousStochasticity.anchoredStream_tendstoLocallyUniformly",
+    "SpontaneousStochasticity.viscousPathFamily_properties",
+    "SpontaneousStochasticity.Gaussian.existsUnique_gaussianZeroShellLaw",
+    "SpontaneousStochasticity.Gaussian.isGaussianZeroShellLaw_gaussianZeroShellLaw",
+    "SpontaneousStochasticity.Gaussian.shellLaw_gaussianShellLaw",
+    "SpontaneousStochasticity.Gaussian.exists_shellLaw",
+    "SpontaneousStochasticity.Yaglom.twoPointBalance",
+    "SpontaneousStochasticity.Yaglom.yaglomLocal",
+    "SpontaneousStochasticity.Yaglom.yaglomMass",
+    "SpontaneousStochasticity.Yaglom.isCurrentPair_unique"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

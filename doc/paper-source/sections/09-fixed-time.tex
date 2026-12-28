@@ -1,0 +1,557 @@
+\section{The law at a fixed time}
+\label{s.fixed.time}
+
+This section proves Propositions~\ref{p.gaussian},~\ref{p.tails} and~\ref{p.deviation}, and the upper bounds of Theorem~\ref{t.tails}. The three propositions compare at a fixed time the diffusion killed at its exit from a cube with a Brownian motion killed in the same way. Proposition~\ref{p.abk.homogenization} compares the Green operators of the two killed processes, and Lemma~\ref{l.semigroup.comparison} expresses the difference of their semigroups through the difference of their Green operators. As in Section~\ref{ss.model.sample},~$\ell_\gamma=1+|\log\gamma|$.
+
+\subsection{Comparison of semigroups}
+\label{ss.fixed.semigroup}
+
+Let~$\bfj\in\Omegareg$ and~$\nu>0$, let~$Q$ be a bounded open cube and let~$\bar a>0$. For either sign, the semigroup of the diffusion killed at its exit from~$Q$ acts on the bounded Borel functions~$f$ on~$Q$, real or complex, by
+\begin{equation*}
+P^{\nu,Q,\pm\k}_sf(x)\coloneqq\Enu^{\pm\k,x}_\nu\bigl[f(X_s)\indc_{\{s<\tau(Q)\}}\bigr]\,,\qquad s\geq0\,,\ x\in Q\,.
+\end{equation*}
+Without the indicator and with~$x\in\Rd$, this is the semigroup~$P^{\nu,\pm\k}_s$ of the diffusion. We compare the killed semigroup with the heat semigroup~$e^{s\bar a\Delta_Q}$ on~$Q$ with the diffusivity~$\bar a$ and zero boundary values, which acts on the space~$C_0(Q)$ of the continuous functions on~$\overline Q$ which vanish on~$\partial Q$.
+
+Throughout the section,~$\mathsf p_s$ is the density of~$\mathcal N(0,2s\Id)$ and~$e^{s\Delta}$ is the convolution with it. By the method of images,~$e^{s\bar a\Delta_Q}f$ is the restriction to~$\overline Q$ of~$e^{s\bar a\Delta}\tilde f$, where the odd reflection~$\tilde f$ is the continuous function on~$\Rd$ which equals~$f$ on~$\overline Q$ and changes sign under the reflection in each hyperplane which contains a face of the cube.
+
+The Green operators of the two semigroups are the killed resolvents~$R^{\pm\k,Q}_{\nu,0}$ and~$R^{0,Q}_{\bar a,0}$ of Section~\ref{ss.model.resolvents}; the second is the inverse of~$-\bar a\Delta$ on~$Q$ with zero boundary values. By Lemma~\ref{l.cube.holder}, their difference
+\begin{equation*}
+\mathsf G^\pm\coloneqq R^{\pm\k,Q}_{\nu,0}-R^{0,Q}_{\bar a,0}
+\end{equation*}
+maps~$L^\infty(Q)$ into~$C_0(Q)$. We write~$\|\cdot\|_{\mathrm{op}}$ for the norm of an operator on~$L^\infty(Q)$. The next lemma bounds the difference of the two semigroups by~$\|\mathsf G^+\|_{\mathrm{op}}$, and it identifies this difference, tested against a smooth function, up to an error which is the product of~$\|\mathsf G^+\|_{\mathrm{op}}$ and~$\|\mathsf G^-\|_{\mathrm{op}}$.
+
+\begin{lemma}[Comparison of semigroups at a fixed time]
+\label{l.semigroup.comparison}
+Let~$\bfj\in\Omegareg$, $\nu>0$, $\bar a>0$ and~$h>0$, let~$Q$ be a bounded open cube, and let~$f,g\in C^\infty_c(Q)$ be complex-valued. Then, at every point of~$Q$,
+\begin{equation}
+\label{e.semigroup.identity}
+\bigl(P^{\nu,Q,\k}_h-e^{h\bar a\Delta_Q}\bigr)f
+=\bar a\,P^{\nu,Q,\k}_h\mathsf G^+\Delta f-\bar a\,\mathsf G^+\Delta e^{h\bar a\Delta_Q}f+\bar a^2\int_0^hP^{\nu,Q,\k}_s\mathsf G^+\Delta^2e^{(h-s)\bar a\Delta_Q}f\,ds\,.
+\end{equation}
+Consequently,
+\begin{equation}
+\label{e.semigroup.sup}
+\bigl\|\bigl(P^{\nu,Q,\k}_h-e^{h\bar a\Delta_Q}\bigr)f\bigr\|_{L^\infty(Q)}\leq\|\mathsf G^+\|_{\mathrm{op}}\bigl(2\bar a\|\Delta f\|_{L^\infty(Q)}+h\bar a^2\|\Delta^2f\|_{L^\infty(Q)}\bigr)
+\end{equation}
+and
+\begin{multline}
+\label{e.semigroup.pairing}
+\biggl|\int_Qg\,\bigl(P^{\nu,Q,\k}_h-e^{h\bar a\Delta_Q}\bigr)f\,dx-\bar a^2\int_0^h\!\!\int_Q\bigl(\Delta e^{s\bar a\Delta_Q}g\bigr)\,\mathsf G^+\bigl(\Delta e^{(h-s)\bar a\Delta_Q}f\bigr)\,dx\,ds\biggr|\\
+\leq|Q|\,\|\mathsf G^+\|_{\mathrm{op}}\|\mathsf G^-\|_{\mathrm{op}}\bigl(2\bar a\|\Delta g\|_{L^\infty(Q)}+h\bar a^2\|\Delta^2g\|_{L^\infty(Q)}\bigr)\bigl(\bar a\|\Delta f\|_{L^\infty(Q)}+h\bar a^2\|\Delta^2f\|_{L^\infty(Q)}\bigr)\,.
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+We write~$P_s$ and~$P^-_s$ for the killed semigroups of the streams~$\k$ and~$-\k$, and~$f_s$ and~$g_s$ for~$e^{s\bar a\Delta_Q}f$ and~$e^{s\bar a\Delta_Q}g$. The operators below map real functions to real functions, so their norms on~$L^\infty(Q)$ are the same for real and for complex functions, and the identities below extend from real to complex functions by linearity. The heart of the proof is the identity~\eqref{e.semigroup.identity}, in which the semigroup of the diffusion is differentiated in time only through the Markov property.
+
+Since~$f$ vanishes near~$\partial Q$, its odd reflection is smooth, and so is~$(s,x)\mapsto f_s(x)$ on~$[0,\infty)\times\overline Q$. For every~$k\in\N_0$ and~$s\geq0$, the function~$\Delta^kf_s=e^{s\bar a\Delta_Q}\Delta^kf$ vanishes on~$\partial Q$, its supremum is at most that of~$\Delta^kf$, and~$\partial_s\Delta^kf_s=\bar a\Delta^{k+1}f_s$. In particular,~$-\Delta^kf_s$ solves the Dirichlet problem for~$-\bar a\Delta$ with the right side~$\bar a\Delta^{k+1}f_s$:
+\begin{equation}
+\label{e.heat.green}
+R^{0,Q}_{\bar a,0}\bigl(\bar a\Delta^{k+1}f_s\bigr)=-\Delta^kf_s\,.
+\end{equation}
+For the diffusion, let~$u\in C_b(Q)$ and~$s\geq0$. By~\eqref{e.viscous.killed} at~$\lambda=0$, the number~$R^{\k,Q}_{\nu,0}u(x)$ is the expectation of~$\int_0^{\tau(Q)}u(X_r)\,dr$ under~$\Pnu^{\k,x}_\nu$. We split this integral at the time~$s\wedge\tau(Q)$ and apply the Markov property at the time~$s$ on the event~$\{s<\tau(Q)\}$, and obtain
+\begin{equation}
+\label{e.semigroup.markov}
+P_sR^{\k,Q}_{\nu,0}u=R^{\k,Q}_{\nu,0}u-\int_0^sP_ru\,dr\qquad\text{in }Q\,.
+\end{equation}
+To prove~\eqref{e.semigroup.identity}, we fix~$x\in Q$ and let
+\begin{equation*}
+\Phi(s)\coloneqq-\bar a\,P_sR^{\k,Q}_{\nu,0}\Delta f_{h-s}(x)\,,\qquad0\leq s\leq h\,.
+\end{equation*}
+The function~$s\mapsto\Delta f_{h-s}$ is continuously differentiable with values in~$C(\overline Q)$, so by~\eqref{e.semigroup.markov} the function~$\Phi$ is continuously differentiable, and~\eqref{e.semigroup.markov} for~$u=\Delta^2f_{h-s}$ and then~\eqref{e.heat.green} with~$k=1$ give
+\begin{equation*}
+\Phi'(s)=P_s\bigl(\bar a^2R^{\k,Q}_{\nu,0}\Delta^2f_{h-s}+\bar a\Delta f_{h-s}\bigr)(x)=\bar a^2P_s\mathsf G^+\Delta^2f_{h-s}(x)\,.
+\end{equation*}
+By~\eqref{e.heat.green} with~$k=0$, the function~$-\bar aR^{\k,Q}_{\nu,0}\Delta f_{h-s}$ is equal to~$f_{h-s}-\bar a\,\mathsf G^+\Delta f_{h-s}$. So~$\Phi(h)$ is the value at~$x$ of~$P_hf-\bar a\,P_h\mathsf G^+\Delta f$, and~$\Phi(0)$ is that of~$f_h-\bar a\,\mathsf G^+\Delta f_h$. Inserting these values into~$\Phi(h)-\Phi(0)=\int_0^h\Phi'(s)\,ds$ gives~\eqref{e.semigroup.identity}. Since~$P_s$ does not increase the supremum norm,~\eqref{e.semigroup.sup} follows.
+
+For~\eqref{e.semigroup.pairing}, we use that the killed semigroups of~$\k$ and~$-\k$ are adjoint: for all~$v,w\in C_0(Q)$ and~$s\geq0$,
+\begin{equation}
+\label{e.semigroup.adjoint}
+\int_Qv\,P_sw\,dx=\int_Q(P^-_sv)\,w\,dx\,.
+\end{equation}
+Indeed, both sides are bounded and continuous in~$s$, and by~\eqref{e.viscous.killed} and Lemma~\ref{l.cube.resolvent}(i) they have the same Laplace transform. We multiply~\eqref{e.semigroup.identity} by~$g$, integrate over~$Q$ and apply~\eqref{e.semigroup.adjoint} to the first and the third term on the right:
+\begin{equation*}
+\int_Qg\,(P_h-e^{h\bar a\Delta_Q})f\,dx=\bar a\int_Q(P^-_hg)\,\mathsf G^+\Delta f\,dx-\bar a\int_Qg\,\mathsf G^+\Delta f_h\,dx+\bar a^2\int_0^h\!\!\int_Q(P^-_sg)\,\mathsf G^+\Delta^2f_{h-s}\,dx\,ds\,.
+\end{equation*}
+By~\eqref{e.semigroup.sup} for the stream~$-\k$ and the function~$g$, replacing~$P^-_hg$ by~$g_h$ and~$P^-_sg$ by~$g_s$ changes the right side by at most the right side of~\eqref{e.semigroup.pairing}. After this replacement the three terms add up to the double integral in~\eqref{e.semigroup.pairing}: the first two are the increment over~$[0,h]$ of the function~$s\mapsto\bar a\int_Qg_s\,\mathsf G^+\Delta f_{h-s}\,dx$, and the third cancels the part of its derivative in which~$f_{h-s}$ is differentiated.
+\end{proof}
+
+Proposition~\ref{p.abk.homogenization} bounds~$\|\mathsf G^\pm\|_{\mathrm{op}}$ on the cubes~$\cu_m$, for one sign. We restate it on translated cubes, for both signs, and with an arbitrary reference diffusivity.
+
+\begin{lemma}[Green operators on a cube]
+\label{l.green.cube}
+There exists~$C(d)<\infty$ such that, for every~$m\in\Z$, $z\in\Rd$, $\nu>0$ and either sign, the following holds almost surely. Let~$\EthmB_m(\nu)\circ(\pm\tau_z)$ be the random variable of Proposition~\ref{p.abk.homogenization} evaluated at the sample~$\pm\tau_z\bfj$, which has the law of~$\EthmB_m(\nu)$. For every~$\g\in C^{0,\nf12}(z+\cu_m;\Rd)$, the solutions~$u,\bar u\in H^1_0(z+\cu_m)$ of~$-\nabla\cdot(\nu\Id\pm\ktilde)\nabla u=\nabla\cdot\g$ and of~$-\shom_m(\nu)\Delta\bar u=\nabla\cdot\g$ satisfy
+\begin{equation}
+\label{e.green.load}
+\|u-\bar u\|_{L^\infty(z+\cu_m)}\leq\bigl(\EthmB_m(\nu)\circ(\pm\tau_z)\bigr)\,\shom_m(\nu)^{-1}3^{\frac{3m}2}[\g]_{C^{0,\nf12}(z+\cu_m)}\,,
+\end{equation}
+and, for every~$\bar a>0$, the norm on~$L^\infty(z+\cu_m)$ satisfies
+\begin{equation}
+\label{e.green.norm}
+\bigl\|R^{\pm\k,z+\cu_m}_{\nu,0}-R^{0,z+\cu_m}_{\bar a,0}\bigr\|_{\mathrm{op}}\leq\Bigl(C\,\EthmB_m(\nu)\circ(\pm\tau_z)+\frac{|\bar a-\shom_m(\nu)|}{\bar a}\Bigr)\frac{3^{2m}}{\shom_m(\nu)}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The map~$\bfj\mapsto\pm\tau_z\bfj$ preserves~$\P$ and~$\Omegareg$, and by~\eqref{e.ktilde.cov} the matrix~$\ktilde(\pm\tau_z\bfj)$ differs by a constant from the translate~$\pm\ktilde(\bfj)(z+\cdot)$, and the constant drops out of the equation by~\eqref{e.constant.skew}. So~$u(z+\cdot)$ solves in~$\cu_m$ the equation of Proposition~\ref{p.abk.homogenization} for the sample~$\pm\tau_z\bfj$ and the load~$\g(z+\cdot)$, and~\eqref{e.thmB.Linfty} at this sample is~\eqref{e.green.load}, for all loads on one event of probability one.
+
+For~\eqref{e.green.norm}, let~$f$ be a bounded function on the cube, and let~$\mathbf F$ be the field of Lemma~\ref{l.newtonian.field}, whose divergence is~$f$ and whose seminorm in~$C^{0,\nf12}$ is at most~$C3^{m/2}\|f\|_{L^\infty}$. The images of~$f$ under the Green operators of the diffusion and of~$-\shom_m(\nu)\Delta$ are the solutions~$u$ and~$\bar u$ of~\eqref{e.green.load} for the load~$\mathbf F$, so they differ by at most~$C(\EthmB_m(\nu)\circ(\pm\tau_z))\,\shom_m(\nu)^{-1}3^{2m}\|f\|_{L^\infty}$. The Green operator of~$-\bar a\Delta$ is~$\shom_m(\nu)/\bar a$ times that of~$-\shom_m(\nu)\Delta$, whose norm is at most~$\shom_m(\nu)^{-1}3^{2m}$ by the maximum principle. The two bounds give~\eqref{e.green.norm}.
+\end{proof}
+
+Propositions~\ref{p.gaussian} and~\ref{p.deviation} concern the position at a time~$t>0$ in units of~$\Rzero(t)$, and a triadic dilation brings~$\Rzero(t)$ into~$[1,3)$. Indeed, the time~$t'=3^{-(2-\gamma)m(t)}t$ satisfies~$\Rzero(t')=3^{-m(t)}\Rzero(t)$ by~\eqref{e.intro.R0}, so that~$m(t')=0$. By Lemma~\ref{l.stopped.identities}, for every~$\bfj\in\Omegareg$ and~$\nu>0$,
+\begin{equation}
+\label{e.fixed.dilation}
+\text{the law of }\frac{X_t}{\Rzero(t)}\text{ under }\Pnu^{\k(\bfj),0}_\nu\text{ is the law of }\frac{X_{t'}}{\Rzero(t')}\text{ under }\Pnu^{\k(T_{m(t)}\bfj),0}_{3^{-\gamma m(t)}\nu}\,.
+\end{equation}
+The map~$T_{m(t)}$ preserves~$\P$, and the viscosity on the right is at most one when~$\nu$ is in the range~$0<\nu\leq3^{\gamma m(t)}$ of Proposition~\ref{p.gaussian}.
+
+For a time~$t$ with~$m(t)=0$, we compare the diffusion with the Brownian motion of diffusivity~$\Rzero(t)^2/t$, whose position at the time~$t$, divided by~$\Rzero(t)$, has the law~$\mathcal N(0,2\Id)$. The comparison is made in cubes whose side lengths are of order~$\ell_\gamma^{\nf12}$ times the distance travelled by this Brownian motion in the time considered. In~(ii) below,~$u_0$ is the onset in~\eqref{e.abk.threshold}.
+
+\begin{lemma}[Cubes at a diffusive scale]
+\label{l.diffusive.cubes}
+There exist~$A(d,\cstar)\geq1$ and~$C(d,\cstar)<\infty$ with the following properties. Let~$t>0$ with~$m(t)=0$, let~$0<\nu\leq1$ and~$\gamma t/2\leq s\leq t$, let~$\bar a\coloneqq\Rzero(t)^2/t$, and let~$n\in\Z$ be the integer with
+\begin{equation}
+\label{e.fixed.A}
+A\ell_\gamma^{\nf12}(\bar as)^{\nf12}\leq3^{n-2}<3A\ell_\gamma^{\nf12}(\bar as)^{\nf12}\,.
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The effective diffusivity at the scale~$3^n$ satisfies~$|\shom_n(\nu)-\bar a|\leq C\gamma^{\nf12}\ell_\gamma\,\bar a$.
+\item For every~$z\in\Rd$, on the event~$\Omegareg\cap\{S_{n-1,\nu}(z)\leq u_0\}$, for both signs and every~$x\in z+\cu_{n-2}$, the path leaves~$z+\cu_{n-1}$ by the time~$s$ with probability at most~$\gamma^4$ under~$\Pnu^{\pm\k,x}_\nu$.
+\item For every~$0<\sigma\leq2\bar as$, the density~$\mathsf p_\sigma$ has mass at most~$\gamma^4$ outside~$\cu_{n-2}$.
+\item For every~$z\in\Rd$ and either sign, almost surely,
+\begin{equation*}
+\bigl\|R^{\pm\k,z+\cu_n}_{\nu,0}-R^{0,z+\cu_n}_{\bar a,0}\bigr\|_{\mathrm{op}}\leq C\bigl(\EthmB_n(\nu)\circ(\pm\tau_z)+\gamma^{\nf12}\ell_\gamma\bigr)\ell_\gamma\,s\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{e.intro.R0}, we have~$\bar a=\nueffzero(1)\Rzero(t)^\gamma=\nueffzero(\Rzero(t))$, and~$1\leq\Rzero(t)<3$ because~$m(t)=0$. For~$\gamma_0$ small enough~\eqref{e.gamma.small}, we have~$\nueffzero(1)\geq1$ and, since~$\gamma\leq2\bar as\leq18$, also~$\gamma\leq3^n\leq\gamma^{-1}$.
+
+For~(i), since~$\nueff(3^n)^2=\nu^2+\nueffzero(3^n)^2$, the square of the ratio~$\nueff(3^n)/\bar a$ is~$(\nu/\bar a)^2+(3^n/\Rzero(t))^{2\gamma}$. It differs from one by at most~$C\gamma\ell_\gamma$, because~$\nu\leq1$ and~$\bar a^2\geq\nueffzero(1)^2=\cstar\gamma^{-1}$. So~$|\nueff(3^n)-\bar a|\leq C\gamma\ell_\gamma\,\bar a$, and the bound~\eqref{e.shom.formula}, which compares~$\shom_n(\nu)$ with~$\nueff(3^n)$, gives~(i).
+
+For~(ii), we insert the lower bound in~\eqref{e.fixed.A} into the two entries of the minimum~\eqref{e.exit.scale} at the scale~$n-1$ and the time~$s$, and use that~$\nu\leq1\leq\bar a$ and~$\bar a(\bar as)^{-\gamma/2}\geq\bar a\Rzero(t)^{-\gamma}=\nueffzero(1)\geq1$. We find that~$b_{n-1,\nu}(s)\geq9A^2\ell_\gamma$. If~$A$ is large enough, then this is at least~$u_0$, and the exit bound~\eqref{e.abk.exit} for the cube~$z+\cu_{n-1}$ bounds the probability in~(ii) by~$\exp(-9cA^2\ell_\gamma)\leq\gamma^4$.
+
+For~(iii), a random vector with the density~$\mathsf p_\sigma$ lies outside~$\cu_{n-2}$ only if one of its coordinates, which have the law~$\mathcal N(0,2\sigma)$, exceeds~$\nf12A\ell_\gamma^{\nf12}(\bar as)^{\nf12}$ in absolute value. By the Gaussian tail bound, this has probability at most~$d\exp(-A^2\ell_\gamma/32)$, which is at most~$\gamma^4$ if~$A$ is large enough.
+
+For~(iv), for~$\gamma_0$ small enough~\eqref{e.gamma.small}, (i) gives~$\shom_n(\nu)\geq\bar a/2$. Since~$3^{2n}\leq C\ell_\gamma\,\bar as$ by~\eqref{e.fixed.A}, the bound~\eqref{e.green.norm} and~(i) give~(iv).
+\end{proof}
+
+\subsection{Gaussian approximation}
+\label{ss.fixed.gauss}
+
+We prove Proposition~\ref{p.gaussian}. The bound~\eqref{e.semigroup.sup} uses derivatives through order four of the test function, which is only Lipschitz. We therefore cut~$[0,t]$ into intervals of the lengths~$t/2,t/4,\ldots$, starting from the time~$t$. On the interval of length~$2^{-j}t$ the test function has been smoothed by the heat semigroup over the same length of time, and the comparison is made in cubes at the diffusive scale of this length.
+
+\begin{proof}[Proof of Proposition~\ref{p.gaussian}]
+If~$p>\gamma^{-1}\ell_\gamma^{-8}$, then~$\ell_\gamma^4(\gamma(p+\ell_\gamma))^{\nf12}>1$, and~\eqref{e.gaussian} and~\eqref{e.gaussian.balls} hold with~$C=2$ for every law on~$\Rd$. We therefore fix~$1\leq p\leq\gamma^{-1}\ell_\gamma^{-8}$. By the dilation~\eqref{e.fixed.dilation}, we may assume until Step~4 that~$m(t)=0$ and~$0<\nu\leq1$. Let~$\bar a=\Rzero(t)^2/t$, let~$J\in\N$ be the least integer with~$2^{-J}\leq\gamma$, and, for~$0\leq j\leq J$, let
+\begin{equation*}
+t_j\coloneqq2^{-j}t
+\end{equation*}
+and let~$n_j$ be the integer of~\eqref{e.fixed.A} for~$s=t_j$. Lemma~\ref{l.diffusive.cubes} applies to it because~$t_J>\gamma t/2$, and the diffusive length of the time~$t_j$ is~$(\bar at_j)^{\nf12}=2^{-j/2}\Rzero(t)$. The heart of the proof is Step~2, the comparison on one interval.
+
+\emph{Step 1.} We define an event of probability at least~$1-e^{-p}$, which does not depend on the test function. The cubes of the~$j$th interval are~$z+\cu_{n_j}$ with~$z\in3^{n_j-3}\Zd\cap\cu_{n_0}$, and every point of~$\cu_{n_0-1}$ belongs to~$z+\cu_{n_j-2}$ for the nearest such~$z$. There is~$C'(d)<\infty$ such that the number of pairs~$(j,z)$ with~$0\leq j\leq J$ is at most~$\exp(C'\ell_\gamma)$.
+
+For~$\gamma_0$ small enough~\eqref{e.gamma.small}, the order~$p+C'\ell_\gamma+1$ is admissible in~\eqref{e.thmB.error}, so by Markov's inequality there exists~$C(d,\cstar)<\infty$ such that the level
+\begin{equation*}
+\eta\coloneqq C(p+\ell_\gamma)^{\nf12}\gamma^{\nf12}\ell_\gamma^3
+\end{equation*}
+is exceeded by~$\EthmB_{n_j}(\nu)\circ\tau_z$ with probability at most~$\exp(-p-C'\ell_\gamma-1)$. By~\eqref{e.abk.threshold}, and for~$\gamma_0$ small enough~\eqref{e.gamma.small}, the same bound holds for the probability that~$S_{n_j-1,\nu}(z)>u_0$. Let~$\mathcal G_\nu(t)$ be the event that~$\bfj\in\Omegareg$ and that
+\begin{equation*}
+\EthmB_{n_j}(\nu)\circ\tau_z\leq\eta\qand S_{n_j-1,\nu}(z)\leq u_0\qquad\text{for every pair }(j,z)\,,
+\end{equation*}
+and that the estimate of Lemma~\ref{l.diffusive.cubes}(iv), which holds almost surely, holds for these pairs, so that~$\P[\mathcal G_\nu(t)^c]\leq e^{-p}$ by a union bound. On this event, since~$\gamma^{\nf12}\ell_\gamma\leq\eta$, Lemma~\ref{l.diffusive.cubes}(iv) gives
+\begin{equation}
+\label{e.gauss.green}
+\bigl\|R^{\k,z+\cu_{n_j}}_{\nu,0}-R^{0,z+\cu_{n_j}}_{\bar a,0}\bigr\|_{\mathrm{op}}\leq C\eta\,\ell_\gamma\,t_j\,,
+\end{equation}
+and Lemma~\ref{l.diffusive.cubes}(ii) applies to every pair~$(j,z)$, with~$s=t_j$.
+
+\emph{Step 2.} We fix a sample in~$\mathcal G_\nu(t)$ and a function~$g$ on~$\Rd$ with~$\|g\|_{L^\infty(\Rd)}\leq1$ and~$[g]_{\Lip(\Rd)}\leq\Rzero(t)^{-1}$, and show that, for every~$1\leq j\leq J$,
+\begin{equation}
+\label{e.gauss.interval}
+\sup_{x\in\cu_{n_0-1}}\bigl|\bigl(P^{\nu,\k}_{t_j}-e^{t_j\bar a\Delta}\bigr)e^{t_j\bar a\Delta}g(x)\bigr|\leq C\eta\,\ell_\gamma\,2^{-\frac j2}+6\gamma^4\,.
+\end{equation}
+The function~$F\coloneqq e^{t_j\bar a\Delta}g$ is the convolution of~$g$ with a Gaussian at the scale~$(\bar at_j)^{\nf12}$. So~$|F|\leq1$, its gradient is at most~$\Rzero(t)^{-1}$, and each further derivative, up to the order four, brings a factor~$C(\bar at_j)^{-\nf12}$.
+
+Fix~$x\in\cu_{n_0-1}$ and a point~$z$ of the grid with~$x\in z+\cu_{n_j-2}$. Let~$f\in C^\infty_c(z+\cu_{n_j})$ be the product of~$F-F(z)$ with a cutoff which is equal to one on~$z+\cu_{n_j-1}$ and whose derivatives of order~$b\leq4$ are at most~$C3^{-bn_j}$. Since~$3^{n_j}\geq(\bar at_j)^{\nf12}$ and~$|F-F(z)|\leq C3^{n_j}\Rzero(t)^{-1}$ on the cube, the product rule shows that the derivatives of~$f$ of the orders one to four satisfy the same bounds as those of~$F$, with a larger constant. By~\eqref{e.semigroup.sup} with~$h=t_j$ and~\eqref{e.gauss.green}, on the cube~$z+\cu_{n_j}$,
+\begin{equation*}
+\bigl\|\bigl(P^{\nu,z+\cu_{n_j},\k}_{t_j}-e^{t_j\bar a\Delta_{z+\cu_{n_j}}}\bigr)f\bigr\|_{L^\infty}\leq C\eta\,\ell_\gamma\,t_j\bigl(\bar a\|\Delta f\|_{L^\infty}+t_j\bar a^2\|\Delta^2f\|_{L^\infty}\bigr)\leq C\eta\,\ell_\gamma\,2^{-\frac j2}\,,
+\end{equation*}
+because the diffusive length~$(\bar at_j)^{\nf12}$ is~$2^{-j/2}\Rzero(t)$. It remains to remove the cutoff and the killing at the point~$x$. The function~$f$ and its odd reflection are equal to~$F-F(z)$ on~$z+\cu_{n_j-1}$, and all three are at most two in absolute value. By Lemma~\ref{l.diffusive.cubes}(ii), the path from~$x$ leaves this cube by the time~$t_j$ with probability at most~$\gamma^4$, and by Lemma~\ref{l.diffusive.cubes}(iii) the Gaussian density~$\mathsf p_{\bar at_j}(\cdot-x)$ has mass at most~$\gamma^4$ outside it. So the left side of the last display, evaluated at~$x$, differs from~$(P^{\nu,\k}_{t_j}-e^{t_j\bar a\Delta})(F-F(z))(x)$ by at most~$6\gamma^4$. Both semigroups preserve constants, and~\eqref{e.gauss.interval} follows.
+
+\emph{Step 3.} We sum over the intervals. Since~$t_{j-1}=2t_j$ and~$t_0=t$, the operators~$P^{\nu,\k}_{t-t_j}e^{t_j\bar a\Delta}$, $0\leq j\leq J$, telescope:
+\begin{equation}
+\label{e.gauss.telescope}
+P^{\nu,\k}_t-e^{t\bar a\Delta}=\sum_{j=1}^JP^{\nu,\k}_{t-2t_j}\bigl(P^{\nu,\k}_{t_j}-e^{t_j\bar a\Delta}\bigr)e^{t_j\bar a\Delta}+P^{\nu,\k}_{t-t_J}\bigl(P^{\nu,\k}_{t_J}-e^{t_J\bar a\Delta}\bigr)\,.
+\end{equation}
+We apply~\eqref{e.gauss.telescope} to~$g$ and evaluate at the origin. By Lemma~\ref{l.diffusive.cubes}(ii) with~$j=0$ and~$z=0$, the path from the origin stays in~$\cu_{n_0-1}$ up to the time~$t$ except with probability~$\gamma^4$. With~\eqref{e.gauss.interval}, the~$j$th term of the sum is therefore at most~$C\eta\,\ell_\gamma2^{-j/2}+8\gamma^4$.
+
+In the last term no smoothing is left, and we use that~$t_J$ is short. Unless the path from a point~$x\in\cu_{n_0-1}$ leaves the cube~$z+\cu_{n_J-1}$ of Step~2 by the time~$t_J$, it moves by at most the diameter of this cube, which by~\eqref{e.fixed.A} is at most~$C\ell_\gamma^{\nf12}(\bar at_J)^{\nf12}\leq C(\gamma\ell_\gamma)^{\nf12}\Rzero(t)$. With the Lipschitz bound on~$g$, this shows that~$P^{\nu,\k}_{t_J}g(x)$ differs from~$g(x)$ by at most~$C(\gamma\ell_\gamma)^{\nf12}+2\gamma^4$, and the heat semigroup satisfies the same bound. Since~$J\leq2\ell_\gamma$, we conclude that
+\begin{equation*}
+\bigl|P^{\nu,\k}_tg(0)-e^{t\bar a\Delta}g(0)\bigr|\leq C\eta\,\ell_\gamma+C(\gamma\ell_\gamma)^{\nf12}+C\ell_\gamma\gamma^4\leq C\ell_\gamma^4\bigl(\gamma(p+\ell_\gamma)\bigr)^{\nf12}\,.
+\end{equation*}
+If~$w$ is a function on~$\Rd$ whose supremum and Lipschitz constant add up to at most one, then~$g=w(\cdot/\Rzero(t))$ is as above. The number~$P^{\nu,\k}_tg(0)$ is the integral of~$w$ against~$\mathcal L^\k_{t,\nu}$, and~$e^{t\bar a\Delta}g(0)$ is its integral against~$\mathcal N(0,2\Id)$, because~$\bar at=\Rzero(t)^2$. This proves~\eqref{e.gaussian} for~$\mathcal L^\k_{t,\nu}$ on~$\mathcal G_\nu(t)$.
+
+\emph{Step 4.} We bound the mass of small balls and pass to the limit law. Let~$\mathcal L$ be a law on~$\Rd$ with~$\dBL(\mathcal L,\mathcal N(0,2\Id))\leq\eps\leq2$, and let~$y\in\Rd$ and~$r\geq\eps^{1/(d+1)}$. We test with a function which is equal to one on~$\overline B_r(y)$, vanishes outside~$B_{2r}(y)$ and has the Lipschitz constant~$1/r$. Since the density of~$\mathcal N(0,2\Id)$ is at most one, we get
+\begin{equation*}
+\mathcal L\bigl(\overline B_r(y)\bigr)\leq|B_{2r}|+\Bigl(1+\frac1r\Bigr)\eps\leq C_dr^d+3\eps^{\frac d{d+1}}\,,
+\end{equation*}
+and a ball of smaller radius is contained in the ball of radius~$\eps^{1/(d+1)}$ with the same centre. With~$\eps$ the smaller of two and the right side of~\eqref{e.gaussian}, this is~\eqref{e.gaussian.balls}.
+
+Let now~$t>0$ be arbitrary. By Steps~1--3 and the dilation~\eqref{e.fixed.dilation}, for every~$0<\nu\leq3^{\gamma m(t)}$ there is an event~$\mathcal G_\nu(t)$ of probability at least~$1-e^{-p}$ on which~\eqref{e.gaussian} holds for~$\mathcal L^\k_{t,\nu}$. The event that~$\bfj\in\Omega_*$ and that~$\bfj\in\mathcal G_\nu(t)$ for infinitely many of the viscosities~$\nu=2^{-i}3^{\gamma m(t)}$, $i\in\N$, has probability at least~$1-e^{-p}$, by Fatou's lemma. On it, the laws~$\mathcal L^\k_{t,\nu}$ converge weakly to~$\mathcal L^\k_t$ along these viscosities, by~\eqref{e.main.uniform.LP}, and the integral of each bounded Lipschitz function converges. So~\eqref{e.gaussian} holds for~$\mathcal L^\k_t$, and then so does~\eqref{e.gaussian.balls}.
+\end{proof}
+
+\subsection{Exits and chains of cubes}
+\label{ss.fixed.tails}
+
+We prove the upper bounds of Theorem~\ref{t.tails} and Proposition~\ref{p.tails}. The upper bounds are the exit estimates of Sections~\ref{s.exits} and~\ref{s.limit} in the limit~$\nu\downarrow0$. For~$m\in\Z$ and~$t>0$, let
+\begin{equation}
+\label{e.tails.scale}
+b_m(t)\coloneqq\nueffzero(1)^{-1}\Bigl(\frac{3^{(2-\gamma)m}}t\Bigr)^{\frac1{1-\gamma}}=\nueffzero(1)^{\frac\gamma{1-\gamma}}\Bigl(\frac{3^m}{\Rzero(t)}\Bigr)^{q}\,,
+\end{equation}
+the second of the two numbers in~\eqref{e.exit.scale}. The equality follows from~\eqref{e.intro.R0}, with the exponent~$q=(2-\gamma)/(1-\gamma)$ of Theorem~\ref{t.tails}, and the factor~$\nueffzero(1)^{\gamma/(1-\gamma)}$ is bounded above and below by constants which depend only on~$\cstar$. The thresholds~$S_{m,\nu}(z)$ are those of Proposition~\ref{p.abk.transfer}, and~$S^*_m$ is their lower limit along the viscosities~$2^{-i}$ (Section~\ref{ss.limit.particles}).
+
+\begin{lemma}[Exits and dilation in the limit]
+\label{l.limit.exits}
+There exist constants~$c(d,\cstar)>0$ and~$C(d,\cstar)<\infty$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every~$m\in\Z$, $\nu>0$ and $u\geq0$, ${\P[S_{m,\nu}(0)>u]\leq Ce^{-cu}}$.
+\item For every~$m\in\Z$ and $t>0$, $X_{3^{(2-\gamma)m}t}$ and $3^mX_t$ have the same law under~$\overline P$.
+\item On~$\Omega_*$, for every~$m\in\Z$, $t>0$ with~$b_m(t)>S_m^*$ and $x\in\cu_{m-1}$,
+\begin{equation*}
+\Plim^{\pm\k,x}\Bigl[\sup_{s\leq t}|X_s-x|>\sqrt d\,3^m\Bigr]\leq e^{-cb_m(t)}\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is~\eqref{e.abk.threshold.all} at~$z=0$. For~(ii), by Proposition~\ref{p.limit.covariance}(b), on~$\Omega_*$ the image of~$\Plim^{\k,0}$ under the dilation~$\Theta_m$ of Section~\ref{ss.exits.laws} is~$\Plim^{T_m\k,0}$. The law~$\P$ and the event~$\Omega_*$ are invariant under~$T_m$, so averaging over the streams gives~$(\Theta_m)_\#\overline P=\overline P$, which at the time~$t$ is~(ii).
+
+For~(iii), fix a stream in~$\Omega_*$, an integer~$m$, a time~$t>0$ with~$b_m(t)>S_m^*$, and a point~$x\in\cu_{m-1}$. The threshold~$S^*_m$ is a lower limit along the viscosities~$2^{-i}$, and~$b_{m,2^{-i}}(t)=b_m(t)$ once~$i$ is large, so the hypothesis of the exit bound~\eqref{e.abk.exit} holds at infinitely many of these viscosities. Along these viscosities,~\eqref{e.abk.exit} bounds by~$e^{-cb_m(t)}$ the probability under~$\Pnu^{\pm\k,x}_{2^{-i}}$ that the path leaves~$\cu_m$ by the time~$t$, and a path from~$x$ which moves by more than the diameter~$\sqrt d\,3^m$ of the cube before the time~$t$ has left it. The set of these paths is open in~$\PathSpace$. The laws converge to~$\Plim^{\pm\k,x}$ by Proposition~\ref{p.selection}, and the portmanteau theorem gives~(iii).
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{t.tails}]
+Fix~$t>0$. For~$r\geq1$, let~$m$ be the integer with~$\sqrt d\,3^m\leq r\Rzero(t)<3\sqrt d\,3^m$. By~\eqref{e.tails.scale}, there are constants~$0<c'\leq C'<\infty$, which depend only on~$(d,\cstar)$, such that
+\begin{equation*}
+c'r^q\leq b_m(t)\leq C'r^q\,.
+\end{equation*}
+A path with~$|X_t-X_0|>r\Rzero(t)$ has moved by more than~$\sqrt d\,3^m$ before the time~$t$. So Lemma~\ref{l.limit.exits}(iii) gives, for every stream in~$\Omega_*$ and every~$x\in\cu_{m-1}$ such that~$b_m(t)>S_m^*$,
+\begin{equation}
+\label{e.tails.upper}
+\Plim^{\k,x}\bigl[|X_t-x|>r\Rzero(t)\bigr]\leq e^{-cb_m(t)}\leq e^{-cc'r^q}\,.
+\end{equation}
+
+We take~$x=0$ and average over the streams. If~$S_m^*>u$, then~$S_{m,2^{-i}}(0)>u$ for all sufficiently large~$i$, so Fatou's lemma and Lemma~\ref{l.limit.exits}(i) give~$\P[S_m^*>u]\leq Ce^{-cu}$ for every~$u\geq0$. Hence the streams for which~\eqref{e.tails.upper} fails at~$x=0$ have probability at most~$Ce^{-cb_m(t)/2}$, and, for every unit vector~$e$,
+\begin{equation*}
+\overline P\bigl[e\cdot X_t>r\Rzero(t)\bigr]\leq e^{-cc'r^q}+Ce^{-cc'r^q/2}\,.
+\end{equation*}
+This is the upper bound for the averaged law.
+
+For the quenched bound, fix a stream in~$\Omega_*$, a point~$x\in\Rd$ and~$t>0$. As~$r\to\infty$ we have~$m\to\infty$, and~$b_m(t)$ grows exponentially in~$m$, while~$S_m^*\leq A_0\log(2+|m|)$ for all large~$m$, by Proposition~\ref{p.limit.event}. So~$x\in\cu_{m-1}$ and~$b_m(t)>S_m^*$ for all sufficiently large~$r$, and~\eqref{e.tails.upper} gives the second assertion of the theorem, with the constant~$cc'$.
+\end{proof}
+
+For Proposition~\ref{p.tails}, a path from the origin advances along the unit cubes~$ie/8+\cu_0$, $i\in\N_0$, by one cube in each time step of order~$\nueffzero(1)^{-1}$. A step has a probability bounded from below when the operator on the cube is close to a multiple of the Laplacian, in the sense of~\cite[Section~5.1]{ABK}. For~$y\in\Rd$, $\eps\in(0,\nf14]$ and~$\nu>0$, let
+\begin{equation}
+\label{e.comparison.event}
+\widetilde{\mathcal G}_\nu(y+\cu_0,\eps)\coloneqq\mathcal G(y+\cu_0,\eps)\cap\Bigl\{\sum_{n\geq0}\|\nabla\bfj_n\|_{W^{1,\infty}(y+\cu_0)}\leq C_{\mathrm{inj}}^{-1}\eps\gamma^{-\nf12}\Bigr\}\,,
+\end{equation}
+where~$\mathcal G(y+\cu_0,\eps)$ is the event of~\cite[(5.10)]{ABK} for the coefficient~$\nu\Id+\k_0$; by the conventions of Section~\ref{ss.model.sample}, it belongs to~$\mathcal F_{\leq0}(y+\cu_0)$. The norm~$\|\nabla\bfj_n\|_{W^{1,\infty}(U)}$ is the sum of~$\|\nabla\bfj_n\|_{L^\infty(U)}$ and~$\|\nabla^2\bfj_n\|_{L^\infty(U)}$, and the constant~$C_{\mathrm{inj}}(d,\cstar)$ is so large that~\cite[Proposition~5.1]{ABK} applies on this event. By~\cite[Section~5.1]{ABK}, there exist~$c(d,\cstar)>0$ and~$C'(d,\cstar)<\infty$ such that, if~$C'\gamma^{\nf12}\ell_\gamma^{\nf72}\leq\eps\leq\nf14$, then
+\begin{equation}
+\label{e.comparison.probability}
+\P\bigl[\mathcal G(y+\cu_0,\eps)^c\bigr]\leq\exp\bigl(-c\eps^2\gamma^{-1}\ell_\gamma^{-6}\bigr)\,.
+\end{equation}
+
+\begin{lemma}[One step at a prescribed time]
+\label{l.one.step}
+There exist~$\eps(d,\cstar)\in(0,\nf14]$ and~$p_0(d)\in(0,1)$ such that, for every~$0<\nu\leq\nueffzero(1)$, $y\in\Rd$ and every unit vector~$e$, on the event~$\Omegareg\cap\widetilde{\mathcal G}_\nu(y+\cu_0,\eps)$, for every~$x\in\overline B_{\nf1{32}}(y)$ and~$1\leq s\leq2$, the time~$h=s/\nueffzero(1)$ satisfies
+\begin{equation*}
+\Pnu^{\k,x}_\nu\Bigl[X_h\in\overline B_{\nf1{32}}\bigl(y+\tfrac e8\bigr)\ \text{ and }\ h<\tau(y+\cu_0)\Bigr]\geq p_0\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+We fix a sample in the event and compare, on the cube~$y+\cu_0$, with the diffusivity~$\shom_0(\nu)$. For~$\gamma_0$ small enough~\eqref{e.gamma.small}, the bound~\eqref{e.shom.formula} and~$\nu\leq\nueffzero(1)$ give~$\nf12\,\nueffzero(1)\leq\shom_0(\nu)\leq2\nueffzero(1)$, so the product~$h\,\shom_0(\nu)$ lies between~$\nf12$ and~$4$.
+
+By~\cite[(5.13)]{ABK}, there exists~$C(d,\cstar)<\infty$ such that, on the event~\eqref{e.comparison.event}, for every finite cutoff~$m\geq0$ and every~$\g\in C^{0,\nf12}(y+\cu_0;\Rd)$, the solutions in~$H^1_0(y+\cu_0)$ of the equations with the load~$\nabla\cdot\g$ for the coefficients~$\nu\Id+\k_m$ and~$\shom_0(\nu)\Id$ differ by at most~$C\eps\,\shom_0(\nu)^{-1}[\g]_{C^{0,\nf12}}$ in the supremum norm. As~$m\to\infty$, the first solution converges to the solution for~$\nu\Id+\ktilde$, by~\eqref{e.constant.skew} and Lemma~\ref{l.cube.comparison}(i). With the field of Lemma~\ref{l.newtonian.field} as the load, as in the proof of Lemma~\ref{l.green.cube}, we obtain that the difference~$\mathsf G^+$ of the Green operators of the diffusion and of~$-\shom_0(\nu)\Delta$ on~$y+\cu_0$ has a norm of at most~$C\eps/\shom_0(\nu)$.
+
+Let~$f$ be the translate by~$y+e/8$ of a fixed radial function in~$C^\infty_c(B_{\nf1{32}})$ with values in~$[0,1]$ which is equal to one on~$B_{\nf1{64}}$. Its support lies in~$y+\cu_0$, and~\eqref{e.semigroup.sup} gives
+\begin{equation*}
+\bigl\|\bigl(P^{\nu,y+\cu_0,\k}_h-e^{h\shom_0(\nu)\Delta_{y+\cu_0}}\bigr)f\bigr\|_{L^\infty}\leq C\eps\bigl(2\|\Delta f\|_{L^\infty}+h\,\shom_0(\nu)\|\Delta^2f\|_{L^\infty}\bigr)\leq C\eps\,.
+\end{equation*}
+The Dirichlet heat kernel of the unit cube is positive and continuous, so it is bounded from below for the times in~$[\nf12,4]$ and the points of~$\overline B_{\nf5{32}}$. Since~$f$ is equal to one on a ball of radius~$\nf1{64}$, there exists~$p_0(d)>0$, which does not depend on~$y$, $e$ and~$s$, such that
+\begin{equation*}
+e^{h\shom_0(\nu)\Delta_{y+\cu_0}}f(x)\geq2p_0\qquad\text{for every }x\in\overline B_{\nf1{32}}(y)\,.
+\end{equation*}
+We choose~$\eps$ so small that the error~$C\eps$ above is at most~$p_0$. Since~$f$ is at most the indicator of~$\overline B_{\nf1{32}}(y+e/8)$, the probability in the statement is at least~$P^{\nu,y+\cu_0,\k}_hf(x)\geq p_0$.
+\end{proof}
+
+\begin{lemma}[A chain of comparison events]
+\label{l.comparison.chain}
+For every~$\eps\in(0,\nf14]$ there exists~$\gamma_1(d,\cstar,\eps)>0$ such that, if~$\gamma\leq\gamma_1$, then, for every~$\nu>0$, every unit vector~$e$ and every~$N\in\N$,
+\begin{equation*}
+\P\Bigl[\,\bigcap_{0\leq i<N}\widetilde{\mathcal G}_\nu\bigl(\tfrac{ie}8+\cu_0,\eps\bigr)\Bigr]\geq e^{-N}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+We impose one condition on each cube~$Q_i\coloneqq ie/8+\cu_0$ at each shell level, and we bound the probability that the first~$k$ cubes satisfy all of them by a recurrence in~$k$. Let~$a(d,\cstar)>0$ be so small that the numbers~$a3^{-n/8}$, $n\geq0$, have a sum of at most~$C_{\mathrm{inj}}^{-1}$, with the constant of~\eqref{e.comparison.event}. The failure of the cube~$Q_i$ at the level~$n\geq0$ is the event
+\begin{equation*}
+\mathcal B_{i,n}\coloneqq\Bigl\{\|\nabla\bfj_n\|_{W^{1,\infty}(Q_i)}>a\eps\gamma^{-\nf12}3^{-n/8}\Bigr\}\,,
+\end{equation*}
+to which we add, at the level~$n=0$, the complement of~$\mathcal G(Q_i,\eps)$. If none of the events~$\mathcal B_{i,n}$, $n\geq0$, occurs, then~$\widetilde{\mathcal G}_\nu(Q_i,\eps)$ holds.
+
+These events are rare. By~\eqref{e.diff.law.shift} and stationarity, the norm~$\|\nabla\bfj_n\|_{W^{1,\infty}(Q_i)}$ is dominated in law by~$3^{-(1-\gamma)n}$ times the random variable in~\eqref{e.kn.reg.ass}. With~\eqref{e.comparison.probability}, it follows that there exists~$c(d,\cstar)>0$ such that, if~$\gamma$ is so small that~\eqref{e.comparison.probability} applies and~$a\eps\gamma^{-\nf12}\geq1$, then
+\begin{equation*}
+\P\bigl[\mathcal B_{i,n}\bigr]\leq\varpi_n\coloneqq2\exp\bigl(-c\eps^2\gamma^{-1}\ell_\gamma^{-6}3^{\nf{3n}2}\bigr)\,.
+\end{equation*}
+
+They are also independent at a distance. Let~$r_n\coloneqq\lceil16\sqrt d\,3^n\rceil$, so that the cubes~$Q_k$ and~$Q_i$ are at distance at least~$\sqrt d\,3^n$ if~$i<k-r_n$. Then the event~$\mathcal B_{k,n}$ is independent of the family of all the events~$\mathcal B_{i,n'}$ with~$i<k-r_n$ and~$n'\geq0$. For~$n\geq1$ this holds because~$\mathcal B_{k,n}$ is determined by the restriction of~$\bfj_n$ to~$Q_k$, which is independent of its restriction to these cubes~$Q_i$ and of the other shells. For~$n=0$, the event~$\mathcal B_{k,0}$ belongs to~$\mathcal F_{\leq0}(Q_k)$, and the events of the family are determined by~$\mathcal F_{\leq0}$ of the union of the cubes~$Q_i$ and by~$\mathcal F_{>0}$; these three~$\sigma$-algebras are independent by Lemma~\ref{l.shell.law}.
+
+Let~$q_k$ be the probability that none of the events~$\mathcal B_{i,n}$ with~$i<k$ and~$n\geq0$ occurs, so that~$q_0=1$. If none occurs with~$i<k$ and one occurs with~$i=k$, then for some~$n\geq0$ the event~$\mathcal B_{k,n}$ occurs and none occurs with~$i<k-r_n$. By the independence,
+\begin{equation*}
+q_{k+1}\geq q_k-\sum_{n\geq0}\varpi_n\,q_{(k-r_n)_+}\,.
+\end{equation*}
+The series~$\sum_n\varpi_ne^{r_n}$ converges, and its sum tends to zero as~$\gamma\to0$ for fixed~$\eps$. Let~$\gamma_1$ be so small that, for~$\gamma\leq\gamma_1$, the conditions above hold and
+\begin{equation}
+\label{e.chain.sum}
+\sum_{n\geq0}\varpi_n\,e^{r_n}\leq1-e^{-1}\,.
+\end{equation}
+Then~$q_{k+1}\geq e^{-1}q_k$ for every~$k\in\N_0$, by induction: if this holds up to~$k-1$, then~$q_{(k-r_n)_+}\leq e^{r_n}q_k$, and the recurrence and~\eqref{e.chain.sum} give~$q_{k+1}\geq e^{-1}q_k$. Hence~$q_N\geq e^{-N}$, and~$q_N$ is at most the probability in the statement.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.tails}]
+Let~$\eps$ and~$p_0$ be as in Lemma~\ref{l.one.step}. For~$\gamma_0$ small enough~\eqref{e.gamma.small}, we have~$\gamma_0\leq\gamma_1(d,\cstar,\eps)$, so Lemma~\ref{l.comparison.chain} applies with this~$\eps$. We prove the proposition with~$b_0=1$,~$v=\nf3{64}$ and~$C=1+|\log p_0|$.
+
+Fix a unit vector~$e$, a viscosity~$0<\nu\leq\nueffzero(1)$ and a time~$T$ with~$\nueffzero(1)T\geq1$, and let~$N$ be the integer part of~$\nueffzero(1)T$, so that the product of~$T/N$ and~$\nueffzero(1)$ lies in~$[1,2)$. By Lemma~\ref{l.comparison.chain}, with probability at least~$e^{-N}$ the sample belongs to~$\Omegareg$ and to~$\widetilde{\mathcal G}_\nu(ie/8+\cu_0,\eps)$ for every~$0\leq i<N$. For such a sample, the Markov property at the times~$iT/N$ and Lemma~\ref{l.one.step} in the cube~$ie/8+\cu_0$ give
+\begin{equation*}
+\Pnu^{\k,0}_\nu\Bigl[X_{iT/N}\in\overline B_{\nf1{32}}\bigl(\tfrac{ie}8\bigr)\ \text{for every }1\leq i\leq N\Bigr]\geq p_0^N\,.
+\end{equation*}
+On this event,~$e\cdot X_T\geq N/8-\nf1{32}\geq v\,\nueffzero(1)T$, because~$N\geq\nf12\,\nueffzero(1)T$. Averaging over the streams gives
+\begin{equation*}
+\E\Bigl[\Pnu^{\k,0}_\nu\bigl[e\cdot X_T\geq v\,\nueffzero(1)T\bigr]\Bigr]\geq e^{-N}p_0^N\geq\exp\bigl(-(1+|\log p_0|)\,\nueffzero(1)T\bigr)\,.
+\end{equation*}
+As~$\nu\downarrow0$, the laws~$\E[\Pnu^{\k,0}_\nu]$ converge weakly to~$\overline P$, by Theorem~\ref{t.selection} and dominated convergence. The set~$\{e\cdot X_T\geq v\,\nueffzero(1)T\}$ is closed in~$\PathSpace$, so the portmanteau theorem gives the proposition.
+\end{proof}
+
+\subsection{Deviation from Gaussian laws}
+\label{ss.fixed.bulk}\label{ss.fixed.deviation}
+
+We prove Proposition~\ref{p.deviation}. For a Gaussian law on~$\Rd$ with the mean~$a$ and the covariance~$\Sigma$, the characteristic function of the first coordinate takes the values~$w_n=\exp(\mathrm ina_1-n^2\Sigma_{11}/2)$ at the integers~$n$, so
+\begin{equation}
+\label{e.dev.gaussian}
+w_2\,\overline{w_1}^{\,2}=\exp\bigl(2\mathrm ia_1-2\Sigma_{11}\bigr)\exp\bigl(-2\mathrm ia_1-\Sigma_{11}\bigr)=e^{-3\Sigma_{11}}\qquad\text{is real.}
+\end{equation}
+The imaginary part of~$\phi(2)\overline{\phi(1)}^{\,2}$ therefore vanishes on every Gaussian law, whatever its mean and covariance. To bound it from below we change the sign of a single shell, the one at the scale of~$\Rzero(t)$, and compute the response of the two characteristic values to first order.
+
+For a sample~$\bfj$, let~$\bfj'$ be the sample with~$\bfj'_0=-\bfj_0$ and~$\bfj'_n=\bfj_n$ for~$n\neq0$, and write~$\k'$ for~$\k(\bfj')$. The map~$\bfj\mapsto\bfj'$ preserves~$\P$, by~\ref{a.j.zero} and~\ref{a.j.iso}, and it preserves~$\Omegareg$, because the quantity~\eqref{e.omegareg.def} does not depend on the signs of the shells. The shell~$\bfj_0$ is not anchored in~\eqref{e.intro.gauged.k}, so
+\begin{equation}
+\label{e.flip.stream}
+\ktilde(\bfj)-\ktilde(\bfj')=2\bfj_0\,.
+\end{equation}
+The velocity of the shell~$\bfj_0$ is the vector field~$\f_0\coloneqq\nabla\cdot\bfj_0$, whose~$i$th component is the divergence of the~$i$th column of~$\bfj_0$. By~\ref{a.j.reg} it is locally Lipschitz, and~$\nabla\cdot\f_0=0$ because~$\bfj_0$ is antisymmetric. Its first component at the origin is the random variable~$\mathsf f\coloneqq e_1\cdot\f_0(0)$, and~$U_y\mathsf f=e_1\cdot\f_0(y)$ for the translations~$U_y$ of Section~\ref{ss.model.sample}, whose spectral resolution is~$E(d\xi)$. The next lemma says that the spectral measure of~$\mathsf f$ charges frequencies~$\xi$ of order one with~$\xi_1\neq0$.
+
+\begin{lemma}[The velocity of one shell]
+\label{l.shell.velocity}
+There exist~$c(d,\cstar)>0$ and~$C(d)<\infty$ such that~$\E[\mathsf f^4]\leq C$ and
+\begin{equation}
+\label{e.shell.velocity}
+\int_{\Rd}\xi_1^2\,e^{-18|\xi|^2}\,\langle\mathsf f,E(d\xi)\mathsf f\rangle\geq c\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The moment bound follows from~\eqref{e.kn.reg.ass}, since~$|\mathsf f|\leq d\,\|\nabla\bfj_0\|_{L^\infty(\cu_0)}$. We write~$E_{\mathsf f}$ for the spectral measure~$\langle\mathsf f,E(\cdot)\mathsf f\rangle$, a finite positive measure on~$\Rd$ whose Fourier transform at~$x$ is~$\E[\mathsf f\,U_x\mathsf f]$. Its mass is bounded from below, by the nondegeneracy~\ref{a.j.nondeg}; its second moment is bounded; and it is not concentrated near the hyperplane~$\{\xi_1=0\}$, because the shell has a finite range of dependence.
+
+For the mass, by the comment after~\eqref{e.nondeg} and the proof of Lemma~\ref{l.stationary.riesz}, the left side of~\eqref{e.nondeg} with~$e=e_1$ is~$\E[|\RSZ(\bfj_0e_1)|^2]$, where~$\RSZ$ is the multiplier with the matrix symbol~$|\xi|^{-2}\xi\otimes\xi$, and zero at~$\xi=0$. The random vector~$\bfj_0(0)e_1$ has the components~$(\bfj_0)_{l1}(0)$, and~$\mathsf f=\sum_l(\mathrm i\xi_l)(D)(\bfj_0)_{l1}(0)$ by Lemma~\ref{l.translation.spectral}(iii). So the~$i$th component of~$\RSZ(\bfj_0e_1)$ is~$(-\mathrm i\xi_i|\xi|^{-2})(D)\mathsf f$, and~\eqref{e.nondeg} reads
+\begin{equation*}
+\cstar\log3=\int_{\{\xi\neq0\}}|\xi|^{-2}\,E_{\mathsf f}(d\xi)\,.
+\end{equation*}
+Let~$r>0$, and write~$1=e^{-r^2|\xi|^2}+(1-e^{-r^2|\xi|^2})$ under the integral. The second part contributes at most~$r^2\,\E[\mathsf f^2]$. For the first part, the measure~$|\xi|^{-2}E_{\mathsf f}(d\xi)$ is the sum of the spectral measures of the components of~$\RSZ(\bfj_0e_1)$. Since~$\RSZ$ is a contraction which commutes with the spectral projections, it is at most the sum of the spectral measures of the components of~$\bfj_0(0)e_1$, and Lemma~\ref{l.translation.spectral}(iv) bounds the first part by
+\begin{equation*}
+\int_{\Rd}\mathsf p_{r^2}(x)\,\E\bigl[\bfj_0(0)e_1\cdot\bfj_0(x)e_1\bigr]\,dx\leq C(d)\,r^{-d}\,,
+\end{equation*}
+because the expectation is bounded, by~\eqref{e.kn.reg.ass}, and vanishes for~$|x|\geq\sqrt d$, by~\ref{a.j.frd}. With~$r(d,\cstar)$ so large that the right side is at most~$\nf12\cstar\log3$, we obtain~$\E[\mathsf f^2]\geq c'$ for some~$c'(d,\cstar)>0$.
+
+For the second moment, the difference quotients of~$\mathsf f$ along the translations are bounded in~$L^2(\P)$ by the second derivatives of~$\bfj_0$, so
+\begin{equation}
+\label{e.velocity.second}
+\int_{\Rd}|\xi|^2\,E_{\mathsf f}(d\xi)\leq C(d)\,.
+\end{equation}
+Finally, the random variables~$\mathsf f$ and~$U_{2\sqrt d\,e_1}\mathsf f$ are determined by the restrictions of~$\bfj_0$ to two balls at distance~$\sqrt d$. So they are independent, by~\ref{a.j.frd}, and~$\mathsf f$ has mean zero, as a derivative of a stationary field. Hence
+\begin{equation}
+\label{e.velocity.cos}
+\int_{\Rd}\cos\bigl(2\sqrt d\,\xi_1\bigr)\,E_{\mathsf f}(d\xi)=\E\bigl[\mathsf f\,U_{2\sqrt d\,e_1}\mathsf f\bigr]=0\,.
+\end{equation}
+Let~$b>0$. By~\eqref{e.velocity.cos}, and since~$1-\cos(2\sqrt d\,\xi_1)$ is at most~$2d\xi_1^2$ and at most two,
+\begin{equation*}
+\E\bigl[\mathsf f^2\bigr]=\int_{\Rd}\bigl(1-\cos(2\sqrt d\,\xi_1)\bigr)\,E_{\mathsf f}(d\xi)\leq2d\,e^{18b^2}\int_{\Rd}\xi_1^2e^{-18|\xi|^2}\,E_{\mathsf f}(d\xi)+2E_{\mathsf f}\bigl(\{|\xi|>b\}\bigr)\,.
+\end{equation*}
+By~\eqref{e.velocity.second}, the last term is at most~$Cb^{-2}$. We choose~$b(d,\cstar)$ so large that it is at most~$c'/2$, and~\eqref{e.shell.velocity} follows from the lower bound on~$\E[\mathsf f^2]$.
+\end{proof}
+
+In the rest of this subsection we fix
+\begin{equation}
+\label{e.dev.setting}
+t>0\ \text{ with }\ m(t)=0\,,\qquad0<\nu\leq1\,,\qquad\bar a\coloneqq\frac{\Rzero(t)^2}t\,,\qquad\psi\coloneqq\mathsf p_{\Rzero(t)^2}\,.
+\end{equation}
+Thus~$1\leq\Rzero(t)<3$, the weight~$\psi$ is the density of~$\mathcal N(0,2\Rzero(t)^2\Id)$, and~$t$ is of order~$\gamma^{\nf12}$: by~\eqref{e.intro.R0},
+\begin{equation}
+\label{e.dev.time}
+\Bigl(\frac\gamma\cstar\Bigr)^{\nf12}\leq t=\frac{\Rzero(t)^{2-\gamma}}{\nueffzero(1)}\leq9\Bigl(\frac\gamma\cstar\Bigr)^{\nf12}\,.
+\end{equation}
+For~$\bfj\in\Omegareg$, $x\in\Rd$ and~$n\in\{1,2\}$, the characteristic values of the displacement from~$x$ are
+\begin{equation*}
+z_n(x)\coloneqq\Enu^{\k,x}_\nu\Bigl[\exp\Bigl(\mathrm in\,\frac{e_1\cdot(X_t-x)}{\Rzero(t)}\Bigr)\Bigr]\,,
+\end{equation*}
+and~$z'_n(x)$ denotes the same quantity for the sample~$\bfj'$. For the Brownian motion of diffusivity~$\bar a$ the corresponding value is~$e^{-n^2}$, because~$\bar at=\Rzero(t)^2$ and the Fourier transform of~$\mathsf p_\sigma$ is~$e^{-\sigma|\xi|^2}$. The next lemma computes the response of the characteristic values to the change of sign of~$\bfj_0$, averaged over the starting point with the weight~$\psi$.
+
+\begin{lemma}[Response to the change of sign of one shell]
+\label{l.flip.response}
+There exists~$C(d,\cstar)<\infty$ such that, in the setting~\eqref{e.dev.setting} and for~$n\in\{1,2\}$, the random variable
+\begin{equation}
+\label{e.flip.main}
+I_n\coloneqq\frac{2\mathrm in}{\Rzero(t)}\int_0^te^{-n^2(1-\frac st)}\int_{\Rd}\!\int_{\Rd}\psi(x)\,\mathsf p_{s\bar a}(y-x)\exp\Bigl(\mathrm in\,\frac{y_1-x_1}{\Rzero(t)}\Bigr)\,e_1\cdot\f_0(y)\,dx\,dy\,ds
+\end{equation}
+satisfies
+\begin{equation}
+\label{e.flip.response}
+\E\biggl[\Bigl|\int_{\Rd}\psi(x)\bigl(z_n(x)-z_n'(x)\bigr)\,dx-I_n\Bigr|\biggr]\leq C\gamma\,\ell_\gamma^{9+\frac d2}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We fix~$n$. Let~$M$ be the integer of~\eqref{e.fixed.A} for~$s=t$, and let~$Q\coloneqq\cu_M$, so that~$|Q|\leq C\ell_\gamma^{\nf d2}$. Let~$\zeta\in C^\infty_c(Q)$ be a cutoff which is equal to one on~$\cu_{M-1}$, with values in~$[0,1]$ and derivatives of order~$b\leq4$ bounded by~$C3^{-bM}$. The test functions are
+\begin{equation*}
+f(x)\coloneqq\zeta(x)\exp\Bigl(\frac{\mathrm inx_1}{\Rzero(t)}\Bigr)\qand g(x)\coloneqq\zeta(x)\,\psi(x)\exp\Bigl(-\frac{\mathrm inx_1}{\Rzero(t)}\Bigr)\,,
+\end{equation*}
+and, as in the proof of Lemma~\ref{l.semigroup.comparison},~$f_s$ and~$g_s$ are their evolutions under~$e^{s\bar a\Delta_Q}$. Since~$1\leq\Rzero(t)<3^M$, the derivatives of~$f$ and~$g$ up to the order four are bounded by a constant~$C(d)$, and so are the gradients and the Laplacians of~$f_s$ and~$g_s$, by the method of images. We also use that~$\bar at=\Rzero(t)^2<9$. The heart of the proof is Step~2, which evaluates the difference of the two Green operators.
+
+\emph{Step 1.} We define the event on which we work, and pass to the killed semigroups. Let~$\widehat{\mathcal G}$ be the set of~$\bfj\in\Omegareg$ such that~$\EthmB_M(\nu)\leq C\gamma^{\nf12}\ell_\gamma^{\nf72}$ at each of the four samples~$\pm\bfj$ and~$\pm\bfj'$, the scale separation~$X_M(0,\nf12;\nu)$ of Proposition~\ref{p.abk.regularity} at the sample~$\bfj'$ is at most~$C$, the thresholds~$S_{M-1,\nu}(0)$ at the samples~$\bfj$ and~$\bfj'$ are at most~$u_0$, and the first two derivatives of~$\bfj_0$ are at most~$C\ell_\gamma^{\nf12}$ on~$Q$. We also require the almost sure estimates of Lemma~\ref{l.diffusive.cubes}(iv) at the four samples and of Proposition~\ref{p.abk.regularity} at~$\bfj'$.
+
+The maps~$\bfj\mapsto\pm\bfj$ and~$\bfj\mapsto\pm\bfj'$ preserve~$\P$. So, for a suitable~$C(d,\cstar)$ and for~$\gamma_0$ small enough~\eqref{e.gamma.small}, the complement of~$\widehat{\mathcal G}$ has probability at most~$C\gamma^4$, by~\eqref{e.thmB.error} at the order~$10\ell_\gamma$ with Markov's inequality, by the tail bounds of Proposition~\ref{p.abk.regularity} and~\eqref{e.abk.threshold}, and by~\eqref{e.kn.reg.ass} with a union bound over the unit cubes which cover~$Q$. On~$\widehat{\mathcal G}$, Lemma~\ref{l.diffusive.cubes}(iv) gives
+\begin{equation}
+\label{e.dev.green}
+\bigl\|R^{\pm\k,Q}_{\nu,0}-R^{0,Q}_{\bar a,0}\bigr\|_{\mathrm{op}}+\bigl\|R^{\pm\k',Q}_{\nu,0}-R^{0,Q}_{\bar a,0}\bigr\|_{\mathrm{op}}\leq C\gamma^{\nf12}\ell_\gamma^{\nf92}\,t\,,
+\end{equation}
+the velocity of the shell satisfies
+\begin{equation}
+\label{e.dev.velocity}
+\|\f_0\|_{L^\infty(Q)}+[\f_0]_{C^{0,\nf12}(Q)}\leq C\ell_\gamma^{\nf12}\,,
+\end{equation}
+and, by Lemma~\ref{l.diffusive.cubes}(ii), for both streams~$\k$ and~$\k'$ the path from a point of~$\cu_{M-2}$ leaves~$\cu_{M-1}$ by the time~$t$ with probability at most~$\gamma^4$.
+
+Unless the path leaves~$\cu_{M-1}$, we have~$\zeta(X_t)=1$ and~$t<\tau(Q)$. So, for~$x\in\cu_{M-2}$, the number~$z_n(x)$ differs from~$\exp(-\mathrm inx_1/\Rzero(t))P^{\nu,Q,\k}_tf(x)$ by at most~$2\gamma^4$. Outside~$\cu_{M-2}$ the weight~$\psi$ has mass at most~$\gamma^4$, by Lemma~\ref{l.diffusive.cubes}(iii). Hence, for~$\bfj\in\widehat{\mathcal G}$,
+\begin{equation}
+\label{e.dev.localize}
+\Bigl|\int_{\Rd}\psi\,z_n\,dx-\int_Qg\,P^{\nu,Q,\k}_tf\,dx\Bigr|\leq4\gamma^4\,,
+\end{equation}
+and the same bound holds for~$z_n'$ and~$\k'$.
+
+\emph{Step 2.} We show that, for~$\bfj\in\widehat{\mathcal G}$,
+\begin{equation}
+\label{e.dev.first.order}
+\biggl|\int_Qg\,\bigl(P^{\nu,Q,\k}_t-P^{\nu,Q,\k'}_t\bigr)f\,dx-2\int_0^t\!\!\int_Qg_s\,\f_0\cdot\nabla f_{t-s}\,dx\,ds\biggr|\leq C\gamma\,\ell_\gamma^{9+\frac d2}\,.
+\end{equation}
+We apply~\eqref{e.semigroup.pairing} with~$h=t$ to the streams~$\k$ and~$\k'$ and subtract. The heat semigroup cancels on the left. In the double integral,~$R^{0,Q}_{\bar a,0}$ cancels in the difference of the two operators~$\mathsf G^+$, which is~$R^{\k,Q}_{\nu,0}-R^{\k',Q}_{\nu,0}$. By~\eqref{e.dev.green}, each of the two errors is at most~$C|Q|(\gamma^{\nf12}\ell_\gamma^{\nf92}t)^2\,t^{-2}\leq C\gamma\ell_\gamma^{9+d/2}$.
+
+The difference of the two Green operators is given by an exact identity. For~$\varphi\in L^\infty(Q)$, let~$u'\coloneqq R^{\k',Q}_{\nu,0}\varphi$ and~$w\coloneqq R^{\k,Q}_{\nu,0}\varphi-u'$. By~\eqref{e.flip.stream}, subtracting the weak formulations~\eqref{e.killed.weak} of the two equations gives, for every~$\chi\in C^\infty_c(Q)$,
+\begin{equation*}
+\int_Q\nabla\chi\cdot(\nu\Id+\ktilde)\nabla w\,dx=-2\int_Q\nabla\chi\cdot\bfj_0\nabla u'\,dx=-2\int_Qu'\,\f_0\cdot\nabla\chi\,dx\,.
+\end{equation*}
+In the second equality we integrated by parts: the second derivatives of~$\chi$ are contracted with the antisymmetric matrix~$\bfj_0$ and drop out. By density this holds for~$\chi\in H^1_0(Q)$, so that
+\begin{equation}
+\label{e.flip.identity}
+w\ \text{ is the solution in }H^1_0(Q)\text{ of }\quad-\nabla\cdot(\nu\Id+\ktilde)\nabla w=\nabla\cdot\bigl(2u'\,\f_0\bigr)\,.
+\end{equation}
+The change of sign thus enters through a load in divergence form whose field~$2u'\f_0$ is H\"older continuous. Proposition~\ref{p.abk.homogenization} holds for all such loads at once, so it applies to this one, which depends on the sample, and no derivative of~$u'$ is needed.
+
+Fix~$0\leq s\leq t$, and apply~\eqref{e.flip.identity} with~$\varphi=\Delta f_{t-s}$. By~\eqref{e.heat.green}, we have~$R^{0,Q}_{\bar a,0}\varphi=-f_{t-s}/\bar a$, so~\eqref{e.dev.green} gives
+\begin{equation}
+\label{e.dev.uprime}
+\Bigl\|u'+\frac{f_{t-s}}{\bar a}\Bigr\|_{L^\infty(Q)}\leq C\gamma^{\nf12}\ell_\gamma^{\nf92}\,t\leq\frac{C\gamma^{\nf12}\ell_\gamma^{\nf92}}{\bar a}\,,
+\end{equation}
+and~$\|u'\|_{L^\infty(Q)}\leq2/\bar a$ for~$\gamma_0$ small enough~\eqref{e.gamma.small}. The function~$u'$ solves the equation for the stream~$\k'$ whose load is the divergence of the field of Lemma~\ref{l.newtonian.field} for~$\varphi$. Since the scale separation at the sample~$\bfj'$ is bounded on~$\widehat{\mathcal G}$, the estimate~\eqref{e.thmC.holder} at this sample, with~$\alpha=\nf12$ and~$V=\overline Q$, and the bound~$\shom_M(\nu)\geq\bar a/2$ bound the seminorm of~$u'$ in~$C^{0,\nf12}(\overline Q)$ by~$C3^{\nf{3M}2}/\bar a$. With~\eqref{e.dev.velocity}, this bounds the seminorm of the field~$2u'\f_0$. Let~$\bar w\in H^1_0(Q)$ solve~$-\shom_M(\nu)\Delta\bar w=\nabla\cdot(2u'\f_0)$. By~\eqref{e.flip.identity}, by~\eqref{e.green.load} at the sample~$\bfj$ with the bound on~$\EthmB_M(\nu)$, and since~$3^{3M}\leq C\ell_\gamma^{\nf32}$,
+\begin{equation*}
+\|w-\bar w\|_{L^\infty(Q)}\leq\frac{C\gamma^{\nf12}\ell_\gamma^{\nf72}}{\bar a}\,3^{\frac{3M}2}\,\bigl[2u'\f_0\bigr]_{C^{0,\nf12}(Q)}\leq\frac{C\gamma^{\nf12}\ell_\gamma^{\nf{11}2}}{\bar a^2}\,.
+\end{equation*}
+The function~$g_s$ is smooth on~$\overline Q$ and vanishes on~$\partial Q$. Integrating by parts, testing the equation of~$\bar w$ with~$g_s$, and then integrating by parts once more, with~$\nabla\cdot\f_0=0$, we get
+\begin{equation*}
+\int_Q(\Delta g_s)\,\bar w\,dx=\frac2{\shom_M(\nu)}\int_Qu'\,\f_0\cdot\nabla g_s\,dx
+\qand
+-\int_Qf_{t-s}\,\f_0\cdot\nabla g_s\,dx=\int_Qg_s\,\f_0\cdot\nabla f_{t-s}\,dx\,.
+\end{equation*}
+We now replace~$w$ by~$\bar w$, then~$u'$ by~$-f_{t-s}/\bar a$, and then~$\bar a/\shom_M(\nu)$ by one. By the last two displays, by~\eqref{e.dev.uprime}, \eqref{e.dev.velocity} and Lemma~\ref{l.diffusive.cubes}(i), the three errors add up to
+\begin{equation*}
+\biggl|\bar a^2\int_Q(\Delta g_s)\,w\,dx-2\int_Qg_s\,\f_0\cdot\nabla f_{t-s}\,dx\biggr|\leq C|Q|\Bigl(\gamma^{\nf12}\ell_\gamma^{\nf{11}2}+\gamma^{\nf12}\ell_\gamma^5+\gamma^{\nf12}\ell_\gamma^{\nf32}\Bigr)\leq C\gamma^{\nf12}\ell_\gamma^{\frac{d+11}2}\,.
+\end{equation*}
+Here~$w=(R^{\k,Q}_{\nu,0}-R^{\k',Q}_{\nu,0})\Delta f_{t-s}$, so the first integral is the integrand in~$s$ of the double integral of~\eqref{e.semigroup.pairing} for the difference of the two streams. We integrate over~$s\in[0,t]$. By~\eqref{e.dev.time}, the result is at most~$C\gamma\ell_\gamma^{(d+11)/2}$, which proves~\eqref{e.dev.first.order}.
+
+\emph{Step 3.} We remove the cutoff and the boundary from the main term, and conclude. Let~$f^\circ_s$ and~$g^\circ_s$ be the evolutions under the heat semigroup~$e^{s\bar a\Delta}$ on~$\Rd$ of the two test functions without their cutoffs. In the time~$s$, this semigroup multiplies~$\exp(\mathrm iny_1/\Rzero(t))$ by~$e^{-n^2s/t}$, so that, by~\eqref{e.flip.main},
+\begin{equation*}
+I_n=2\int_0^t\!\!\int_{\Rd}g^\circ_s\,\f_0\cdot\nabla f^\circ_{t-s}\,dy\,ds\,.
+\end{equation*}
+We have~$|g^\circ_s|\leq\mathsf p_{\Rzero(t)^2+s\bar a}$, with~$s\bar a\leq\Rzero(t)^2$. As in Step~2 of the proof of Proposition~\ref{p.gaussian}, Lemma~\ref{l.diffusive.cubes}(iii) shows that~$\nabla f_{t-s}$ and~$\nabla f^\circ_{t-s}$ differ by at most~$C\gamma^4$ on~$\cu_{M-2}$, and that~$g^\circ_s$ has mass at most~$\gamma^4$ outside~$\cu_{M-2}$. It also shows that~$g_s$ and~$g^\circ_s$ differ by at most~$2\gamma^4$ in~$L^1(Q)$, because the cutoff and the reflected copies of~$g$ change~$g_s$ inside~$Q$ by at most the mass of~$\psi$ and of~$e^{s\bar a\Delta}\psi$ outside~$\cu_{M-1}$. With~\eqref{e.dev.velocity}, we obtain, for~$\bfj\in\widehat{\mathcal G}$,
+\begin{equation}
+\label{e.dev.free.error}
+\biggl|2\int_0^t\!\!\int_Qg_s\,\f_0\cdot\nabla f_{t-s}\,dx\,ds-I_n\biggr|\leq Ct\,\ell_\gamma^{\nf12}\gamma^4+C\int_0^t\!\!\int_{\Rd\setminus Q}\mathsf p_{\Rzero(t)^2+s\bar a}\,|\f_0|\,dy\,ds\,.
+\end{equation}
+By stationarity, the expectation of the last term is at most~$Ct\gamma^4$. On~$\widehat{\mathcal G}$, the bounds~\eqref{e.dev.localize} for~$\k$ and~$\k'$, \eqref{e.dev.first.order} and~\eqref{e.dev.free.error} therefore bound the random variable inside the expectation in~\eqref{e.flip.response} by~$C\gamma\ell_\gamma^{9+d/2}$ plus the last term of~\eqref{e.dev.free.error}. Off~$\widehat{\mathcal G}$ it is at most~$2+|I_n|$. The norm of~$I_n$ in~$L^2(\P)$ is at most~$Ct$, by the Cauchy--Schwarz inequality and stationarity, because the kernel in~\eqref{e.flip.main} has mass at most one for each~$s$. So the Cauchy--Schwarz inequality bounds the contribution of the complement of~$\widehat{\mathcal G}$ by~$C\gamma^2$, and~\eqref{e.flip.response} follows.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.deviation}]
+The heart of the proof is Step~2, in which the linear part of the functional turns the response of Lemma~\ref{l.flip.response} into a nonnegative Fourier multiplier.
+
+\emph{Step 1.} We reduce to a bound at positive viscosity. By~\eqref{e.main.uniform.LP}, on~$\Omega_*$ the numbers~$\phi(1)$ and~$\phi(2)$ are the limits as~$\nu\downarrow0$ of the same expectations under~$\Pnu^{\k,0}_\nu$, which are at most one in absolute value. By dominated convergence and the dilation~\eqref{e.fixed.dilation}, it therefore suffices to find~$c(d,\cstar)>0$ such that, in the setting~\eqref{e.dev.setting}, the function
+\begin{equation*}
+\Upsilon(x)\coloneqq\mathrm{Im}\,\bigl(z_2(x)\,\overline{z_1(x)}^{\,2}\bigr)\,,\qquad x\in\Rd\,,
+\end{equation*}
+satisfies~$\E[|\Upsilon(0)|]\geq c\gamma^{\nf12}$. Let~$\Upsilon'(x)$ be the same quantity at the sample~$\bfj'$. By Lemma~\ref{l.stopped.identities},~$z_n(x)$ at the sample~$\bfj$ is~$z_n(0)$ at the sample~$\tau_x\bfj$. Since~$\tau_x$ and~$\bfj\mapsto\bfj'$ preserve~$\P$, the random variables~$\Upsilon(x)$ and~$\Upsilon'(x)$ have the law of~$\Upsilon(0)$, and since~$\psi$ is a probability density,
+\begin{equation}
+\label{e.dev.symmetrize}
+\E\biggl[\Bigl|\int_{\Rd}\psi(x)\bigl(\Upsilon(x)-\Upsilon'(x)\bigr)\,dx\Bigr|\biggr]\leq2\,\E\bigl[|\Upsilon(0)|\bigr]\,.
+\end{equation}
+
+\emph{Step 2.} We compute the left side to first order. For complex numbers~$z_1,z_2$ in the closed unit disc, expanding the product~$z_2\overline{z_1}^{\,2}$ in the differences~$z_1-e^{-1}$ and~$z_2-e^{-4}$, which are at most two in absolute value, and taking imaginary parts, we find
+\begin{equation}
+\label{e.dev.linear}
+\Bigl|\mathrm{Im}\,\bigl(z_2\,\overline{z_1}^{\,2}\bigr)-e^{-2}\,\mathrm{Im}\,z_2+2e^{-5}\,\mathrm{Im}\,z_1\Bigr|\leq3\bigl(|z_1-e^{-1}|^2+|z_2-e^{-4}|^2\bigr)\,.
+\end{equation}
+The right side is small in mean. Indeed,~$z_n(0)$ and~$e^{-n^2}$ are the integrals of~$\cos(nx_1)+\mathrm i\sin(nx_1)$ against~$\mathcal L^\k_{t,\nu}$ and~$\mathcal N(0,2\Id)$, and the supremum and the Lipschitz constant of each of these two functions add up to~$1+n$. So Proposition~\ref{p.gaussian} with~$p=\ell_\gamma$ gives~$|z_n(0)-e^{-n^2}|\leq C\gamma^{\nf12}\ell_\gamma^{\nf92}$ off an event of probability at most~$\gamma$, and therefore
+\begin{equation}
+\label{e.flip.close}
+\E\Bigl[\bigl|z_n(x)-e^{-n^2}\bigr|^2\Bigr]=\E\Bigl[\bigl|z_n(0)-e^{-n^2}\bigr|^2\Bigr]\leq C\gamma\,\ell_\gamma^9\qquad\text{for every }x\in\Rd\,,
+\end{equation}
+and likewise for~$z_n'(x)$. We apply~\eqref{e.dev.linear} to~$z_n(x)$ and to~$z_n'(x)$, multiply by~$\psi(x)$ and integrate. By~\eqref{e.flip.close} and~\eqref{e.flip.response},
+\begin{equation}
+\label{e.dev.response}
+\E\biggl[\Bigl|\int_{\Rd}\psi(x)\bigl(\Upsilon(x)-\Upsilon'(x)\bigr)\,dx-\frac{4e^{-6}}{\Rzero(t)}\,W\Bigr|\biggr]\leq C\gamma\,\ell_\gamma^{9+\frac d2}\,,\qquad W\coloneqq\frac{e^6\Rzero(t)}4\bigl(e^{-2}\,\mathrm{Im}\,I_2-2e^{-5}\,\mathrm{Im}\,I_1\bigr)\,.
+\end{equation}
+In~\eqref{e.flip.main}, everything is real except the factor~$\mathrm i$ and the exponential, so~$\mathrm{Im}\,I_n$ is given by the same formula with the factor~$\mathrm i$ removed and the exponential replaced by the cosine of its phase. Collecting the factors, we find that~$W$ is the integral of~$\varkappa(y)\,e_1\cdot\f_0(y)$ over~$y\in\Rd$, with the real kernel
+\begin{equation*}
+\varkappa(y)\coloneqq\int_0^t\!\!\int_{\Rd}\psi(x)\,\mathsf p_{s\bar a}(y-x)\Bigl(e^{\frac{4s}t}\cos\Bigl(\frac{2(y_1-x_1)}{\Rzero(t)}\Bigr)-e^{\frac st}\cos\Bigl(\frac{y_1-x_1}{\Rzero(t)}\Bigr)\Bigr)\,dx\,ds\,,
+\end{equation*}
+whose norm in~$L^1(\Rd)$ is at most~$Ct$. We compute its Fourier transform~$\mathsf m(\xi)\coloneqq\int\varkappa(y)e^{\mathrm i\xi\cdot y}\,dy$. For~$\sigma>0$ and~$u\in\R$, the Fourier transform of~$\mathsf p_\sigma(y)\cos(uy_1)$ is the mean of the two Gaussians~$\exp(-\sigma|\xi\pm ue_1|^2)$, which is the product of~$\exp(-\sigma|\xi|^2-\sigma u^2)$ and~$\cosh(2\sigma u\xi_1)$. With~$\sigma=s\bar a$ and~$u=n/\Rzero(t)$ we have~$\sigma u^2=n^2s/t$, which cancels the exponential factors in~$\varkappa$. The kernel is the integral over~$s$ of the convolution of~$\psi$ with a function of~$y-x$, and the Fourier transform of~$\psi$ is~$e^{-\Rzero(t)^2|\xi|^2}$. Therefore
+\begin{equation}
+\label{e.dev.multiplier}
+\mathsf m(\xi)=e^{-\Rzero(t)^2|\xi|^2}\int_0^te^{-s\bar a|\xi|^2}\Bigl(\cosh\Bigl(\frac{4s\bar a\,\xi_1}{\Rzero(t)}\Bigr)-\cosh\Bigl(\frac{2s\bar a\,\xi_1}{\Rzero(t)}\Bigr)\Bigr)\,ds\,.
+\end{equation}
+The power series of the hyperbolic cosine gives~$\cosh(4x)-\cosh(2x)\geq6x^2$ for~$x\in\R$, so the integrand in~\eqref{e.dev.multiplier} is nonnegative. Since~$s\bar a\leq\Rzero(t)^2\leq9$ for~$s\leq t$, and since the integral of~$6s^2\bar a^2\Rzero(t)^{-2}$ over~$[0,t]$ is~$2t\,\Rzero(t)^2\geq2t$,
+\begin{equation}
+\label{e.dev.multiplier.lower}
+\mathsf m(\xi)\geq2t\,\xi_1^2\,e^{-18|\xi|^2}\qquad\text{for every }\xi\in\Rd\,.
+\end{equation}
+
+\emph{Step 3.} We bound~$\E[|W|]$ from below. Since~$e_1\cdot\f_0(y)=U_y\mathsf f$, Lemma~\ref{l.translation.spectral}(iv) gives~$W=\mathsf m(D)\mathsf f$, and by~\eqref{e.dev.multiplier.lower} and Lemma~\ref{l.shell.velocity},
+\begin{equation*}
+\E[\mathsf f\,W]=\int_{\Rd}\mathsf m(\xi)\,\langle\mathsf f,E(d\xi)\mathsf f\rangle\geq2ct\,.
+\end{equation*}
+Since~$\E[\mathsf f^2]\leq C$, the Cauchy--Schwarz inequality gives~$\E[W^2]^{\nf12}\geq ct$. By Minkowski's inequality, stationarity and Lemma~\ref{l.shell.velocity}, the fourth moment satisfies~$\E[W^4]^{\nf14}\leq\|\varkappa\|_{L^1(\Rd)}\E[\mathsf f^4]^{\nf14}\leq Ct$. By H\"older's inequality,~$\E[W^2]\leq\E[|W|]^{\nf23}\E[W^4]^{\nf13}$, and therefore~$\E[|W|]\geq ct$.
+
+\emph{Step 4.} We conclude. By~\eqref{e.dev.symmetrize}, \eqref{e.dev.response}, Step~3 and~\eqref{e.dev.time},
+\begin{equation*}
+2\,\E\bigl[|\Upsilon(0)|\bigr]\geq\frac{4e^{-6}}{\Rzero(t)}\,\E\bigl[|W|\bigr]-C\gamma\,\ell_\gamma^{9+\frac d2}\geq c\gamma^{\nf12}-C\gamma\,\ell_\gamma^{9+\frac d2}\,,
+\end{equation*}
+and for~$\gamma_0$ small enough~\eqref{e.gamma.small} the right side is at least~$\nf12c\gamma^{\nf12}$. This proves~\eqref{e.deviation}.
+
+For the last assertion, fix a stream in~$\Omega_*$ and a Gaussian law~$\mathcal N(a,\Sigma)$, and let~$w_n$ be as in~\eqref{e.dev.gaussian}. As in Step~2, we have~$|\phi(n)-w_n|\leq2(1+n)\dBL(\mathcal L^\k_t,\mathcal N(a,\Sigma))$. All four numbers lie in the closed unit disc, so the product~$\phi(2)\overline{\phi(1)}^{\,2}$ differs from~$w_2\overline{w_1}^{\,2}$, which is real by~\eqref{e.dev.gaussian}, by at most~$|\phi(2)-w_2|+2|\phi(1)-w_1|$. Taking the infimum over the Gaussian laws gives~$|\mathrm{Im}\,(\phi(2)\overline{\phi(1)}^{\,2})|\leq14\,D_t(\k)$, and~\eqref{e.deviation} gives~$\E[D_t(\k)]\geq(c/14)\gamma^{\nf12}$.
+\end{proof}

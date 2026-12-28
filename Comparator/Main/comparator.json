@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Comparator.Main.Challenge",
+  "solution_module": "Comparator.Main.Solution",
+  "theorem_names": [
+    "SpontaneousStochasticity.quenchedPathSelection",
+    "SpontaneousStochasticity.spreadingAtFixedTime",
+    "SpontaneousStochasticity.tailsAtFixedTime",
+    "SpontaneousStochasticity.anomalousDissipation",
+    "SpontaneousStochasticity.Yaglom.yaglomGlobal",
+    "SpontaneousStochasticity.inviscidEffectiveDiffusivity",
+    "SpontaneousStochasticity.potentialCurrentPathLaw",
+    "SpontaneousStochasticity.generatorDomainRegularity",
+    "SpontaneousStochasticity.existsUniqueViscousPathFamily"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

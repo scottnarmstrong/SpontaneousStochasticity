@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization, please cite it as below, together with the
+  paper it formalizes.
+title: "SpontaneousStochasticity: paper, guide and Lean 4 formalization of spontaneous stochasticity and anomalous dissipation in self-similar random incompressible flows"
+abstract: >-
+  The paper of S. Armstrong, A. Bou-Rabee and T. Kuusi, "Spontaneous
+  stochasticity and anomalous dissipation in self-similar random incompressible
+  flows", a guide to its proof, and a formalization of its main theorems in
+  Lean 4 and Mathlib. For a particle in a frozen random incompressible flow with
+  a small Hurst exponent, the laws of the paths converge as the molecular
+  diffusivity tends to zero, for almost every flow, to those of a Markov process
+  which is still random. A passive scalar dissipates anomalously, and the damped
+  stationary scalar obeys Yaglom's law.
+type: software
+authors:
+  - family-names: Armstrong
+    given-names: Scott
+    affiliation: "CNRS & Laboratoire Jacques-Louis Lions, Sorbonne Université and Courant Institute School of Mathematics, Computing, and Data Science, New York University"
+  - family-names: Bou-Rabee
+    given-names: Ahmed
+  - family-names: Kuusi
+    given-names: Tuomo
+keywords:
+  - Lean
+  - mathlib
+  - formal verification
+  - spontaneous stochasticity
+  - anomalous dissipation
+  - superdiffusion
+  - passive scalars
+  - homogenization
+license: Apache-2.0
+repository-code: "https://github.com/scottnarmstrong/SpontaneousStochasticity"
+references:
+  - type: article
+    title: "Spontaneous stochasticity and anomalous dissipation in self-similar random incompressible flows"
+    authors:
+      - family-names: Armstrong
+        given-names: Scott
+      - family-names: Bou-Rabee
+        given-names: Ahmed
+      - family-names: Kuusi
+        given-names: Tuomo
+    year: 2026
+    notes: "Included in this repository as doc/paper.pdf, for reference. The paper is © the authors and is not covered by the Apache-2.0 license of the code."
+  - type: article
+    title: "Superdiffusion and anomalous regularization in self-similar random incompressible flows"
+    authors:
+      - family-names: Armstrong
+        given-names: Scott
+      - family-names: Bou-Rabee
+        given-names: Ahmed
+      - family-names: Kuusi
+        given-names: Tuomo
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2601.22142"

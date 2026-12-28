@@ -1,0 +1,179 @@
+\section{Yaglom's law}
+\label{s.yaglom}
+
+This section states and proves Yaglom's law. As the viscosity vanishes, the flux of the scalar increments at a small separation~$r$ is~$-4r/d$ times the anomalous dissipation of Proposition~\ref{p.resolvent.dissipation} (Theorem~\ref{t.yaglom.global}, which is Theorem~\ref{t.yaglom.intro}). At zero viscosity the law holds in a window, with the current of Proposition~\ref{p.domain} in place of the product of the velocity and the scalar, and the local dissipation~\eqref{e.domain.defect} in place of the total one (Theorem~\ref{t.yaglom.local}). On~$\Rd$ the local dissipation is a measure of total mass~$-\langle\theta,L\theta\rangle$, which for a resolvent is the anomalous dissipation (Proposition~\ref{p.yaglom.mass}).
+
+In this section the scalar is advected by~$\f=\nabla\cdot\k$, as in Theorem~\ref{t.dissipation}, so we apply the results of Sections~\ref{s.currents} and~\ref{s.dissipation} to the stream~$-\k$; they hold for both signs. We work on the event of probability one on which Proposition~\ref{p.resolvent.dissipation} and the results of Section~\ref{ss.currents.domain} hold. The divergence of a matrix field is taken by columns,~$(\nabla\cdot\h)_j=\sum_i\partial_i\h_{ij}$, and~$\fint$ is the mean over a ball or, with the surface measure~$\sigma$, over a sphere. As in Section~\ref{s.intro},~$\delta_yw=w(\cdot+y)-w$ is the increment of a function or a field~$w$. The norm~$\|\cdot\|_2$ and the pairing~$\langle\cdot,\cdot\rangle$ are those of real~$L^2$; the brackets also denote the pairing of~$H^{s-1}(\Rd)$ with~$H^{1-s}(\Rd)$.
+
+\subsection{The flux of the scalar increments}
+\label{ss.yaglom.statements}
+
+Let~$G$ and~$L$ be as in Theorem~\ref{t.domain}, for the stream~$-\k$: the set~$G$ is~$\Rd$ or a cube~$\cu_M$ with~$M\in\N$, and~$L$ is the generator on~$L^2(G)$ of the limit process, killed at its first exit from the cube in the second case.
+
+For~$\theta\in D(L)$, Lemma~\ref{l.local.dissipation} gives the current~$J=-\ktilde\nabla\theta$, which satisfies~$\nabla\cdot J=L\theta$ in~$G$, and the local dissipation~$\mathscr D(\theta;\chi)$ in a window, a nonnegative function~$\chi\in C_c^\infty(G)$. On the whole space, the \emph{total dissipation} of~$\theta$ is
+\begin{equation*}
+\mathscr D(\theta)\coloneqq-\langle\theta,L\theta\rangle\,.
+\end{equation*}
+
+Let~$\lambda,\nu>0$, let~$f\in L^2(\Rd)$ be real, and let~$\theta^\nu\in H^1(\Rd)$ be the stationary scalar~\eqref{e.intro.stationary}, which is the function of Lemma~\ref{l.diss.resolvent} for the stream~$-\k$. Its flux is defined through smooth streams. For~$\h\in C_c^\infty(\Rd;\Rskew)$, the equation
+\begin{equation}
+\label{e.yaglom.scalar}
+\lambda\theta^\nu_\h-\nabla\cdot(\nu\Id-\h)\nabla\theta^\nu_\h=f
+\end{equation}
+has exactly one solution~$\theta^\nu_\h\in H^1(\Rd)$, because its bilinear form is bounded and coercive. It is the stationary scalar which is advected by the smooth velocity~$\nabla\cdot\h$, and its flux at the separation~$r>0$ is
+\begin{equation}
+\label{e.yaglom.flux}
+\mathsf Y^\nu_\h(r)\coloneqq\fint_{\partial B_1}\int_{\Rd}\bigl(\delta_{re}(\nabla\cdot\h)\cdot e\bigr)\,|\delta_{re}\theta^\nu_\h|^2\,dx\,d\sigma(e)\,.
+\end{equation}
+
+\begin{lemma}[Two-point balance]
+\label{l.yaglom.balance}
+Let~$\lambda,\nu>0$, and let~$f\in L^2(\Rd)$ be real. For every sequence~$\h_n\in C_c^\infty(\Rd;\Rskew)$ which converges to~$\ktilde$ locally uniformly, the solutions~$\theta^\nu_{\h_n}$ of~\eqref{e.yaglom.scalar} converge to~$\theta^\nu$ in~$H^1(\Rd)$. For every~$r>0$, the fluxes~$\mathsf Y^\nu_{\h_n}(r)$ converge to a limit~$\mathsf Y^\nu(r)$, which does not depend on the sequence and satisfies
+\begin{equation}
+\label{e.yaglom.balance}
+\frac{\mathsf Y^\nu(r)}r=\frac{4\nu}r\fint_{\partial B_1}\bigl\langle e\cdot\nabla\theta^\nu,\delta_{re}\theta^\nu\bigr\rangle\,d\sigma(e)-\frac4d\fint_{B_r}\bigl\langle f-\lambda\theta^\nu,\theta^\nu(\cdot+y)\bigr\rangle\,dy\,.
+\end{equation}
+For every fixed~$\nu>0$, we have~$\mathsf Y^\nu(r)/r\to0$ as~$r\downarrow0$.
+\end{lemma}
+
+The number~$\mathsf Y^\nu(r)$ is the flux of Theorem~\ref{t.yaglom.intro}. In~\eqref{e.yaglom.balance}, the first term on the right is the contribution of the molecular diffusion; it equals~$2\nu r^{-1}\partial_r\fint_{\partial B_1}\|\delta_{re}\theta^\nu\|_2^2\,d\sigma(e)$. At~$y=0$, the integrand of the second term is the dissipation~$\nu\|\nabla\theta^\nu\|_2^2$, by~\eqref{e.diss.resolvent.energy}.
+
+\begin{theorem}[Yaglom's law]
+\label{t.yaglom.global}
+Almost surely, for every~$\lambda>0$ and every nonzero real~$f\in L^2(\Rd)$, the limit of~$\mathsf Y^\nu(r)$ as~$\nu\downarrow0$ exists for every~$r>0$, and
+\begin{equation}
+\label{e.yaglom.law}
+\lim_{r\downarrow0}\,\lim_{\nu\downarrow0}\,\frac{\mathsf Y^\nu(r)}r=-\frac4d\,\lim_{\nu\downarrow0}\nu\|\nabla\theta^\nu\|_2^2\,.
+\end{equation}
+The quotient~$\mathsf Y^\nu(r_\nu)/r_\nu$ has the same limit whenever~$r_\nu\to0$ and~$r_\nu/\sqrt\nu\to\infty$ as~$\nu\downarrow0$.
+\end{theorem}
+
+By Proposition~\ref{p.resolvent.dissipation} for the stream~$-\k$, the limit on the right is positive and equals~$\mathscr D(\theta)=\langle f,\theta\rangle-\lambda\|\theta\|_2^2$, where~$\theta=(\lambda-L)^{-1}f$. The spatial integral in~\eqref{e.yaglom.flux} is not normalized, which is why the law involves the total dissipation. In the last assertion, the separations are large compared with~$\sqrt{\nu/\lambda}$, the distance which the molecular diffusion alone covers in the damping time~$1/\lambda$; Remark~\ref{r.yaglom.open} concerns smaller separations.
+
+\begin{theorem}[Local form at zero viscosity]
+\label{t.yaglom.local}
+Almost surely, the following holds for every~$G$, every~$\theta\in D(L)$ with current~$J$, every nonnegative~$\chi\in C_c^\infty(G)$ and every~$r_0\in(0,\infty)$ such that~$\supp\chi+\overline B_{r_0}\subseteq G$. For~$|y|<r_0$, let
+\begin{equation}
+\label{e.yaglom.F}
+\mathbf F_\chi(y)\coloneqq\langle J,\chi\,\delta_y\theta\rangle\in\Rd\,,
+\end{equation}
+the pairing of each component of~$J$ with the function~$\chi\,\delta_y\theta$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The field~$\mathbf F_\chi$ and its divergence, in the sense of distributions, are H\"older continuous in~$B_{r_0}$ with every exponent~$\varsigma<1-\gamma$. Moreover,~$\mathbf F_\chi(0)=0$ and, for every~$|y|<r_0$,
+\begin{equation}
+\label{e.yaglom.divergence}
+\nabla_y\cdot\mathbf F_\chi(y)=-\int_G\chi\,\theta(\cdot+y)\,L\theta\,dx-\bigl\langle J,\theta(\cdot+y)\nabla\chi\bigr\rangle\,.
+\end{equation}
+In particular,~$\nabla_y\cdot\mathbf F_\chi(0)=\mathscr D(\theta;\chi)$.
+\item For every~$\eps>0$ there is a constant~$C<\infty$, which depends on the stream and on~$(G,\theta,\chi,r_0,\eps)$, such that, for every~$0<r<r_0$,
+\begin{equation}
+\label{e.yaglom.local.flux}
+\biggl|\fint_{\partial B_1}\mathbf F_\chi(re)\cdot e\,d\sigma(e)-\frac rd\,\mathscr D(\theta;\chi)\biggr|\leq Cr^{2-\gamma-\eps}\,.
+\end{equation}
+\item If~$\theta$ is not almost everywhere equal to a constant on some connected component of~$\{\chi>0\}$, then~$\mathscr D(\theta;\chi)>0$.
+\end{enumerate}
+\end{theorem}
+
+By Remark~\ref{r.yaglom.fluxes}, the field~$-4\mathbf F_\chi$ takes the place of~$\int\delta_y\vv\,|\delta_y\theta|^2\,dx$, so~\eqref{e.yaglom.local.flux} is Yaglom's law in the window~$\chi$, with the slope~$-4/d$. The theorem applies to the resolvents~$(\lambda-L)^{-1}f$ with~$\lambda>0$ and real~$f\in L^2(G)$, to~$e^{tL}\theta_0$ for~$\theta_0\in D(L)$ and~$t\geq0$, and to~$\int_0^Te^{tL}\theta_0\,dt$ for every real~$\theta_0\in L^2(G)$ and~$T>0$; these functions belong to~$D(L)$~\cite[Section~1.2]{Pazy83}.
+
+\begin{remark}[The two fluxes]
+\label{r.yaglom.fluxes}
+The factor~$-4$ comes from the smooth case. For~$\h\in C_c^\infty(\Rd;\Rskew)$ and~$w\in C_c^\infty(\Rd)$, let~$\vv=\nabla\cdot\h$,~$A=\vv\cdot\nabla w$ and~$J_\h=-\h\nabla w$, so that~$\nabla\cdot J_\h=-A$, and let
+\begin{equation*}
+\mathbf Y(y)\coloneqq\int_{\Rd}\delta_y\vv\,|\delta_yw|^2\,dx
+\qand
+\mathbf F(y)\coloneqq\int_{\Rd}J_\h\,\delta_yw\,dx\,.
+\end{equation*}
+The second is the counterpart of~\eqref{e.yaglom.F} without a window, and an integration by parts gives~$\nabla_y\cdot\mathbf F(y)=\langle A,w(\cdot+y)\rangle$. Since~$\vv$ has zero divergence,
+\begin{equation*}
+\nabla_y\cdot\mathbf Y(y)=2\int_{\Rd}\delta_yw\,\delta_y\vv\cdot\nabla w(\cdot+y)\,dx=2\langle\delta_yw,\delta_yA\rangle\,.
+\end{equation*}
+The second equality holds because~$\delta_yA=\delta_y\vv\cdot\nabla w(\cdot+y)+\vv\cdot\nabla\delta_yw$ and~$\int\vv\cdot\nabla|\delta_yw|^2\,dx=0$. Likewise~$\langle w,A\rangle=0$, and expanding the increments gives
+\begin{equation}
+\label{e.yaglom.dictionary}
+\nabla_y\cdot\mathbf Y(y)=-2\bigl\langle A,w(\cdot+y)+w(\cdot-y)\bigr\rangle=-2\,\nabla_y\cdot\bigl(\mathbf F(y)-\mathbf F(-y)\bigr)\,.
+\end{equation}
+So~$\mathbf Y$ and~$y\mapsto-2(\mathbf F(y)-\mathbf F(-y))$ have the same flux through every sphere centred at the origin. Since the substitution~$e\mapsto-e$ changes the sign of the flux of~$y\mapsto\mathbf F(-y)$, this is the flux of~$-4\mathbf F$.
+\end{remark}
+
+\begin{proposition}[Total mass of the local dissipation]
+\label{p.yaglom.mass}
+Almost surely, the following holds for~$G=\Rd$ and every~$\theta\in D(L)$ with current~$J$. For every nonnegative~$\chi\in C_c^\infty(\Rd)$,
+\begin{equation}
+\label{e.yaglom.mass.bound}
+0\leq\mathscr D(\theta;\chi)\leq\|\chi\|_{L^\infty(\Rd)}\,\mathscr D(\theta)\,.
+\end{equation}
+If, in addition,~$\chi\leq1$ and~$\chi=1$ in a neighbourhood of the origin, and~$\chi_R\coloneqq\chi(\cdot/R)$, then
+\begin{equation}
+\label{e.yaglom.mass}
+\lim_{R\to\infty}\mathscr D(\theta;\chi_R)=\mathscr D(\theta)
+\qand
+\lim_{R\to\infty}\langle J,\theta\nabla\chi_R\rangle=0\,.
+\end{equation}
+\end{proposition}
+
+The map~$\chi\mapsto\mathscr D(\theta;\chi)$ is linear, and nonnegative on nonnegative windows, so it is a positive Radon measure on~$G$. The proposition says that on~$\Rd$ its total mass is~$\mathscr D(\theta)$. For~$\theta=(\lambda-L)^{-1}f$ this is the limit in~\eqref{e.diss.stationary}, so the local law~\eqref{e.yaglom.local.flux} in the windows~$\chi_R$ has, as~$R\to\infty$, the coefficient of the global law~\eqref{e.yaglom.law}.
+
+\subsection{The angular flux and the global form}
+\label{ss.yaglom.global}
+
+Both forms of the law rest on one identity: the divergence, in the separation, of the pairing of a current with an increment is the pairing of its source with a translate. The divergence theorem on a ball then gives the mean of the normal component over a sphere, and the volume of~$B_r$ divided by the area of~$\partial B_r$ is~$r/d$.
+
+\begin{lemma}[Angular flux]
+\label{l.yaglom.angular}
+Let~$\nf12<s\leq1$, and let~$W\in H^s(\Rd)$, $J\in H^{s-1}(\Rd;\Rd)$ and~$g\in L^2(\Rd)$. Let~$\chi$ be a function in~$C_c^\infty(\Rd)$ or the constant one, and suppose that~$-\nabla\cdot J=g$ in an open set which contains the support of~$\chi$. For~$y\in\Rd$, let
+\begin{equation*}
+F(y)\coloneqq\langle J,\chi\,\delta_yW\rangle
+\qand
+B(y)\coloneqq\int_{\Rd}\chi\,g\,W(\cdot+y)\,dx-\bigl\langle J,W(\cdot+y)\nabla\chi\bigr\rangle\,.
+\end{equation*}
+There is a constant~$C<\infty$, which depends on~$(d,s,\chi)$ and on the norms of~$J$ and~$g$, such that, for all~$y,y'\in\Rd$,
+\begin{equation}
+\label{e.yaglom.holder}
+|F(y)-F(y')|+|B(y)-B(y')|\leq C|y-y'|^{2s-1}\|W\|_{H^s(\Rd)}\,.
+\end{equation}
+Moreover,~$\nabla\cdot F=B$ in the sense of distributions, and for every~$r>0$,
+\begin{equation}
+\label{e.yaglom.angular}
+\fint_{\partial B_1}F(re)\cdot e\,d\sigma(e)=\frac rd\fint_{B_r}B(y)\,dy\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplication by~$\chi$ and by the components of~$\nabla\chi$ is bounded on~$H^{1-s}(\Rd)$, by~\eqref{e.domain.mult} if~$s<1$. So, with~$C$ as in the statement, for every~$V\in H^{1-s}(\Rd)$,
+\begin{equation}
+\label{e.yaglom.pairing}
+\bigl|\langle J,\chi V\rangle\bigr|+\biggl|\int_{\Rd}\chi\,g\,V\,dx\biggr|+\bigl|\langle J,V\nabla\chi\rangle\bigr|\leq C\|V\|_{H^{1-s}(\Rd)}\,.
+\end{equation}
+The Fourier transform of~$W(\cdot+y)-W(\cdot+y')$ is~$(e^{iy\cdot\xi}-e^{iy'\cdot\xi})\hat W(\xi)$. Since~$|e^{i\tau}-1|\leq2|\tau|^{2s-1}$ for real~$\tau$, and~$(1-s)+(2s-1)=s$,
+\begin{equation*}
+\bigl\|W(\cdot+y)-W(\cdot+y')\bigr\|_{H^{1-s}(\Rd)}\leq2|y-y'|^{2s-1}\|W\|_{H^s(\Rd)}\,.
+\end{equation*}
+The last two displays give~\eqref{e.yaglom.holder}.
+
+Suppose first that~$W\in C_c^\infty(\Rd)$. Then~$F$ is continuously differentiable, and the derivative of its~$i$th component in~$y_i$ is~$\langle J_i,\chi\,\partial_iW(\cdot+y)\rangle$. Summing over~$i$, and testing~$-\nabla\cdot J=g$ with~$\chi W(\cdot+y)$, we obtain
+\begin{equation*}
+\nabla\cdot F(y)=\bigl\langle J,\nabla\bigl(\chi W(\cdot+y)\bigr)\bigr\rangle-\bigl\langle J,W(\cdot+y)\nabla\chi\bigr\rangle=B(y)\,.
+\end{equation*}
+The divergence theorem on~$B_r$ gives~\eqref{e.yaglom.angular}. For a general~$W$, let~$W_\eps\in C_c^\infty(\Rd)$ converge to~$W$ in~$H^s(\Rd)$, and hence in~$H^{1-s}(\Rd)$. Translations are isometries of~$H^{1-s}(\Rd)$, so, by~\eqref{e.yaglom.pairing}, the functions~$F$ and~$B$ of~$W_\eps$ converge to those of~$W$ uniformly on~$\Rd$. Both assertions pass to the limit.
+\end{proof}
+
+\input{sections/12a-global}
+
+\subsection{The local form and its total mass}
+\label{ss.yaglom.local}
+
+\input{sections/12b-local}
+
+\input{sections/12c-mass}
+
+\begin{remark}[Two questions]
+\label{r.yaglom.open}
+The statements of this section leave two questions aside. The first concerns smaller separations. By Lemma~\ref{l.shom.scaling}, the effective diffusivity at the scale~$r$ is comparable to~$\nueff(r)$, whose two terms balance at~$r=(\nu/\nueffzero(1))^{1/\gamma}$, far below the separations of Theorem~\ref{t.yaglom.global}. Does the flux have the same limit whenever~$r_\nu\to0$ and~$r_\nu\nu^{-1/\gamma}\to\infty$? Only the first term on the right of~\eqref{e.yaglom.balance} restricts the range. By Plancherel's theorem, for every~$\nf12<s<1$ its absolute value is at most
+\begin{equation*}
+4\nu r^{2s-2}\int_{\Rd}|\xi|^{2s}\,|\hat\theta^\nu(\xi)|^2\,d\xi\,,
+\end{equation*}
+so a bound for~$\theta^\nu$ in~$H^s(\Rd)$, uniform in small~$\nu$ and without a cutoff, would extend the law to the separations with~$r_\nu\nu^{-1/(2-2s)}\to\infty$. As~$s$ increases to~$s_\gamma$ the exponent~$1/(2-2s)$ increases to~$1/\gamma$, so such bounds for all~$s<s_\gamma$ would come close to the whole range but would not reach it.
+
+The second question concerns windows at positive viscosity. With a window~$\chi$ inserted in the integral over~$x$ in~\eqref{e.yaglom.flux}, does the flux at the separations~$r_\nu$ of Theorem~\ref{t.yaglom.global}, divided by~$r_\nu$, tend to~$-(4/d)\,\mathscr D(\theta;\chi)$?
+\end{remark}

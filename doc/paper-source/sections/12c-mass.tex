@@ -1,0 +1,29 @@
+\begin{proof}[Proof of Proposition~\ref{p.yaglom.mass}]
+Let~$f=\theta-L\theta$, and let~$v_\nu$ be the approximations~\eqref{e.domain.approx} of~$\theta$, for the stream~$-\k$. By~\eqref{e.diss.resolvent.energy} with~$\lambda=1$, and since~$v_\nu\to\theta$ in~$L^2(\Rd)$,
+\begin{equation*}
+\lim_{\nu\downarrow0}\nu\|\nabla v_\nu\|_2^2=\lim_{\nu\downarrow0}\bigl(\langle f,v_\nu\rangle-\|v_\nu\|_2^2\bigr)=\langle f,\theta\rangle-\|\theta\|_2^2=\mathscr D(\theta)\,.
+\end{equation*}
+By~\eqref{e.domain.defect}, the local dissipation~$\mathscr D(\theta;\chi)$ is the limit, along the viscosities~$\nu_k$, of the integrals of~$\chi\,\nu_k|\nabla v_{\nu_k}|^2$, which lie between zero and~$\|\chi\|_{L^\infty}\,\nu_k\|\nabla v_{\nu_k}\|_2^2$. This gives~\eqref{e.yaglom.mass.bound}.
+
+Let now~$\chi$ be as in the second assertion. By the definition~\eqref{e.domain.defect},
+\begin{equation*}
+\mathscr D(\theta;\chi_R)=-\int_{\Rd}\chi_R\,\theta\,L\theta\,dx-\langle J,\theta\nabla\chi_R\rangle\,,
+\end{equation*}
+and the first term on the right tends to~$-\langle\theta,L\theta\rangle=\mathscr D(\theta)$ as~$R\to\infty$, by dominated convergence. So the two limits in~\eqref{e.yaglom.mass} are equivalent, and we prove the second. The current is paired with a field which lives at the distance~$R$ from the origin, where the stream has the size~$R^{\nf12}$ and the gradient of the window the size~$R^{-1}$; the bound for~$\theta$ on the ball of radius~$R$ loses only a small power of~$R$.
+
+Let~$s=1-3\gamma/4$ and~$\varsigma=7\gamma/8$, so that~$1-\gamma<s<s_\gamma$ and~$1-s<\varsigma<\gamma$. Let~$\rho\geq1$ be such that~$B_\rho$ contains the support of~$\chi$, let~$\zeta\in C_c^\infty(B_{2\rho})$ be equal to one on~$B_\rho$, and let~$\zeta_R\coloneqq\zeta(\cdot/R)$, for~$R\geq1$. In this proof,~$C<\infty$ depends only on the stream,~$\chi$ and~$\zeta$.
+
+By~\eqref{e.domain.cutoff} with~$\delta=\nf18$, applied on the ball of radius~$2\rho R$,
+\begin{equation*}
+\|\zeta_R\theta\|_{H^s(\Rd)}\leq CR^{\nf18}\|f\|_2\,.
+\end{equation*}
+Since~$\theta\nabla\chi_R=(\zeta_R\theta)\nabla\chi_R$, the definition~\eqref{e.domain.current} of the current, for the stream~$-\k$, gives
+\begin{equation*}
+\langle J,\theta\nabla\chi_R\rangle=-\bigl\langle\nabla(\zeta_R\theta),(\zeta_R\theta)\,\ktilde^t\nabla\chi_R\bigr\rangle\,.
+\end{equation*}
+The field~$\ktilde^t\nabla\chi_R$ is supported in~$B_{\rho R}$, and the derivatives of~$\chi_R$ of the first and second order are at most~$CR^{-1}$ and~$CR^{-2}$. By~\eqref{e.ktilde.growth} and~\eqref{e.ktilde.modulus}, its supremum and its H\"older seminorm with the exponent~$\varsigma$ are therefore at most~$CR^{-\nf12}$. So~\eqref{e.domain.mult}, with~$\sigma=1-s$, gives
+\begin{equation*}
+\bigl|\langle J,\theta\nabla\chi_R\rangle\bigr|\leq CR^{-\nf12}\,\|\zeta_R\theta\|_{H^s(\Rd)}\|\zeta_R\theta\|_{H^{1-s}(\Rd)}\leq CR^{-\nf14}\|f\|_2^2\,,
+\end{equation*}
+which tends to zero as~$R\to\infty$.
+\end{proof}

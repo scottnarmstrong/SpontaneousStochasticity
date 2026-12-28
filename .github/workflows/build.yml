@@ -1,0 +1,155 @@
+name: Build and verify
+
+# Runs on every push to main, on every pull request against main, and by hand.
+# The "Comparator" workflow starts when a run on main succeeds and restores
+# the build cache that this run saves.
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only superseded pull-request runs are cancelled. A push to main never cancels
+# a build in progress: its saved progress is what the next run resumes from.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build and axioms
+    runs-on: ubuntu-24.04
+    # GitHub's hard maximum for a hosted job. If a first run on an empty cache
+    # does not finish, a re-run continues where it stopped.
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The build needs more disk than a hosted runner has free at start. Only
+      # remove preinstalled, unused SDKs on disposable hosted runners, and fail
+      # at once if less than 20 GiB is available.
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          # Only remove preinstalled, unused SDKs on disposable hosted runners.
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/.ghcup \
+              /usr/share/swift /usr/local/share/boost /usr/local/share/powershell /usr/local/share/chromium \
+              /usr/share/miniconda /usr/local/julia* /opt/microsoft /opt/google /home/linuxbrew
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          test "$available_kib" -ge 20971520
+
+      # The build can need more memory than the runner has. A swap file turns an
+      # out-of-memory kill into a slow step. Some runners have a second disk on /mnt, on
+      # others /mnt belongs to the only disk. In both cases the file leaves
+      # 26 GiB free on its disk, which is enough for a build.
+      - name: Add swap
+        run: |
+          set -Eeuo pipefail
+          free_kib="$( (df -Pk /mnt 2>/dev/null || true) | awk 'NR==2 {print $4}')"
+          swap_gib=$(( ${free_kib:-0} / 1048576 - 26 ))
+          if (( swap_gib > 16 )); then swap_gib=16; fi
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]] && (( swap_gib >= 2 )); then
+            sudo fallocate -l "${swap_gib}G" /mnt/ci-swap
+            sudo chmod 600 /mnt/ci-swap
+            sudo mkswap /mnt/ci-swap
+            sudo swapon /mnt/ci-swap
+          else
+            echo "No swap file added."
+          fi
+          free -h
+          df -h . /mnt
+
+      - name: Check Lean source requirements
+        run: python3 scripts/check-sources.py
+
+      # Install the toolchain from `lean-toolchain` and fetch the Mathlib cache
+      # (`lake exe cache get`). The action's own cache is off: it saves only
+      # after a successful build and uses one key for every workflow. The cache
+      # steps below save even when the build is interrupted.
+      - name: Set up Lean and Mathlib cache
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
+        with:
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      # The key is unique to this attempt of this run, so it never matches and
+      # the most recent entry for the same commit is restored through
+      # `restore-keys` (this run's earlier attempt, if any), then the most
+      # recent entry of any commit. A re-run therefore resumes where the
+      # previous attempt stopped, and its own progress is saved under a new key.
+      # The Comparator workflow restores this run's entry by its exact key.
+      - name: Restore project and dependency build artifacts
+        id: cache-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/CoarseGraining/.lake/build
+            .lake/packages/MarkovProcess/.lake/build
+            .lake/packages/superdiffusion_formalization/.lake/build
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      # The only warnings allowed are the intentional `sorry`s of the Challenge,
+      # one for each theorem.
+      - name: Build
+        timeout-minutes: 310
+        run: |
+          set -o pipefail
+          # For each module, Lake writes a file `setup.json` with the paths of
+          # all imports, up to 8 MB. It is read only while this module is
+          # compiled, but all of them together would fill the disk. A module
+          # is finished when its trace is newer, and then the file is deleted.
+          clean_setup() {
+            find .lake/build/ir .lake/packages/*/.lake/build/ir -name '*.setup.json' 2>/dev/null | while read -r setup; do
+              trace="${setup/\/build\/ir\//\/build\/lib\/lean\/}"
+              trace="${trace%.setup.json}.trace"
+              if [[ "$trace" -nt "$setup" ]]; then rm -f "$setup"; fi
+            done || true
+          }
+          (while sleep 60; do clean_setup; done) &
+          cleaner=$!
+          trap 'kill "$cleaner" 2>/dev/null || true; clean_setup; df -h .' EXIT
+          lake build 2>&1 | tee build.log
+          if grep -E '^warning: (\./)?(SpontaneousStochasticity|Comparator)' build.log \
+               | grep -vE '^warning: (\./)?Comparator/(Main|Model)/Challenge\.lean:[0-9]+:[0-9]+: declaration uses .sorry.$'; then
+            echo "The build reported a warning other than the intentional sorry of the Challenge."
+            exit 1
+          fi
+
+      # Check the `#print axioms` output of the main theorems: every theorem is reported and depends only on propext,
+      # Classical.choice and Quot.sound.
+      - name: Check the axioms
+        run: python3 scripts/check-axioms.py
+
+      # Saved on success, failure and timeout alike, except for pull requests
+      # (their entries would crowd out main's in the 10 GB cache quota).
+      # Always saved, even when nothing was rebuilt: the Comparator workflow
+      # needs this run's exact entry.
+      - name: Save project and dependency build artifacts
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/CoarseGraining/.lake/build
+            .lake/packages/MarkovProcess/.lake/build
+            .lake/packages/superdiffusion_formalization/.lake/build
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}

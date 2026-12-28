@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Spontaneous stochasticity and anomalous dissipation in self-similar random incompressible flows"
+  description: >-
+    A Lean 4 / Mathlib formalization of the results of S. Armstrong,
+    A. Bou-Rabee and T. Kuusi, "Spontaneous stochasticity and anomalous
+    dissipation in self-similar random incompressible flows" (2026, included as
+    doc/paper.pdf), with a guide to the proof. The paper considers a particle in
+    a frozen random incompressible flow with a small Hurst exponent, in every
+    dimension d >= 2. For almost every flow the laws of the paths converge as
+    the molecular diffusivity tends to zero, and the limit is a Markov process
+    which is still random (Theorem 1.1). The formalization also contains the
+    distance of its law to the Gaussian laws (1.2), its tails (1.3), anomalous
+    dissipation of a passive scalar (1.4), Yaglom's law (1.5), the convergence of
+    the effective diffusivities (1.6), and the description of the limit by
+    potentials and currents and of the domain of its generator (1.7, 1.8).
+  authors: ["Scott Armstrong", "Ahmed Bou-Rabee", "Tuomo Kuusi"]
+  responsible_maintainers: ["Scott Armstrong", "Ahmed Bou-Rabee", "Tuomo Kuusi"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "math.AP"]
+  msc2020: ["60K37", "35B27", "76F25", "60J60", "35Q35"]
+
+sources:
+  - title: "Spontaneous stochasticity and anomalous dissipation in self-similar random incompressible flows"
+    authors: ["Scott Armstrong", "Ahmed Bou-Rabee", "Tuomo Kuusi"]
+    type: "article"
+    location: "doc/paper.pdf: all numbered results"
+    relationship: "formalizes"
+    note: "doc/theorems.md describes the theorems, doc/correspondence.md lists all numbered results, and doc/differences.md the differences."
+    license: "© the authors, all rights reserved; included as doc/paper.pdf for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/scottnarmstrong/CoarseGraining"
+    relationship: "builds-on"
+    note: "Required at commit 310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be."
+  - id: "https://github.com/scottnarmstrong/MarkovProcess"
+    relationship: "builds-on"
+    note: "Required at commit 666cda029098a1106914fc9fa7abd1727573284a."
+  - id: "https://github.com/scottnarmstrong/Superdiffusion"
+    relationship: "builds-on"
+    note: "Required at commit 880be9a90376a8fcf233b71d2716d55be46e9b5f. Its theorems on the same model at a fixed viscosity are used."
+
+status:
+  scope: >-
+    Complete for all numbered results of the paper. The proofs follow the paper,
+    except in the places listed in doc/differences.md. Heuristic arguments and the
+    comparison with the literature are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SpontaneousStochasticity.quenchedPathSelection"
+      file: "SpontaneousStochasticity/Statements/QuenchedPathSelection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.spreadingAtFixedTime"
+      file: "SpontaneousStochasticity/Statements/SpreadingAtFixedTime.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.tailsAtFixedTime"
+      file: "SpontaneousStochasticity/Statements/TailsAtFixedTime.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.anomalousDissipation"
+      file: "SpontaneousStochasticity/Statements/AnomalousDissipation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.Yaglom.yaglomGlobal"
+      file: "SpontaneousStochasticity/Statements/Yaglom/YaglomGlobal.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.inviscidEffectiveDiffusivity"
+      file: "SpontaneousStochasticity/Statements/InviscidEffectiveDiffusivity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.potentialCurrentPathLaw"
+      file: "SpontaneousStochasticity/Statements/PotentialCurrentPathLaw.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.generatorDomainRegularity"
+      file: "SpontaneousStochasticity/Statements/GeneratorDomainRegularity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.existsUniqueViscousPathFamily"
+      file: "SpontaneousStochasticity/Statements/ExistsUniqueViscousPathFamily.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.Gaussian.exists_shellLaw"
+      file: "SpontaneousStochasticity/Statements/Gaussian/ExistsShellLaw.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Model/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticity.Yaglom.yaglomLocal"
+      file: "SpontaneousStochasticity/Statements/Yaglom/YaglomLocal.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Model/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.2-sol"
+        - "gpt-6.3-astra"
+        - "claude-opus-5-6"
+      framework: "Codex and Claude Code, directed by the authors."
+      tool_setup: >-
+        Lean 4 and Mathlib. The formal statements were compared with the paper
+        by AI agents which had not written them.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+  notes: >-
+    The Lean code was written by the listed models. Every proof is checked by
+    the Lean kernel.
+
+fidelity:
+  divergences: >-
+    One difference in the assumptions: the shells have two continuous
+    derivatives, while the paper assumes a locally Lipschitz gradient. See
+    doc/differences.md.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    Lean checks each proof against its formal statement. The statements were
+    compared with the paper by AI agents which had not written them.
+
+alignment:
+  namespace: "SpontaneousStochasticity"
+  correspondence_table: "doc/correspondence.md"
+  statements:
+    - source: "Theorem 1.1 (selection)"
+      lean: "SpontaneousStochasticity.quenchedPathSelection"
+      module: "SpontaneousStochasticity.Statements.QuenchedPathSelection"
+      status: "proved"
+    - source: "Theorem 1.2 (spreading at a fixed time)"
+      lean: "SpontaneousStochasticity.spreadingAtFixedTime"
+      module: "SpontaneousStochasticity.Statements.SpreadingAtFixedTime"
+      status: "proved"
+    - source: "Theorem 1.3 (tails)"
+      lean: "SpontaneousStochasticity.tailsAtFixedTime"
+      module: "SpontaneousStochasticity.Statements.TailsAtFixedTime"
+      status: "proved"
+    - source: "Theorem 1.4 (anomalous dissipation)"
+      lean: "SpontaneousStochasticity.anomalousDissipation"
+      module: "SpontaneousStochasticity.Statements.AnomalousDissipation"
+      status: "proved"
+    - source: "Theorem 1.5 (Yaglom's law)"
+      lean: "SpontaneousStochasticity.Yaglom.yaglomGlobal"
+      module: "SpontaneousStochasticity.Statements.Yaglom.YaglomGlobal"
+      status: "proved"
+    - source: "Theorem 1.6 (inviscid effective diffusivity)"
+      lean: "SpontaneousStochasticity.inviscidEffectiveDiffusivity"
+      module: "SpontaneousStochasticity.Statements.InviscidEffectiveDiffusivity"
+      status: "proved"
+    - source: "Theorem 1.7 (potential, current and path law)"
+      lean: "SpontaneousStochasticity.potentialCurrentPathLaw"
+      module: "SpontaneousStochasticity.Statements.PotentialCurrentPathLaw"
+      status: "proved"
+    - source: "Theorem 1.8 (regularity of the generator domain)"
+      lean: "SpontaneousStochasticity.generatorDomainRegularity"
+      module: "SpontaneousStochasticity.Statements.GeneratorDomainRegularity"
+      status: "proved"
+    - source: "The diffusion at a positive viscosity exists and is unique (Section 7)"
+      lean: "SpontaneousStochasticity.existsUniqueViscousPathFamily"
+      module: "SpontaneousStochasticity.Statements.ExistsUniqueViscousPathFamily"
+      status: "proved"
+    - source: "The assumptions are satisfied by an example (Appendix A)"
+      lean: "SpontaneousStochasticity.Gaussian.exists_shellLaw"
+      module: "SpontaneousStochasticity.Statements.Gaussian.ExistsShellLaw"
+      status: "proved"
+    - source: "Yaglom's law in a window at zero viscosity (Section 12)"
+      lean: "SpontaneousStochasticity.Yaglom.yaglomLocal"
+      module: "SpontaneousStochasticity.Statements.Yaglom.YaglomLocal"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib.

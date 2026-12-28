@@ -1,0 +1,353 @@
+\begingroup\emergencystretch=1.5em
+\section{Introduction}
+\label{s.intro}
+
+\subsection{Vanishing viscosity in a frozen self-similar flow}
+\label{ss.intro.question}
+
+We release two particles from the same point in a random incompressible flow on~$\Rd$, $d\geq2$. The flow is \emph{frozen}: its velocity field~$\f$ does not depend on time and is sampled once. The two particles are advected by the same velocity and driven by independent molecular noises, so the position~$X_t$ of each of them solves, formally,
+\begin{equation}
+\label{e.SDE}
+dX_t=\f(X_t)\,dt+\sqrt{2\nu}\,dW_t\,,
+\end{equation}
+where~$W_t$ is a standard Brownian motion and $\nu>0$ is the molecular diffusivity, which we also call the viscosity. If~$\f$ were Lipschitz, both paths would converge as~$\nu\downarrow0$ to the same integral curve of~$\f$. We ask what happens when~$\f$ is rough: do the laws of the paths converge as~$\nu$ tends to zero, and do the two limiting paths still differ? Randomness of the paths which persists when the noise is removed is called \emph{spontaneous stochasticity}. It occurs in the Kraichnan model of turbulent advection, in which the velocity is Gaussian and white in time~\cite{BGK,EVE,FGV}.
+
+The velocity we consider is self-similar, and so rough that it is only a distribution. It is the divergence~$\f=\nabla\cdot\k$ of an antisymmetric \emph{stream matrix}~$\k$, whose increments are sums over independent random fields, the \emph{shells}:
+\begin{equation}
+\label{e.k.sum}
+\k(x)-\k(y)=\sum_{n\in\Z}\bigl(\bfj_n(x)-\bfj_n(y)\bigr)\,.
+\end{equation}
+The shell~$\bfj_n$ varies on the length scale~$3^n$ and has size~$3^{\gamma n}$, where~$\gamma>0$ is a small exponent. The increments of~$\k$ are therefore self-similar in law under triadic dilations, and the stream is locally H\"older continuous of every order below its Hurst exponent~$\gamma$. The meaning we give to~\eqref{e.SDE} is that~$X_t$ is the diffusion process with generator
+\begin{equation}
+\label{e.generator}
+\nabla\cdot(\nu\Id+\k)\nabla\,.
+\end{equation}
+We write~$\P$ and $\E$ for the probability and the expectation over the shells, and~$\Pnu^{\k,x}_\nu$ for the \emph{quenched} path law: the law of the path started at~$x$ under the molecular noise, in a fixed stream.
+
+In~\cite{ABK} we proved that the particle is superdiffusive, uniformly in the viscosity. Let the spreading length~$\Rt_\nu(t)$ and its inviscid limit~$\Rzero(t)$ be
+\begin{equation}
+\label{e.intro.R0}
+\Rt_\nu(t)\coloneqq\bigl((\nu t)^{2-\gamma}+\cstar\gamma^{-1}t^2\bigr)^{\frac1{2(2-\gamma)}}\,,
+\qquad
+\Rzero(t)\coloneqq\bigl(\cstar^{\nf12}\gamma^{-\nf12}\,t\bigr)^{\frac1{2-\gamma}}\,,
+\end{equation}
+where~$\cstar>0$ measures the strength of the shells. By~\cite[Theorem~A]{ABK}, the quenched variance of~$X_t$, for the particle started at the origin, is~$2d\,\Rt_\nu(t)^2$, up to a relative error whose mean over the streams is at most~$C\gamma^{\nf12}|\log\gamma|^{\nf92}$, uniformly in~$\nu$. So in a typical stream the particle is spread at the time~$t$ over a length of order~$\Rt_\nu(t)$, which is at least~$\Rzero(t)$ however small~$\nu$ is. What these estimates do not give is a limit: they do not compare two viscosities, and~\cite[Section~1.7]{ABK} left open whether the path laws converge as~$\nu\downarrow0$ in a fixed stream.
+
+A related question concerns a passive scalar~$\theta^\nu$ which is advected by~$\f$ and diffuses with diffusivity~$\nu$. Its energy~$\|\theta^\nu(t)\|_{L^2}^2$ decreases at the rate~$2\nu\|\nabla\theta^\nu(t)\|_{L^2}^2$, and for a Lipschitz velocity the energy lost by a fixed time tends to zero with~$\nu$. \emph{Anomalous dissipation} is the persistence of this loss as~$\nu\downarrow0$. The two phenomena are linked. The scalar at a point is the mean of its initial datum along the paths of the reversed flow which start at that point, and the energy it loses is the variance of the datum along these paths, integrated over the starting points (see Section~\ref{ss.intro.literature}).
+
+In this paper we answer these questions when~$\gamma$ is small. For almost every stream, the path laws converge as~$\nu\downarrow0$ to those of a Feller process, the two limiting paths differ almost surely, their laws at positive times are not Gaussian, and every nonzero scalar datum in~$L^2$ has lost energy by every positive time in the limit. For each fixed~$t>0$, with high probability over the streams, the law of~$X_t/\Rzero(t)$ for the limit process started at the origin is within a power of~$\gamma$ of~$\mathcal N(0,2\Id)$ (Theorems~\ref{t.selection}--\ref{t.dissipation}). The damped stationary scalar obeys Yaglom's law, with the limiting dissipation as its coefficient (Theorem~\ref{t.yaglom.intro}). We also prove that the effective diffusivities of~\cite{ABK} converge as~$\nu\downarrow0$ at an algebraic rate, characterize the limit process through potentials and currents, and show that no nonzero smooth function belongs to the domain of its generator (Theorems~\ref{t.diffusivity}--\ref{t.domain}).
+
+The proofs start from the effective diffusivities, one for each scale. To leading order, a block of new shells turns a medium of diffusivity~$s$ into one of diffusivity
+\begin{equation*}
+F(s)=s+\frac As\,,
+\end{equation*}
+where~$A>0$ is the mean square of the gradient part of the block, the quantity which the assumption~\ref{a.j.nondeg} below normalizes. When~$A$ is small compared with~$s^2$, the derivative~$F'(s)=1-A/s^2$ lies between zero and one, so the dependence on the viscosity is damped from scale to scale, which lets us compare two viscosities. The main step of the paper makes this rigorous for the true medium, with a rate (Sections~\ref{ss.ideas.mechanism} and~\ref{ss.ideas.toy}).
+
+\subsection{Assumptions}
+\label{ss.assumptions}
+
+We denote triadic cubes by~$\cu_m\coloneqq(-\nf12\,3^m,\nf12\,3^m)^d$, $m\in\Z$, and write~$\N=\{1,2,\ldots\}$ and $\N_0=\N\cup\{0\}$. The parameters of the paper are
+\begin{equation}
+\label{e.gamma.small}
+d\geq2\,,\qquad \cstar>0\,,\qquad 0<\gamma\leq\gamma_0(d,\cstar)\leq\tfrac1{32}\,.
+\end{equation}
+
+The environment is a sequence~$\bfj=(\bfj_n)_{n\in\Z}$ of random fields on~$\Rd$ with values in the antisymmetric~$d\times d$ matrices, the \emph{shell sample}, and~$\mathcal F$ is the $\sigma$-algebra generated by the point evaluations of the shells. The assumptions on the law of~$\bfj$ are those of~\cite{ABK}:
+
+\begin{enumerate}[label=(\textbf{J\arabic*}),start=0]
+\item \label{a.j.zero}
+\emph{Self-similar shells.} The fields~$\bfj_n$, $n\in\Z$, are independent, and
+\begin{equation}
+\label{e.diff.law.shift}
+\bfj_n \quad\mbox{and}\quad 3^{\gamma n}\bfj_0(3^{-n}\,\cdot\,)\quad\mbox{have the same law.}
+\end{equation}
+\item \label{a.j.frd}
+\emph{Stationarity and finite range.} The field~$\bfj_0$ has mean zero, its law is invariant under the translations of~$\Rd$, and its restrictions to two sets at distance at least~$\sqrt d$ are independent.
+\item \label{a.j.reg}
+\emph{Regularity.} Almost surely~$\bfj_0$ is continuously differentiable with a locally Lipschitz gradient, and, for every~$t\in[1,\infty)$,
+\begin{equation}
+\label{e.kn.reg.ass}
+\P\Bigl[\|\bfj_0\|_{L^\infty(\cu_0)}+\sqrt d\,\|\nabla\bfj_0\|_{L^\infty(\cu_0)}+d\,\|\nabla^2\bfj_0\|_{L^\infty(\cu_0)}>t\Bigr]\leq\exp(-t^2)\,.
+\end{equation}
+\item \label{a.j.iso}
+\emph{Symmetry.} The law of~$(\bfj_n)_{n\in\Z}$ is invariant under~$\bfj_n\mapsto-\bfj_n$ and under~$\bfj_n\mapsto R^t\bfj_n(R\,\cdot\,)R$, for every matrix~$R$ with exactly one entry~$\pm1$ in each row and column and zeros elsewhere.
+\item \label{a.j.nondeg}
+\emph{Nondegeneracy.} For every unit vector~$e\in\Rd$,
+\begin{equation}
+\label{e.nondeg}
+\E\Bigl[\bigl|\bigl(\nabla\Delta^{-1}\nabla\cdot(\bfj_0e)\bigr)(0)\bigr|^2\Bigr]=\cstar\log3\,.
+\end{equation}
+\end{enumerate}
+The symmetries in~\ref{a.j.iso} make the effective diffusivities scalar and give the streams~$\k$ and $-\k$ the same law; the stream~$-\k$ is that of the reversed velocity~$-\f$, and of the adjoint of~\eqref{e.generator}. In~\eqref{e.nondeg}, the field~$\bfj_0e$ is stationary and does not decay, and~$\nabla\Delta^{-1}\nabla\cdot$ stands for the orthogonal projection in~$L^2(\P;\Rd)$ onto the closed span of the gradients of stationary random functions (Section~\partnumber{ss.fc.riesz}{4.2}). So the left side is the mean square of the \emph{gradient part} of~$\bfj_0e$. It is this part of the shell which enhances the diffusivity (Section~\ref{ss.ideas.mechanism}), and~$\cstar$ fixes the size of the effective diffusivity (Theorem~\ref{t.diffusivity}).
+
+\emph{An example.} Let~$\psi$ be a nonzero smooth function with compact support in the open ball~$B_{\sqrt d/2}$ and invariant under permutations and reflections of the coordinates, and let~$W_n$, $n\in\Z$, be antisymmetric matrix white noises on~$\Rd$ with independent standard entries above the diagonal, independent also across~$n$. For~$0<a\leq a_0(d,\psi)$, the Gaussian shells~$\bfj_n(x)\coloneqq a\,3^{\gamma n}(\psi*W_n)(3^{-n}x)$ satisfy~\ref{a.j.zero}--\ref{a.j.nondeg} with~$\cstar=(d-1)a^2\|\psi\|_{L^2(\Rd)}^2/(d\log3)$ (Lemma~\partnumber{l.gaussian.shells}{A.1}).
+
+\emph{The stream and the process.} The sum of the shells diverges, but the sum~\eqref{e.k.sum} of their increments converges. We fix the additive constant by subtracting from each shell with~$n\geq1$ its value at the origin, and define the \emph{anchored} stream matrix
+\begin{equation}
+\label{e.intro.gauged.k}
+\ktilde(x)\coloneqq\sum_{n\leq0}\bfj_n(x)+\sum_{n\geq1}\bigl(\bfj_n(x)-\bfj_n(0)\bigr)\,.
+\end{equation}
+The series converges locally uniformly on an event~$\Omegareg$ of probability one which is invariant under the change of sign~$\bfj\mapsto-\bfj$. On~$\Omegareg$ and on each compact set, the modulus of continuity of the anchored stream at distances~$0<r\leq\nf12$ is at most a random multiple of~$r^\gamma\sqrt{\log(1/r)}$.
+
+A constant antisymmetric matrix added to the stream changes neither the operator~\eqref{e.generator} nor the process, so we index all objects by~$\k$, and we write~$\k(\bfj)$ when the shell sample matters. On~$\Omegareg$ and for every~$\nu>0$, the operator~$\nabla\cdot(\nu\Id+\ktilde)\nabla$ generates a conservative diffusion. Its law started at~$x\in\Rd$ is~$\Pnu^{\k,x}_\nu$, with expectation~$\Enu^{\k,x}_\nu$, a probability measure on the space~$\PathSpace\coloneqq C([0,\infty);\Rd)$ of continuous paths, on which~$X_t$ is the coordinate process. We give~$\PathSpace$ the complete metric~$\sum_{k\in\N}2^{-k}\min\{1,\sup_{0\le t\le k}|X_t-Y_t|\}$, which induces locally uniform convergence. The corresponding L\'evy--Prokhorov distance~$\dLP$ metrizes weak convergence of laws on~$\PathSpace$.
+
+\subsection{Selection and spontaneous stochasticity}
+\label{ss.intro.main.results}
+
+Our first theorem says that, for almost every stream, the laws~$\Pnu^{\k,x}_\nu$ converge as~$\nu\downarrow0$, locally uniformly in~$x$, to those of a Feller process. Its paths remain random: no single path has positive probability, and the process almost surely never visits a prescribed point at a positive time.
+
+\begin{theorem}[Quenched path selection and spontaneous stochasticity]
+\label{t.selection}
+There exist an event~$\Omega_*$ of probability one and, for every stream in~$\Omega_*$, a family~$(\Plim^{\k,x})_{x\in\Rd}$ of laws on~$\PathSpace$, with~$\Plim^{\k,x}[X_0=x]=1$, such that, for every compact~$K\subset\Rd$,
+\begin{equation}
+\label{e.main.uniform.LP}
+\lim_{\nu\downarrow0}\sup_{x\in K}\dLP\bigl(\Pnu^{\k,x}_\nu,\Plim^{\k,x}\bigr)=0\,.
+\end{equation}
+The family is continuous in~$x$ and defines a conservative, time-homogeneous $C_0$-Feller strong Markov process. For every~$x\in\Rd$ and $T>0$, the law of the path on~$[0,T]$ under~$\Plim^{\k,x}$ is atomless, and, for all~$x,y\in\Rd$,
+\begin{equation*}
+\Plim^{\k,x}\bigl[X_s=y\text{ for some }s>0\bigr]=0\,.
+\end{equation*}
+\end{theorem}
+
+The event~$\Omega_*$ belongs to~$\mathcal F$, is contained in~$\Omegareg$ and is invariant under the change of sign, so the theorem applies to the reversed stream~$-\k$; the map~$(\bfj,x)\mapsto\Plim^{\k(\bfj),x}$ is $\mathcal F\otimes\mathcal B(\Rd)$-measurable on~$\Omega_*\times\Rd$, so the limit laws may be averaged over the streams (Proposition~\ref{p.selection}). Molecular diffusion is the only regularization we consider; Theorem~\ref{t.currents} characterizes the limit by the stream alone.
+
+For every stream in~$\Omega_*$ and every starting point, almost every path is locally $\alpha$-H\"older continuous for every~$0<\alpha<1/(2-\gamma)$, and therefore has zero quadratic variation (Section~\partnumber{ss.limit.occupation}{8.2}). By Proposition~\ref{p.selection}, the limit process preserves Lebesgue measure, and its adjoint is the limit process for the reversed stream: with~$\Elim^{\k,x}$ the expectation under~$\Plim^{\k,x}$ and $P_t^{\k}f(x)\coloneqq\Elim^{\k,x}[f(X_t)]$, for every~$t\geq0$ and $f,g\in C_c(\Rd)$,
+\begin{equation}
+\label{e.intro.duality.lebesgue}
+\int_{\Rd}g\,P_t^{\k}f\,dx=\int_{\Rd}f\,P_t^{-\k}g\,dx
+\qand
+\int_{\Rd}P_t^{\k}f\,dx=\int_{\Rd}f\,dx\,.
+\end{equation}
+
+Given the stream, the limiting paths of two particles started at the origin with independent molecular noises are independent with the law~$\Plim^{\k,0}$, under which the position at a time~$t>0$ has no atoms. So at each fixed time~$t>0$ the two particles are almost surely at different points (Corollary~\partnumber{c.limit.particles}{8.3}). The next theorem quantifies their separation through the law~$\mathcal L_t^{\k}$ of~$X_t/\Rzero(t)$ under~$\Plim^{\k,0}$. With high probability over the streams, this law is within a power of~$\gamma$ of~$\mathcal N(0,2\Id)$ and gives little mass to small balls, so the two particles are at a distance of order~$\Rzero(t)$, a multiple of~$t^{1/(2-\gamma)}$. This is the analogue for the frozen flow of Richardson's law of pair dispersion, from zero initial separation: the exponent is~$1/(1-\alpha)$ for a velocity of regularity~$\alpha=\gamma-1$, which is~$\nf32$ at Kolmogorov's value~$\alpha=\nf13$~\cite[Section~1.1]{ABK}. On average over the streams, the distance~$D_t(\k)$ of the law~$\mathcal L_t^\k$ to the nearest Gaussian law, degenerate ones included, is of order~$\gamma^{\nf12}$, up to a power of~$|\log\gamma|$ in the upper bound. Distances between laws on~$\Rd$ are measured in the bounded-Lipschitz distance:
+\begin{align*}
+\dBL(\mathcal L,\mathcal L')&\coloneqq\sup\biggl\{\Bigl|\int g\,d\mathcal L-\int g\,d\mathcal L'\Bigr|\,:\,\|g\|_{L^\infty(\Rd)}+[g]_{\Lip(\Rd)}\leq1\biggr\}\,,\\
+D_t(\k)&\coloneqq\inf\bigl\{\dBL\bigl(\mathcal L_t^{\k},\mathcal N(a,\Sigma)\bigr)\,:\,a\in\Rd,\ \Sigma\ \text{symmetric and nonnegative}\bigr\}\,.
+\end{align*}
+
+\begin{theorem}[Spreading at a fixed time]
+\label{t.spreading}
+There exist constants~$c(d,\cstar)>0$ and~$C(d,\cstar)<\infty$, and constants~$c_0>0$ and~$C_d<\infty$ depending only on~$d$, such that the following holds for every~$t>0$. On average over the streams,
+\begin{equation}
+\label{e.intro.deviation}
+c\gamma^{\nf12}\leq\E[D_t(\k)]\leq C\gamma^{\nf12}(1+|\log\gamma|)^{\nf92}\,.
+\end{equation}
+There is an event in~$\mathcal F$, contained in~$\Omega_*$, of probability at least~$1-\exp\bigl(-\gamma^{-\nf12}(1+|\log\gamma|)^{-8}\bigr)$, on which, for every~$r>0$,
+\begin{align}
+\dBL\bigl(\mathcal L_t^{\k},\mathcal N(0,2\Id)\bigr)&\leq C\gamma^{\nf14}\,,\label{e.intro.BL.gauss}\\
+\sup_{y\in\Rd}\mathcal L_t^{\k}\bigl(\overline B_r(y)\bigr)&\leq C_dr^d+C\gamma^{\frac{d}{4(d+1)}}\,.\label{e.intro.small.ball}
+\end{align}
+On this event, for independent~$X,Y$ of law~$\Plim^{\k,0}$, the law of~$(X_t-Y_t)/\Rzero(t)$ is within~$2C\gamma^{\nf14}$ of~$\mathcal N(0,4\Id)$ in~$\dBL$, and $|X_t-Y_t|>c_0\Rzero(t)$ with probability at least~$\nf34$.
+\end{theorem}
+
+The lower bound in~\eqref{e.intro.deviation} comes from changing the sign of the single shell at the scale of~$\Rzero(t)$, to which the law responds at the order~$\gamma^{\nf12}$ (Section~\ref{ss.ideas.fixed.time}). This is the sensitivity to one scale which, in~\cite{ABK}, was expected to make the errors of order~$\gamma^{\nf12}$ for the moments of the displacement sharp.
+
+The deviation from the Gaussian is also visible far in the tail. Let~$\overline P\coloneqq\E\bigl[\Plim^{\k,0}\bigr]$ be the path law from the origin averaged over the streams, and let
+\begin{equation*}
+q\coloneqq\frac{2-\gamma}{1-\gamma}=2+\frac{\gamma}{1-\gamma}\,.
+\end{equation*}
+The exponent counts cubes. To cover the distance~$r\Rzero(t)$ in the time~$t$, the particle may cross~$n$ cubes of side length~$r\Rzero(t)/n$ in a row, each in the time at which the spreading length is this side length; the times add up to~$t$ exactly when~$n=r^q$. The next theorem says that the displacement in a given direction exceeds~$r$ spreading lengths with~$\overline P$-probability between~$e^{-Cr^q}$ and $Ce^{-cr^q}$ and, almost surely, with quenched probability at most~$e^{-cr^q}$ for all large~$r$, from any starting point.
+
+\begin{theorem}[Tails at a fixed time]
+\label{t.tails}
+There exist constants~$c(d,\cstar)>0$ and~$C(d,\cstar)<\infty$ such that, for every~$t>0$, every unit vector~$e$ and every~$r\geq1$,
+\begin{equation*}
+e^{-Cr^q}\leq\overline P\bigl[e\cdot X_t>r\Rzero(t)\bigr]\leq C e^{-cr^q}\,.
+\end{equation*}
+Almost surely, for every~$x\in\Rd$ and $t>0$,
+\begin{equation*}
+\limsup_{r\to\infty}r^{-q}\log\Plim^{\k,x}\bigl[|X_t-x|>r\Rzero(t)\bigr]\leq-c\,.
+\end{equation*}
+\end{theorem}
+
+A Gaussian law of positive rank has a one-dimensional projection with tail exponent two, which the quenched bound with~$q>2$ excludes, and Theorem~\ref{t.selection} excludes a point mass. Thus, almost surely, the law of~$X_t$ is non-Gaussian for every starting point and every~$t>0$. The upper bounds come from~\cite[(5.23)]{ABK} as~$\nu\downarrow0$, and the lower bound proves the sharpness predicted there, for the law averaged over the streams.
+
+\subsection{Anomalous dissipation and Yaglom's law}
+\label{ss.intro.dissipation}
+
+We turn to the passive scalar. For real~$\theta_0\in L^2(\Rd)$, let~$\theta^\nu$ solve the advection--diffusion equation~$\partial_t\theta^\nu+\f\cdot\nabla\theta^\nu=\nu\Delta\theta^\nu$, which we interpret in divergence form,
+\begin{equation}
+\label{e.scalar}
+\partial_t\theta^\nu=\nabla\cdot(\nu\Id-\ktilde)\nabla\theta^\nu\,,
+\qquad \theta^\nu(0)=\theta_0\,,
+\end{equation}
+with~$\theta^\nu\in C([0,T];L^2(\Rd))\cap L^2(0,T;H^1(\Rd))$ for every~$T>0$. The operator on the right is the generator~\eqref{e.generator} for the reversed stream~$-\k$. For~$\theta_0\in C_c(\Rd)$, the scalar is therefore the expectation of the datum along the reversed flow, and we define its limit in the same way:
+\begin{equation*}
+\theta^\nu(t,x)=\Enu^{-\k,x}_\nu\bigl[\theta_0(X_t)\bigr]
+\qand
+\theta^*(t,x)\coloneqq\Elim^{-\k,x}\bigl[\theta_0(X_t)\bigr]\,.
+\end{equation*}
+Lebesgue invariance extends both formulas by contraction to~$\theta_0\in L^2(\Rd)$, for almost every~$x$ at each time. The next theorem says that the energy lost by the time~$T$ converges, as~$\nu\downarrow0$, to the variance~$\var^{-\k}_x[\theta_0(X_T)]$ under~$\Plim^{-\k,x}$ integrated over~$x$, which is positive for every nonzero datum, and that a deterministic datum supported in a ball of radius~$\ell$ loses on average at least half of its energy by the time~$\Rzero^{-1}(A\ell)=(\gamma/\cstar)^{\nf12}(A\ell)^{2-\gamma}$, at which the spreading length is~$A\ell$.
+
+\begin{theorem}[Anomalous dissipation]
+\label{t.dissipation}
+Let~$\theta^\nu$ solve~\eqref{e.scalar} and let~$\theta^*$ be its limit.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Almost surely, for every nonzero real~$\theta_0\in L^2(\Rd)$ and every~$T>0$,
+\begin{equation}
+\label{e.intro.dissipation}
+\lim_{\nu\downarrow0}2\nu\int_0^T\|\nabla\theta^\nu(t)\|_{L^2}^2\,dt
+=\|\theta_0\|_{L^2}^2-\|\theta^*(T)\|_{L^2}^2
+=\int_{\Rd}\var^{-\k}_x\bigl[\theta_0(X_T)\bigr]\,dx>0\,.
+\end{equation}
+\item There exists a constant~$A(d)\geq3$ such that, for every~$\ell>0$, every~$0<\nu\leq\ell^\gamma$ and every deterministic real~$\theta_0\in L^2(\Rd)$ supported in a ball of radius~$\ell$,
+\begin{equation*}
+\E\biggl[2\nu\int_0^{\Rzero^{-1}(A\ell)}\|\nabla\theta^\nu(t)\|_{L^2}^2\,dt\biggr]\geq\frac12\|\theta_0\|_{L^2}^2\,,
+\end{equation*}
+and the same lower bound holds for the limiting loss~$\E\bigl[\|\theta_0\|_{L^2}^2-\|\theta^*(\Rzero^{-1}(A\ell))\|_{L^2}^2\bigr]$.
+\end{enumerate}
+\end{theorem}
+
+Both parts hold for the scalar advected by the reversed velocity~$-\f$, with~$\Plim^{\k,x}$ in place of~$\Plim^{-\k,x}$. The loss in~(i) is not bounded away from zero on the unit sphere of~$L^2$ (Proposition~\partnumber{r.diss.dilation}{11.2}).
+
+The limiting dissipation is also the coefficient in Yaglom's law~\cite{Yaglom49} for the flux of the scalar increments, the counterpart for a passive scalar of Kolmogorov's four-fifths law. For~$\lambda,\nu>0$ and a real~$f\in L^2(\Rd)$, let~$\theta^\nu\in H^1(\Rd)$ be the stationary scalar with the source~$f$ and the damping~$\lambda$,
+\begin{equation}
+\label{e.intro.stationary}
+\lambda\theta^\nu-\nabla\cdot(\nu\Id-\ktilde)\nabla\theta^\nu=f\,.
+\end{equation}
+With~$\delta_yw\coloneqq w(\cdot+y)-w$, its \emph{flux} at the separation~$r>0$ is, formally,
+\begin{equation}
+\label{e.intro.flux}
+\mathsf Y^\nu(r)=\fint_{\partial B_1}\int_{\Rd}\bigl(\delta_{re}\f\cdot e\bigr)\,|\delta_{re}\theta^\nu|^2\,dx\,d\sigma(e)\,,
+\end{equation}
+the longitudinal increment of the velocity times the squared increment of the scalar. Since~$\f$ is a distribution, we define~$\mathsf Y^\nu(r)$ as the limit of the right side of~\eqref{e.intro.flux} for the velocities~$\nabla\cdot\h_n$ and the scalars solved with~$\h_n$ in place of~$\ktilde$, along smooth compactly supported antisymmetric~$\h_n$ which converge to~$\ktilde$ locally uniformly.
+
+\begin{theorem}[Yaglom's law]
+\label{t.yaglom.intro}
+Almost surely, for every~$\lambda>0$ and every nonzero real~$f\in L^2(\Rd)$, the flux~$\mathsf Y^\nu(r)$ exists for all~$\nu,r>0$ and does not depend on the approximating sequence, the dissipation~$\nu\|\nabla\theta^\nu\|_{L^2}^2$ has a positive limit as~$\nu\downarrow0$, and
+\begin{equation*}
+\lim_{r\downarrow0}\,\lim_{\nu\downarrow0}\,\frac{\mathsf Y^\nu(r)}r=-\frac4d\,\lim_{\nu\downarrow0}\nu\|\nabla\theta^\nu\|_{L^2}^2\,.
+\end{equation*}
+The same limit holds for~$\mathsf Y^\nu(r_\nu)/r_\nu$ as~$\nu\downarrow0$ whenever~$r_\nu\to0$ and~$r_\nu/\sqrt\nu\to\infty$.
+\end{theorem}
+
+The limit of the dissipation is~$\lambda$ times the variance under~$\Plim^{-\k,x}$ of~$\int_0^\infty e^{-\lambda t}f(X_t)\,dt$, integrated over~$x$ (Proposition~\partnumber{p.resolvent.dissipation}{11.1}). A finite positive limit of the dissipation rate is the main physical hypothesis of the law, and~$4/d$ is its constant in dimension~$d$~\cite{Eyink96}. The order of the limits matters: at fixed~$\nu$, $\mathsf Y^\nu(r)/r\to0$ as~$r\downarrow0$. At zero viscosity the law also holds in a window, with an error~$O(r^{2-\gamma-\eps})$ and with the current of the limit in place of the product of the velocity and the scalar (Theorem~\partnumber{t.yaglom.local}{12.3}).
+
+\subsection{The effective diffusivity at zero viscosity}
+\label{ss.intro.diffusivity}
+
+The truncated stream~$\k_m\coloneqq\sum_{n\leq m}\bfj_n$ is stationary with range of dependence~$\sqrt d\,3^m$, so the operator~$-\nabla\cdot(\nu\Id+\k_m)\nabla$ homogenizes, and by~\ref{a.j.iso} its homogenized matrix is~$\shom_m(\nu)\Id$. We call~$\shom_m(\nu)$ the \emph{effective diffusivity} at the scale~$3^m$, and compare it with the explicit quantities
+\begin{equation*}
+\nueff(r)\coloneqq\bigl(\nu^2+\cstar\gamma^{-1}r^{2\gamma}\bigr)^{\nf12}
+\qand
+\nueffzero(r)\coloneqq(\cstar/\gamma)^{\nf12}\,r^\gamma\,,\qquad r>0\,,
+\end{equation*}
+the second of which is the value of the first at~$\nu=0$ and satisfies~$\Rzero(t)^2=\nueffzero(\Rzero(t))\,t$. By~\cite[Theorem~B]{ABK}, $\shom_m(\nu)$ is within a factor~$1+C\gamma^{\nf12}|\log\gamma|$ of~$\nueff(3^m)$ (Proposition~\ref{p.abk.homogenization}), which does not decide whether it converges as~$\nu\downarrow0$. The next theorem says that it does, that the limit~$\shom_m(0)$ equals~$3^{\gamma m}\shom_0(0)$ and is~$\nueffzero(3^m)$ up to a relative error of the same order, and that it is approached at an algebraic rate in~$\nu/\shom_m(0)$.
+
+\begin{theorem}[Inviscid effective diffusivity]
+\label{t.diffusivity}
+For every~$m\in\Z$, the limit~$\shom_m(0)\coloneqq\lim_{\nu\downarrow0}\shom_m(\nu)$ exists in~$(0,\infty)$ and equals~$3^{\gamma m}\shom_0(0)$. There exist an exponent~$\kappa_1(d,\cstar)>0$ and a constant~$C(d,\cstar)<\infty$, both independent of~$\gamma$, such that
+\begin{equation}
+\label{e.intro.scalar.asymptotic}
+\bigl|\shom_0(0)-(\cstar/\gamma)^{\nf12}\bigr|\leq C\gamma^{\nf12}|\log\gamma|\,\shom_0(0)
+\end{equation}
+and, for every~$m\in\Z$ and $0<\nu\leq(\cstar/\gamma)^{\nf12}3^{\gamma m}$,
+\begin{equation}
+\label{e.intro.scalar.rate}
+\bigl|\shom_m(\nu)-\shom_m(0)\bigr|
+\leq C\shom_m(0)\biggl(\frac{\nu}{\shom_m(0)}\biggr)^{\kappa_1}\,.
+\end{equation}
+\end{theorem}
+
+For the explicit quantity the exponent is two, since~$\nueff(r)-\nueffzero(r)\leq\nu^2/(2\nueffzero(r))$, and to leading order in~$\gamma$ it would be two for~$\shom_m$ if the shells below each scale acted as a constant medium (Figure~\ref{f.diffusivity}). We obtain~$\kappa_1<1$, from the count of blocks after Proposition~\ref{p.rate}, and do not know whether the exponent two holds for~$\shom_m$. The same mechanism gives an algebraic rate for the resolvents of the process killed on leaving a cube (Proposition~\ref{p.rate}), from which Theorems~\ref{t.selection},~\ref{t.dissipation} and~\ref{t.currents} start.
+
+\subsection{The generator of the limit process}
+\label{ss.intro.generator}
+
+Our next theorem characterizes the limit process through the stream. The formal generator~${\nabla\cdot\ktilde\nabla}$ of the limit does not determine it through a quadratic form, since~${\nabla v\cdot\ktilde\nabla v}$ vanishes by antisymmetry. We therefore keep, besides a potential~$v$, its current~$j$, which at positive viscosity is~$(\nu\Id+\ktilde)\nabla v$. Fix~$M\in\N$, and denote by~$\|\cdot\|_2$ and $\langle\cdot,\cdot\rangle$ the norm and the pairing of real~$L^2(\cu_M)$. For~$v\in H^1(\cu_M)$ and $j\in L^2(\cu_M;\Rd)$ with~$\nabla\cdot j\in L^2(\cu_M)$, the energy of the pair at viscosity~$\nu>0$ is
+\begin{equation}
+\label{e.intro.current.energy}
+\mathscr E_\nu(v,j)\coloneqq\nu\|\nabla v\|_2^2+\nu^{-1}\|j-\ktilde\nabla v\|_2^2\,.
+\end{equation}
+We call~$(v,j)$ an \emph{admissible pair} on~$\cu_M$ if also~$v\in H^1_0(\cu_M)$; no boundary condition is imposed on~$j$. Its \emph{source} is~$w\coloneqq-\nabla\cdot j$. Since~$\nabla v\cdot\ktilde\nabla v=0$ and~$v$ vanishes on the boundary, expanding the square gives, for every admissible pair,
+\begin{equation*}
+\mathscr E_\nu(v,j)-2\langle v,w\rangle=\nu^{-1}\bigl\|j-(\nu\Id+\ktilde)\nabla v\bigr\|_2^2\geq0\,.
+\end{equation*}
+So the energy is at least~$2\langle v,w\rangle$, with equality if and only if~$j$ is the current of~$v$: the equation~$-\nabla\cdot(\nu\Id+\ktilde)\nabla v=w$ with zero boundary values is the case of equality.
+
+The infimum of the energy~$\mathscr E_\nu(v,j)$ over~$\nu>0$ is twice the product~$\|\nabla v\|_2\|j-\ktilde\nabla v\|_2$, which contains no viscosity. We relax this product: for a potential~$u$ and a source~$w$ in~$L^2(\cu_M)$, let
+\begin{equation}
+\label{e.intro.current.relaxation}
+\Phi_\k(u,w)\coloneqq\inf\liminf_{n\to\infty}
+\|\nabla v_n\|_2\,\|j_n-\ktilde\nabla v_n\|_2\,,
+\end{equation}
+where the infimum is over all sequences of admissible pairs~$(v_n,j_n)$, with sources~$w_n$, such that
+\begin{equation*}
+(v_n,\,w_n,\,j_n-\ktilde\nabla v_n)\longrightarrow(u,w,0)\quad\text{in } L^2(\cu_M)\times L^2(\cu_M)\times L^2(\cu_M;\Rd)\,.
+\end{equation*}
+Thus~$\Phi_\k$ depends on the stream alone. Since each product is at least~$\langle v_n,w_n\rangle$, we have~$\Phi_\k(u,w)\geq\langle u,w\rangle$, and equality expresses the equation~$-\nabla\cdot\ktilde\nabla u=w$ at zero viscosity with zero boundary values: it holds precisely when~$u\in D(L_M)$ and $-L_Mu=w$, where~$L_M$ is the generator in~$L^2(\cu_M)$ of the limit process killed on leaving~$\cu_M$ (Lemma~\partnumber{l.killed.graph}{10.6}), and~$L_Mu=\nabla\cdot(\ktilde\nabla u)$ in the sense of distributions (Proposition~\ref{p.domain}).
+
+The next theorem says that when the energies of admissible pairs are bounded along viscosities which tend to zero and their potentials and sources converge weakly, the currents converge to a limit determined by the limit of the potentials. For each~$\lambda>0$ and~$f\in C_c^\infty(\cu_M)$, exactly one potential~$u$ attains equality with the source~$w=f-\lambda u$: the resolvent of the killed limit process applied to~$f$ (Propositions~\ref{p.occupation.modulus} and~\ref{p.currents}). These potentials, through their representatives in the space~$C_0(\cu_M)$ of continuous functions on~$\overline{\cu}_M$ which vanish on~$\partial\cu_M$, are the test functions of a martingale problem, stopped at the first exit times~$\tau_M\coloneqq\inf\{t\geq0:X_t\notin\cu_M\}$ from the cubes, whose only solution is the limit process.
+
+\begin{theorem}[Potential, current and path law]
+\label{t.currents}
+Almost surely, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every~$M\in\N$ and $0<\nu_n\to0$, if admissible pairs on~$\cu_M$ satisfy~$(v_n,w_n)\rightharpoonup(u,w)$ in~$L^2(\cu_M)^2$ and $\sup_n\mathscr E_{\nu_n}(v_n,j_n)<\infty$, then their zero-extended currents converge in~$\mathcal D'(\Rd)$ to a limit~$J$ determined by~$u$, with~$-\nabla\cdot J=w$ in~$\cu_M$.
+\item For every~$M\in\N$, $\lambda>0$ and $f\in C_c^\infty(\cu_M)$, a unique~$u\in L^2(\cu_M)$ satisfies
+\begin{equation*}
+\Phi_\k(u,f-\lambda u)=\langle u,f-\lambda u\rangle\,.
+\end{equation*}
+It has a representative in~$C_0(\cu_M)$.
+\item For every~$x\in\Rd$, $\Plim^{\k,x}$ is the unique law~$\mathbf Q$ on~$\PathSpace$ with~$\mathbf Q[X_0=x]=1$ under which, for every~$M$, $\lambda$, $f$ and~$u$ as in~\textup{(ii)} with~$x\in\cu_M$,
+\begin{equation}
+\label{e.intro.stopped.test}
+e^{-\lambda(t\wedge\tau_M)}u(X_{t\wedge\tau_M})
++\int_0^{t\wedge\tau_M} e^{-\lambda s} f(X_s)\,ds\,,\qquad t\geq0\,,
+\end{equation}
+is a martingale in the coordinate filtration.
+\end{enumerate}
+\end{theorem}
+
+The limit in~(i) is~$J=\ktilde\nabla\widetilde u$, where~$\widetilde u$ extends~$u$ by zero. The product is defined by duality, as~$u$ has more than~$1-\gamma$ derivatives: the pairing of~$J$ with a field~$\psi\in C_c^\infty(\Rd;\Rd)$ is that of~$\nabla\widetilde u\in H^{s-1}(\Rd)$ with the H\"older field~$\ktilde^t\psi\in H^{1-s}(\Rd)$, for~$1-\gamma<s<1-\gamma/2$ (Section~\partnumber{ss.currents.limit}{10.3}). Adding a constant antisymmetric matrix to~$\ktilde$ adds its product with~$\nabla\widetilde u$ to~$J$ and preserves~$\Phi_\k$.
+
+The test functions in Theorem~\ref{t.currents}(iii) are resolvents of smooth sources and not smooth functions, because the domain of the generator contains no nonzero smooth function. Let~$G$ be~$\Rd$ or a cube~$\cu_M$, and let~$L$ be the generator on real~$L^2(G)$ of the limit process, killed at its exit from the cube in the second case, so that~$L=L_M$. Almost surely, for both signs of the stream and every~$G$, every function~$u$ in the domain~$D(L)$ satisfies
+\begin{equation*}
+Lu=\nabla\cdot(\ktilde\nabla u)
+\end{equation*}
+in the sense of distributions in~$G$, with the product as above (Proposition~\ref{p.domain}); for the reversed stream,~$-\ktilde$ replaces~$\ktilde$. Our last theorem says that a function in~$D(L)$ locally has~$s$ derivatives in~$L^2$ for every~$s<s_\gamma\coloneqq1-\gamma/2$, but never~$s_\gamma$ of them on a connected open set where it is not constant.
+
+The exponent~$s_\gamma$ is the one which Yaglom's law suggests by counting powers. In the flux~\eqref{e.intro.flux}, the increment of the velocity counts as~$r^{\gamma-1}$ and the squared increment of a scalar with~$s$ derivatives in~$L^2$ as~$r^{2s}$, and their product is of order~$r$ exactly when~$s=s_\gamma$. This is the exponent~$(1-\alpha)/2$ of Obukhov and Corrsin~\cite{Obukhov,Corrsin} for a velocity of regularity~$\alpha=\gamma-1$.
+
+The threshold is of Onsager type: for a function of the domain which is locally in~$H^s$ with~$s_\gamma<s<1$, the commutator term in the local energy balance, mollified at the scale~$r$, is at most a multiple of
+\begin{equation*}
+r^{\gamma+2(s-1)}\sqrt{\log(1/r)}\,,
+\end{equation*}
+which tends to zero with~$r$ (Section~\ref{ss.ideas.currents}). The theorem includes the endpoint~$s=s_\gamma$, where the exponent of~$r$ is zero.
+
+\begin{theorem}[Regularity of the generator domain]
+\label{t.domain}
+Almost surely, for both signs of the stream, every~$s<s_\gamma$ and every~$\zeta\in C_c^\infty(\Rd)$, there is a random constant~$C(\k,s,\zeta)$ such that, for every~$M\in\N$ and $G\in\{\Rd,\cu_M\}$ containing~$\supp\zeta$, every~$u\in D(L)$ satisfies~$\zeta u\in H^s(\Rd)$ and
+\begin{equation*}
+\|\zeta u\|_{H^s(\Rd)}\leq C\bigl(\|u\|_{L^2(G)}+\|Lu\|_{L^2(G)}\bigr)\,.
+\end{equation*}
+On a cube the bound holds for the extension of~$u$ by zero with a random constant~$C(\k,G,s)$. For every~$u\in D(L)$ and every connected open~$U\subseteq G$,
+\begin{equation*}
+u\in H^{s_\gamma}_{\mathrm{loc}}(U)\quad\Longleftrightarrow\quad u\text{ is constant a.e.\ on }U\,,
+\end{equation*}
+and then~$Lu=0$ a.e.\ on~$U$. The only function in~$D(L)\cap H^{s_\gamma}_{\mathrm{loc}}(G)$ is zero; in particular, $D(L)$ contains no nonzero function of~$H^1_{\mathrm{loc}}(G)$ and no nonzero smooth function.
+\end{theorem}
+
+The theorem also limits the H\"older regularity: a function in~$D(L)$ which is not constant on a connected open set is not locally~$C^{0,\alpha}$ there for any~$\alpha>s_\gamma$, while resolvents of sources in~$L^2\cap L^\infty$ are locally~$C^{0,\alpha}$ for~$0<\alpha\leq1-C\gamma^{\nf12}$. The equivalence at the endpoint remains true when the weight~$(1+|\xi|^2)^{s_\gamma}$ in the squared~$H^{s_\gamma}$ norm is divided by~$\sqrt{\log(e+|\xi|)}$. It holds also for the generator of the~$C_0$-Feller semigroup on~$\Rd$, whose domain therefore contains no nonzero function of~$H^{s_\gamma}_{\mathrm{loc}}(\Rd)$ (Section~\partnumber{ss.currents.domain}{10.4}).
+
+\subsection{Previous work}
+\label{ss.intro.literature}
+
+\emph{Spontaneous stochasticity.} The phenomenon was studied by Bernard, Gaw\k{e}dzki and Kupiainen~\cite{BGK} in the Kraichnan model~\cite{Kraichnan68}; see also the review~\cite{FGV}. Le~Jan and Raimond constructed conditional laws of the trajectories, given a Brownian velocity field, for almost every initial point and field, and obtained the multipoint motions for products of absolutely continuous initial laws by independent sampling in the same field~\cite[Remark~3.11 and Proposition~4.1]{LJR02}. They also constructed flows of kernels from compatible families of multipoint Feller semigroups~\cite[Section~2]{LJR04}. Chaves, Gaw\k{e}dzki, Horvai, Kupiainen and Vergassola~\cite[Sections~2 and~5]{CGHKV03} studied a one-dimensional frozen model. For weakly and intermediately compressible fields, E and Vanden-Eijnden~\cite[Theorem~1]{EVE} proved that the backward kernels regularized by molecular diffusion converge, after integration against test functions, in~$L^2$ with respect to the law of the velocity. Drivas, Galeati and Pappalettera~\cite{DGP25} proved strict decay of the mean scalar energy, sharp Sobolev regularization and Richardson dispersion in the incompressible Kraichnan model. Here the velocity is frozen and is a distribution in space, and the selection is quenched: for almost every stream, the molecular diffusions select a law on continuous paths, locally uniformly in the starting point.
+
+\emph{Anomalous dissipation.} The identity~\eqref{e.intro.dissipation} is the analogue at~$\nu=0$, for a velocity which is a distribution, of the fluctuation--dissipation relation of Drivas and Eyink for an unforced scalar in a smooth incompressible periodic flow~\cite[(2.12)]{DE}. Armstrong and Vicol~\cite[Theorem~1.1]{AV} constructed a time-dependent field for which, in the upper limit as the diffusivity vanishes, every nonzero mean-zero datum in~$H^1$ loses a positive fraction of its energy; in two dimensions their construction gives two distinct limits of the scalar for a class of smooth mean-zero data (see the correction to Section~5.5 listed with~\cite{AV}). Colombo, Crippa and Sorella~\cite[Theorems~A and~B]{CCS} gave examples of anomalous dissipation along a sequence of diffusivities and of lack of selection in the vanishing-diffusivity limit. For the time-dependent~$C^{0,\alpha}$ field of Hess-Childs and Rowan~\cite[Theorem~1.4]{HCR}, the variance of the particle started at time zero from any point of~$\mathbb T^2$ is at least~$c(\alpha)(\nu t+t^{2/(1-\alpha)})$ for~$0<t\leq1$ and $0<\nu<1$. Johansson and Sorella~\cite[Theorem~1.1]{JS} used spontaneous stochasticity to obtain a positive upper limit of the dissipation for a smooth datum in a time-independent H\"older field on~$\mathbb T^2$.
+
+\emph{Frozen random fields.} For a random continuous time-independent incompressible field~$v$ on~$\mathbb T^2$ with~$\mathbb P[v(x)=0]=0$ for almost every~$x$, Bagnara, Boutros, De~Lellis and Mayboroda~\cite[Theorems~1.2 and~3.1]{BBDM} excluded anomalous dissipation, almost surely, for bounded data. For frozen multiscale random fields on~$\mathbb T^d$ with H\"older regularity of every order below~$\alpha$, under moment conditions, Colombo, Hess-Childs and Rowan proved almost-sure uniqueness up to hitting the zero set when~$\nf12<\alpha<1$, and constructed fields with nonunique trajectories for~$0<\alpha<\nf12$ in dimension~$d\geq4$~\cite[Theorems~1.2 and~1.6]{CHR}. Our velocity is frozen and random, but it is a distribution, with the negative scaling exponent~$\gamma-1$, and every nonzero datum in~$L^2$ loses energy by every positive time, in every dimension~$d\geq2$ (Theorem~\ref{t.dissipation}).
+
+\emph{Yaglom's law.} Duchon and Robert~\cite{DR00} expressed the local inertial energy defect of weak solutions of the incompressible Euler and Navier--Stokes equations through increments of the velocity, and Eyink~\cite{Eyink03} identified this defect, up to the respective factors, with the distributional limits at small separations, when they exist, of the longitudinal and mixed third-order angular averages of increments, divided by the separation. The local dissipation of Theorem~\partnumber{t.yaglom.local}{12.3} plays this role for the scalar. Bedrossian, Blumenthal and Punshon-Smith~\cite{BBPS} deduced Yaglom's law from anomalous dissipation for statistically stationary scalars with random sources, advected by solutions of stochastically forced fluid equations in a periodic box. In the Kraichnan model, with a velocity white in time, the equation for the two-point function of the scalar, averaged over the velocity, is closed, and its stationary balance gives the constant flux in the inertial-convective range~\cite{Kraichnan68,FGV}. Here the velocity is frozen, the source deterministic, and the coefficient is evaluated in the fixed stream.
+
+\emph{The model.} The shell model, the superdiffusion of the particle and the H\"older estimates come from~\cite{ABK}. In the critical model, with a log-correlated stream, which corresponds to~$\gamma=0$, the particle satisfies a central limit theorem under a superdiffusive scaling~\cite{ABK.SD}. Theorem~\ref{t.spreading} is its counterpart for~$\gamma>0$: with high probability the law at a fixed time is within a multiple of~$\gamma^{\nf14}$ of a Gaussian law, and on average its distance to the Gaussian laws is at least a multiple of~$\gamma^{\nf12}$.
+
+\emph{Outline.} Section~\ref{s.ideas} explains the mechanism, states the principal propositions with the ideas of their proofs, and deduces the main theorems. Part~II proves the propositions and, in~\proofsection{s.yaglom}{Yaglom's law}, Yaglom's law.
+\subsection{Formal proof and use of AI}
+\label{ss.intro.lean}
+
+\emph{Formal proof.} The theorems of this introduction are proved in the proof assistant Lean, in the repository \url{https://github.com/scottnarmstrong/SpontaneousStochasticity}. The formal statements differ from those of the paper in one assumption: in~\ref{a.j.reg} the shells are twice continuously differentiable. With this change, every numbered result of the paper is stated and proved in Lean as it is stated here, by one theorem or by several. The formal proof follows the proofs of the paper, except in a few places, which are listed in the repository. The repository also contains a table which relates each numbered result to the formal theorems.
+
+\emph{Use of AI.} The questions, the model, the high-level idea of the proof and the earlier results on which the paper rests are due to the authors. The proofs were developed with AI agents under the direction of the authors. Several of them, among them the contraction and the lower bound in Theorem~\ref{t.spreading}, were found by AI agents which searched for simpler arguments. The text of the paper was written by AI agents, also under the direction of the authors, and every proof was checked by agents other than those which wrote it. The formal proof was written by AI agents, and its statements were compared with the paper by other agents.
+\endgroup

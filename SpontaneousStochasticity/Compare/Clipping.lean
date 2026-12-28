@@ -1,0 +1,139 @@
+module
+
+public import SpontaneousStochasticity.Compare.Fields
+public import Algsuperdiff.Section3.Cutoff.ShellIndependence
+import Algsuperdiff.Assumptions.ShellField.SequenceLaw
+import Homogenization.Deterministic.MultiscaleQuantitiesBasic.Foundation.Basic
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+
+/-! # Pointwise clipping and locality in the upper shells -/
+
+public section
+
+namespace SpontaneousStochasticity.Compare
+
+open Algsuperdiff.Frozen.Assumptions Algsuperdiff.Section3.Cutoff
+open Homogenization Homogenization.Book.Ch02 MeasureTheory
+open scoped Matrix.Norms.Elementwise Topology
+
+variable {d : ℕ} {gamma cstar : ℝ} {P : ProbabilityMeasure (ShellSequence d)}
+
+theorem comparisonRadius_pos (hd : 2 ≤ d) (hCZ : 0 < ‖EuclideanProjection.euclideanGradientProjection64 hd‖) :
+    0 < comparisonRadius hd := by
+  exact lt_min (by norm_num) (one_div_pos.mpr (mul_pos (by norm_num) hCZ))
+
+theorem comparisonRadius_le_tenth (hd : 2 ≤ d) : comparisonRadius hd ≤ 1 / 10 :=
+  min_le_left _ _
+
+section
+
+open scoped Matrix.Norms.Frobenius
+
+private theorem frobenius_eq_norm (A : Mat d) :
+    matrixFrobeniusNorm A = ‖A‖ := by
+  rw [matrixFrobeniusNorm_eq_matNorm]
+  exact matNorm_eq_norm A
+
+private theorem frobenius_smul (t : ℝ) (A : Mat d) :
+    matrixFrobeniusNorm (t • A) = |t| * matrixFrobeniusNorm A := by
+  rw [frobenius_eq_norm, frobenius_eq_norm]
+  exact norm_smul t A
+
+private theorem continuous_frobenius : Continuous (matrixFrobeniusNorm (d := d)) :=
+  continuous_norm.congr fun A => (frobenius_eq_norm A).symm
+
+end
+
+theorem comparisonClip_eq_self {psi : ℝ → ℝ} {rho : ℝ} (hrho : 0 < rho)
+    (hone : ∀ t ∈ Set.Icc (0 : ℝ) (1 / 2), psi t = 1)
+    {A : Mat d} (hA : matrixFrobeniusNorm A ≤ rho / 2) :
+    comparisonClip psi rho A = A := by
+  rw [comparisonClip, hone _ ⟨div_nonneg (matrixFrobeniusNorm_nonneg _) hrho.le,
+    (div_le_iff₀ hrho).2 (by linarith)⟩, one_smul]
+
+theorem comparisonClip_frobenius_le {psi : ℝ → ℝ} {rho : ℝ} (hrho : 0 < rho)
+    (hpsi : ∀ t ≥ 0, psi t ∈ Set.Icc (0 : ℝ) 1) (hzero : ∀ t ≥ 1, psi t = 0)
+    (A : Mat d) : matrixFrobeniusNorm (comparisonClip psi rho A) ≤ rho := by
+  rw [comparisonClip, frobenius_smul]
+  by_cases hA : rho ≤ matrixFrobeniusNorm A
+  · rw [hzero _ ((one_le_div hrho).2 hA), abs_zero, zero_mul]
+    exact hrho.le
+  · have hs := hpsi _ (div_nonneg (matrixFrobeniusNorm_nonneg A) hrho.le)
+    rw [abs_of_nonneg hs.1]
+    exact (mul_le_of_le_one_left (matrixFrobeniusNorm_nonneg _) hs.2).trans (le_of_not_ge hA)
+
+theorem comparisonClip_skew {psi : ℝ → ℝ} {rho : ℝ}
+    {A : Mat d} (hA : A.transpose = -A) :
+    (comparisonClip psi rho A).transpose = -comparisonClip psi rho A := by
+  rw [comparisonClip, Matrix.transpose_smul, hA, smul_neg]
+
+theorem continuous_comparisonClip {psi : ℝ → ℝ} (hpsi : Continuous psi) (rho : ℝ) :
+    Continuous (comparisonClip (d := d) psi rho) :=
+  (hpsi.comp (continuous_frobenius.div_const rho)).smul continuous_id
+
+/-- The radial map is twice continuously differentiable, including at the origin. -/
+theorem contDiff_two_comparisonClip {psi : ℝ → ℝ} (hpsi : ContDiff ℝ 2 psi)
+    {rho : ℝ} (hrho : 0 < rho)
+    (hone : ∀ t ∈ Set.Icc (0 : ℝ) (1 / 2), psi t = 1) :
+    ContDiff ℝ 2 (comparisonClip (d := d) psi rho) := by
+  apply contDiff_iff_contDiffAt.mpr
+  intro A
+  by_cases hA : matrixFrobeniusNorm A < rho / 2
+  · have hnear : ∀ᶠ B in 𝓝 A, matrixFrobeniusNorm B < rho / 2 :=
+      continuous_frobenius.continuousAt.eventually_lt continuousAt_const hA
+    exact contDiffAt_id.congr_of_eventuallyEq
+      (hnear.mono fun B hB => comparisonClip_eq_self hrho hone hB.le)
+  · have hsq : matrixFrobeniusNormSq A ≠ 0 := by
+      intro hz
+      apply hA
+      simp only [matrixFrobeniusNorm, hz, Real.sqrt_zero]
+      positivity
+    have hdiff : ContDiff ℝ 2 (matrixFrobeniusNormSq (d := d)) := by
+      unfold matrixFrobeniusNormSq
+      fun_prop
+    have hnorm : ContDiffAt ℝ 2 (matrixFrobeniusNorm (d := d)) A := hdiff.contDiffAt.sqrt hsq
+    exact (hpsi.contDiffAt.comp A (hnorm.div_const rho)).smul contDiffAt_id
+
+/-- The clipped upper block is C² on each sample, hence has a locally
+Lipschitz first derivative. -/
+theorem clippedUpperBlock_contDiff_two (hP : ShellLaw d gamma cstar P)
+    (nu : {v : ℝ // 0 < v}) (m h h0 : ℤ)
+    (hd : 2 ≤ d) (hCZ : 0 < ‖EuclideanProjection.euclideanGradientProjection64 hd‖)
+    {psi : ℝ → ℝ} (hpsi : ContDiff ℝ 2 psi)
+    (hone : ∀ t ∈ Set.Icc (0 : ℝ) (1 / 2), psi t = 1)
+    (j : ShellSequence d) :
+    ContDiff ℝ 2 (clippedUpperBlock P hP nu m h h0 hd psi j) := by
+  apply (contDiff_two_comparisonClip hpsi (comparisonRadius_pos hd hCZ) hone).comp
+  unfold Blocks.normalizedUpperBlock
+  simp only [finiteShellIncrement_apply, shellReg, ShellField.forgetShell_apply]
+  exact (ContDiff.sum fun k _ => (j k).contDiff_two).const_smul _
+
+/-- All translations preserve the σ-algebra generated by a fixed set of shells. -/
+theorem comparison_translate_measurable_shellIndex (I : Set ℤ) (y : Vec d) :
+    @Measurable _ _ (shellIndexSigma (d := d) I) (shellIndexSigma I)
+      (ShellField.translateSequence y) := by
+  rw [measurable_iff_comap_le]
+  conv_lhs => rw [shellIndexSigma, Algsuperdiff.Probability.indexSigma, MeasurableSpace.comap_iSup]
+  refine iSup_le fun k => ?_
+  rw [MeasurableSpace.comap_iSup]
+  refine iSup_le fun hk => ?_
+  rw [MeasurableSpace.comap_comp]
+  exact ((ShellField.measurable_translate y).comp
+    (measurable_shellCoordinate_shellIndexSigma hk)).comap_le
+
+/-- Evaluation of the clipped block uses exactly the upper-shell index σ-algebra. -/
+theorem clippedUpperBlock_measurable_upper (hP : ShellLaw d gamma cstar P)
+    (nu : {v : ℝ // 0 < v}) (m h h0 : ℤ)
+    (hd : 2 ≤ d) {psi : ℝ → ℝ} (hpsi : Continuous psi) (x : Vec d) :
+    @Measurable (ShellSequence d) (Mat d) (shellIndexSigma (Set.Ioc (m + h0) (m + h)))
+      inferInstance (fun j => clippedUpperBlock P hP nu m h h0 hd psi j x) := by
+  let : MeasurableAdd₂ (Mat d) := inferInstanceAs (MeasurableAdd₂ (Fin d → Fin d → ℝ))
+  apply (continuous_comparisonClip hpsi _).measurable.comp
+  unfold Blocks.normalizedUpperBlock
+  simp only [finiteShellIncrement_apply, shellReg, ShellField.forgetShell_apply]
+  exact (Finset.measurable_sum _ fun k hk =>
+    (ShellField.measurable_eval x).comp (measurable_shellCoordinate_shellIndexSigma (I := Set.Ioc (m + h0) (m + h))
+      (Finset.mem_Ioc.mp hk))).const_smul (effectiveDiffusivity P hP m nu : ℝ)⁻¹
+
+end SpontaneousStochasticity.Compare

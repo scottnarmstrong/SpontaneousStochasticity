@@ -1,0 +1,26 @@
+\begin{proof}[Proof of Theorem~\ref{t.yaglom.local}]
+Fix the data of the statement, and let~$1-\gamma<s<s_\gamma$. Let~$\zeta\in C_c^\infty(G)$ be equal to one in a neighbourhood of the compact set~$\supp\chi+\overline B_{r_0}$, and let~$\theta_\zeta\coloneqq\zeta\theta$, extended by zero. By Lemma~\ref{l.local.dissipation}(i) and~(ii),
+\begin{equation*}
+\theta_\zeta\in H^s(\Rd)\,,\qquad\zeta J\in H^{s-1}(\Rd;\Rd)
+\qand
+-\nabla\cdot(\zeta J)=-L\theta\quad\text{near the support of }\chi\,,
+\end{equation*}
+the last because~$\zeta=1$ there. So Lemma~\ref{l.yaglom.angular} applies, with~$\theta_\zeta$,~$\zeta J$ and~$-\zeta L\theta$ in place of~$W$,~$J$ and~$g$.
+
+For~$|y|<r_0$ we have~$\theta_\zeta(\cdot+y)=\theta(\cdot+y)$ on the support of~$\chi$. So, in~$B_{r_0}$, the field~$F$ of the lemma is~$\mathbf F_\chi$, and its function~$B$ is the right side of~\eqref{e.yaglom.divergence}, which at~$y=0$ is~$\mathscr D(\theta;\chi)$, by~\eqref{e.domain.defect}. Hence~\eqref{e.yaglom.divergence} holds, and~$\mathbf F_\chi(0)=0$ by definition.
+
+By~\eqref{e.yaglom.holder}, the field and its divergence are H\"older continuous in~$B_{r_0}$ with the exponent~$2s-1$, and with every smaller one because the ball is bounded. Every~$\varsigma<1-\gamma$ is at most~$2s-1$ for some~$s<s_\gamma$. This proves~(i).
+
+For~(ii), let~$0<r<r_0$. By~\eqref{e.yaglom.angular} and~\eqref{e.yaglom.holder},
+\begin{equation*}
+\biggl|\fint_{\partial B_1}\mathbf F_\chi(re)\cdot e\,d\sigma(e)-\frac rd\,\mathscr D(\theta;\chi)\biggr|
+=\frac rd\,\biggl|\fint_{B_r}\bigl(B(y)-B(0)\bigr)\,dy\biggr|\leq Cr^{2s}\|\theta_\zeta\|_{H^s(\Rd)}\,.
+\end{equation*}
+Given~$\eps>0$, we choose~$s\geq s_\gamma-\eps/2$, so that~$2s\geq2-\gamma-\eps$. Then~$r^{2s}\leq r_0^{2s-2+\gamma+\eps}\,r^{2-\gamma-\eps}$ for~$r<r_0$, which gives~\eqref{e.yaglom.local.flux}.
+
+For~(iii), suppose that~$\mathscr D(\theta;\chi)=0$, and let~$U$ be a connected component of~$\{\chi>0\}$. Let~$0\leq\psi\in C_c^\infty(U)$. Since~$\chi$ has a positive minimum on the support of~$\psi$, there is a number~$t<\infty$ such that~$t\chi-\psi$ is a nonnegative window. The local dissipation is linear in the window and nonnegative, so
+\begin{equation*}
+0\leq\mathscr D(\theta;\psi)=t\,\mathscr D(\theta;\chi)-\mathscr D(\theta;t\chi-\psi)\leq0\,.
+\end{equation*}
+Since~$\psi$ is arbitrary, Lemma~\ref{l.local.dissipation}(iv) gives~$\nabla\theta=0$ in~$U$, so~$\theta$ is almost everywhere equal to a constant on~$U$.
+\end{proof}

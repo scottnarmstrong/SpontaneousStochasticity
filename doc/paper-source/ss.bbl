@@ -1,0 +1,205 @@
+\begin{thebibliography}{10}
+
+\bibitem{ABK}
+S.~Armstrong, A.~Bou-Rabee, and T.~Kuusi.
+\newblock Superdiffusion and anomalous regularization in self-similar random
+  incompressible flows, 2026.
+\newblock arXiv:2601.22142.
+
+\bibitem{ABK.SD}
+S.~Armstrong, A.~Bou-Rabee, and T.~Kuusi.
+\newblock Superdiffusive central limit theorem for a {B}rownian particle in a
+  critically-correlated incompressible random drift.
+\newblock {\em Invent. Math.}, 2026.
+\newblock Published online 5 October 2026. arXiv:2404.01115.
+
+\bibitem{AK.HC}
+S.~Armstrong and T.~Kuusi.
+\newblock Renormalization group and elliptic homogenization in high contrast.
+\newblock {\em Invent. Math.}, 242(3):895--1086, 2025.
+
+\bibitem{AV}
+S.~Armstrong and V.~Vicol.
+\newblock Anomalous diffusion by fractal homogenization.
+\newblock {\em Ann. PDE}, 11(1):Paper No. 2, 145 pp., 2025.
+\newblock
+  \href{https://github.com/scottnarmstrong/AVAnomalousDiffusion#scope-and-differences-from-the-paper}{Correction
+  to Section~5.5}.
+
+\bibitem{BBDM}
+M.~Bagnara, D.~W. Boutros, C.~{De Lellis}, and S.~Mayboroda.
+\newblock Regularity thresholds for anomalous dissipation and related phenomena
+  in passive scalars, 2026.
+\newblock arXiv:2603.11466.
+
+\bibitem{BBPS}
+J.~Bedrossian, A.~Blumenthal, and S.~Punshon-Smith.
+\newblock Lagrangian chaos and scalar advection in stochastic fluid mechanics.
+\newblock {\em J. Eur. Math. Soc. (JEMS)}, 24(6):1893--1990, 2022.
+
+\bibitem{BHV}
+B.~Bekka, P.~de~la Harpe, and A.~Valette.
+\newblock {\em Kazhdan's Property ({T})}, volume~11 of {\em New Mathematical
+  Monographs}.
+\newblock Cambridge University Press, 2008.
+
+\bibitem{BGK}
+D.~Bernard, K.~Gaw{\k{e}}dzki, and A.~Kupiainen.
+\newblock Slow modes in passive advection.
+\newblock {\em J. Stat. Phys.}, 90(3-4):519--569, 1998.
+
+\bibitem{Billingsley99}
+P.~Billingsley.
+\newblock {\em Convergence of Probability Measures}.
+\newblock Wiley Series in Probability and Statistics. John Wiley \& Sons, Inc.,
+  New York, 2 edition, 1999.
+
+\bibitem{CGHKV03}
+M.~Chaves, K.~Gaw{\k{e}}dzki, P.~Horvai, A.~Kupiainen, and M.~Vergassola.
+\newblock Lagrangian dispersion in {Gaussian} self-similar velocity ensembles.
+\newblock {\em J. Stat. Phys.}, 113(5-6):643--692, 2003.
+
+\bibitem{CCS}
+M.~Colombo, G.~Crippa, and M.~Sorella.
+\newblock Anomalous dissipation and lack of selection in the
+  {O}bukhov--{C}orrsin theory of scalar turbulence.
+\newblock {\em Ann. PDE}, 9(2):Paper No. 21, 48 pp., 2023.
+
+\bibitem{CHR}
+M.~Colombo, E.~Hess-Childs, and K.~Rowan.
+\newblock Effective {L}agrangian regularity and the uniqueness threshold for
+  random {H}\"older velocity fields, 2026.
+\newblock arXiv:2608.05931.
+
+\bibitem{Corrsin}
+S.~Corrsin.
+\newblock On the spectrum of isotropic temperature fluctuations in an isotropic
+  turbulence.
+\newblock {\em J. Appl. Phys.}, 22:469--473, 1951.
+
+\bibitem{DNPV12}
+E.~{Di Nezza}, G.~Palatucci, and E.~Valdinoci.
+\newblock Hitchhiker's guide to the fractional {S}obolev spaces.
+\newblock {\em Bull. Sci. Math.}, 136(5):521--573, 2012.
+
+\bibitem{DE}
+T.~D. Drivas and G.~L. Eyink.
+\newblock A {L}agrangian fluctuation-dissipation relation for scalar
+  turbulence. {P}art {I}. {F}lows with no bounding walls.
+\newblock {\em J. Fluid Mech.}, 829:153--189, 2017.
+
+\bibitem{DGP25}
+T.~D. Drivas, L.~Galeati, and U.~Pappalettera.
+\newblock Anomalous dissipation and regularization in isotropic {G}aussian
+  turbulence, 2025.
+\newblock arXiv:2509.10211.
+
+\bibitem{DR00}
+J.~Duchon and R.~Robert.
+\newblock Inertial energy dissipation for weak solutions of incompressible
+  {E}uler and {N}avier--{S}tokes equations.
+\newblock {\em Nonlinearity}, 13(1):249--255, 2000.
+
+\bibitem{EVE}
+W.~E and E.~Vanden-Eijnden.
+\newblock Generalized flows, intrinsic stochasticity, and turbulent transport.
+\newblock {\em Proc. Natl. Acad. Sci. USA}, 97(15):8200--8205, 2000.
+
+\bibitem{Eyink96}
+G.~L. Eyink.
+\newblock Intermittency and anomalous scaling of passive scalars in any space
+  dimension.
+\newblock {\em Phys. Rev. E}, 54(2):1497--1503, 1996.
+
+\bibitem{Eyink03}
+G.~L. Eyink.
+\newblock Local 4/5-law and energy dissipation anomaly in turbulence.
+\newblock {\em Nonlinearity}, 16(1):137--145, 2003.
+
+\bibitem{FGV}
+G.~Falkovich, K.~Gaw{\k{e}}dzki, and M.~Vergassola.
+\newblock Particles and fields in fluid turbulence.
+\newblock {\em Rev. Mod. Phys.}, 73(4):913--975, 2001.
+
+\bibitem{Fernique}
+X.~Fernique.
+\newblock Int\'egrabilit\'e des vecteurs gaussiens.
+\newblock {\em C. R. Acad. Sci. Paris S\'er. A-B}, 270:A1698--A1699, 1970.
+
+\bibitem{GilbargTrudinger}
+D.~Gilbarg and N.~S. Trudinger.
+\newblock {\em Elliptic Partial Differential Equations of Second Order}.
+\newblock Classics in Mathematics. Springer, Berlin, 2001.
+\newblock Reprint of the 1998 edition.
+
+\bibitem{HCR}
+E.~Hess-Childs and K.~Rowan.
+\newblock Turbulent and intermittent phenomena in a universal total anomalous
+  dissipator, 2025.
+\newblock arXiv:2508.00115.
+
+\bibitem{JKO94}
+V.~V. Jikov, S.~M. Kozlov, and O.~A. Ole{\u\i}nik.
+\newblock {\em Homogenization of Differential Operators and Integral
+  Functionals}.
+\newblock Springer-Verlag, Berlin, 1994.
+
+\bibitem{JS}
+C.~J.~P. Johansson and M.~Sorella.
+\newblock Anomalous dissipation via spontaneous stochasticity with a
+  two-dimensional autonomous velocity field.
+\newblock {\em Duke Math. J.}, 175(11):1957--2024, 2026.
+
+\bibitem{KaratzasShreve91}
+I.~Karatzas and S.~E. Shreve.
+\newblock {\em Brownian Motion and Stochastic Calculus}, volume 113 of {\em
+  Graduate Texts in Mathematics}.
+\newblock Springer, 2 edition, 1991.
+
+\bibitem{Kraichnan68}
+R.~H. Kraichnan.
+\newblock Small-scale structure of a scalar field convected by turbulence.
+\newblock {\em Phys. Fluids}, 11(5):945--953, 1968.
+
+\bibitem{LeGall}
+J.-F. Le~Gall.
+\newblock {\em Brownian Motion, Martingales, and Stochastic Calculus}, volume
+  274 of {\em Graduate Texts in Mathematics}.
+\newblock Springer, 2016.
+
+\bibitem{LJR02}
+Y.~Le~Jan and O.~Raimond.
+\newblock Integration of {Brownian} vector fields.
+\newblock {\em Ann. Probab.}, 30(2):826--873, 2002.
+
+\bibitem{LJR04}
+Y.~Le~Jan and O.~Raimond.
+\newblock Flows, coalescence and noise.
+\newblock {\em Ann. Probab.}, 32(2):1247--1315, 2004.
+\newblock Correction: \emph{Ann. Probab.}, 48(3):1592--1595, 2020,
+  doi:10.1214/19-AOP1394.
+
+\bibitem{Obukhov}
+A.~M. Obukhov.
+\newblock The structure of the temperature field in a turbulent flow.
+\newblock {\em Izv. Akad. Nauk SSSR, Ser. Geogr. Geofiz.}, 13:58--69, 1949.
+
+\bibitem{Pazy83}
+A.~Pazy.
+\newblock {\em Semigroups of Linear Operators and Applications to Partial
+  Differential Equations}, volume~44 of {\em Applied Mathematical Sciences}.
+\newblock Springer, New York, 1983.
+
+\bibitem{Stein}
+E.~M. Stein.
+\newblock {\em Singular Integrals and Differentiability Properties of
+  Functions}.
+\newblock Princeton University Press, 1970.
+
+\bibitem{Yaglom49}
+A.~M. Yaglom.
+\newblock On the local structure of the temperature field in a turbulent flow.
+\newblock {\em Dokl. Akad. Nauk SSSR}, 69:743--746, 1949.
+\newblock In Russian.
+
+\end{thebibliography}

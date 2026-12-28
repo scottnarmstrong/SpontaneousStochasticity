@@ -1,0 +1,107 @@
+\section{Anomalous dissipation}
+\label{s.dissipation}
+
+This section proves Proposition~\ref{p.autocorrelation} and the two assertions which follow Theorem~\ref{t.dissipation}. In the stationary problem, the dissipation converges to a multiple of an integrated variance, and the limit is positive for every nonzero source (Proposition~\ref{p.resolvent.dissipation}). The limiting loss of Theorem~\ref{t.dissipation}(i) is not bounded away from zero on the unit sphere of~$L^2(\Rd)$ (Proposition~\ref{r.diss.dilation}).
+
+We use the semigroups~$(P^\nu_t)$ and~$(P_t)$ on~$L^2(\Rd)$ and the resolvent on the whole space, from Section~\ref{ss.limit.semigroups}. Throughout the section,~$\langle\cdot,\cdot\rangle$ and~$\|\cdot\|_2$ are the pairing and the norm of real~$L^2(\Rd)$. Every statement holds for both signs of the stream, and we write the proofs for~$\k$, with~$P^{\pm\k}_t$ when the sign matters. The scalar of Theorem~\ref{t.dissipation} is the case of~$-\k$, since~\eqref{e.scalar} is the equation of Proposition~\ref{p.dissipation}(i) for the reversed stream.
+
+\subsection{The stationary problem}
+\label{ss.diss.stationary}
+
+The stationary problem has the structure of the decaying scalar, with the dissipation in place of the energy loss and, in place of~$\theta_0(X_T)$, the discounted occupation integral
+\begin{equation*}
+\mathsf O_\lambda f\coloneqq\int_0^\infty e^{-\lambda t}f(X_t)\,dt\,.
+\end{equation*}
+For~$\lambda,\nu>0$ and a real~$f\in L^2(\Rd)$, let~$u^\nu\in H^1(\Rd)$ be the solution of~$\lambda u^\nu-\nabla\cdot(\nu\Id+\ktilde)\nabla u^\nu=f$ given by Lemma~\ref{l.diss.resolvent}.
+
+\begin{proposition}[Stationary dissipation]
+\label{p.resolvent.dissipation}
+Almost surely, the following holds for both signs of the stream, every~$\lambda>0$ and every nonzero real~$f\in L^2(\Rd)$. The occupation integral satisfies~$\int_{\Rd}\Elim^{\k,x}[(\mathsf O_\lambda f)^2]\,dx\leq\lambda^{-2}\|f\|_2^2$, and its mean~$u(x)\coloneqq\Elim^{\k,x}[\mathsf O_\lambda f]$, which is defined for almost every~$x$, satisfies
+\begin{equation}
+\label{e.diss.stationary}
+\lim_{\nu\downarrow0}\nu\|\nabla u^\nu\|_2^2=\langle f,u\rangle-\lambda\|u\|_2^2=\lambda\int_{\Rd}\var^{\k}_x[\mathsf O_\lambda f]\,dx>0\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The resolvent is the Laplace transform of the semigroup, so Proposition~\ref{p.dissipation}(ii) gives the convergence of the dissipation. The Markov property, applied at the earlier of two times, identifies the limit with the variance, and the limit is positive by rigidity. We work on the intersection of~$\Omega_*$ with the event of Corollary~\ref{c.rigidity}.
+
+By the Cauchy--Schwarz inequality for the measure~$e^{-\lambda t}\,dt$, of mass~$\lambda^{-1}$, the occupation integral of~$|f|$ satisfies~$(\mathsf O_\lambda|f|)^2\leq\lambda^{-1}\mathsf O_\lambda(f^2)$. Tonelli's theorem and Lemma~\ref{l.diss.invariance}(i) give
+\begin{equation}
+\label{e.diss.second.moment}
+\int_{\Rd}\Elim^{\k,x}\bigl[(\mathsf O_\lambda|f|)^2\bigr]\,dx\leq\lambda^{-1}\int_0^\infty e^{-\lambda t}\int_{\Rd}P_t(f^2)\,dx\,dt=\lambda^{-2}\|f\|_2^2\,.
+\end{equation}
+So, for almost every~$x$, the integral which defines~$\mathsf O_\lambda f$ converges absolutely~$\Plim^{\k,x}$-almost surely, and it does not depend on the representative of~$f$. This is the first assertion. By Fubini's theorem,~$u=\int_0^\infty e^{-\lambda t}P_tf\,dt$ almost everywhere, so~$u$ is the resolvent of the generator of~$(P_t)$ on~$L^2(\Rd)$, applied to~$f$.
+
+By Lemma~\ref{l.diss.resolvent},~$u^\nu=\int_0^\infty e^{-\lambda t}P^\nu_tf\,dt$ and~$\nu\|\nabla u^\nu\|_2^2=\langle f,u^\nu\rangle-\lambda\|u^\nu\|_2^2$. By Proposition~\ref{p.dissipation}(ii) and dominated convergence in the time~$t$, since~$\|P^\nu_tf-P_tf\|_2\leq2\|f\|_2$, we have~$u^\nu\to u$ in~$L^2(\Rd)$ as~$\nu\downarrow0$. This gives the first equality in~\eqref{e.diss.stationary}.
+
+For the second equality, let first~$f\in C_c(\Rd)$, so that~$u$ is bounded and defined everywhere. By the Markov property at the time~$s$, the conditional mean of~$\int_s^\infty e^{-\lambda t}f(X_t)\,dt$, given the path up to the time~$s$, is~$e^{-\lambda s}u(X_s)$. We write~$(\mathsf O_\lambda f)^2$ as twice the integral over the pairs of times~$s<t$, and obtain
+\begin{equation*}
+\Elim^{\k,x}\bigl[(\mathsf O_\lambda f)^2\bigr]=2\,\Elim^{\k,x}\biggl[\int_0^\infty e^{-\lambda s}f(X_s)\int_s^\infty e^{-\lambda t}f(X_t)\,dt\,ds\biggr]=2\int_0^\infty e^{-2\lambda s}P_s(fu)(x)\,ds\,.
+\end{equation*}
+The function~$fu$ is bounded and has compact support, so Lemma~\ref{l.diss.invariance}(i), applied to its positive and negative parts, gives~$\int_{\Rd}P_s(fu)\,dx=\langle f,u\rangle$. Therefore
+\begin{equation}
+\label{e.diss.second.identity}
+\int_{\Rd}\Elim^{\k,x}\bigl[(\mathsf O_\lambda f)^2\bigr]\,dx=\lambda^{-1}\langle f,u\rangle\,.
+\end{equation}
+Both sides are continuous in~$f\in L^2(\Rd)$, the left side by~\eqref{e.diss.second.moment} and the Cauchy--Schwarz inequality. So~\eqref{e.diss.second.identity} holds for every real~$f\in L^2(\Rd)$. Subtracting~$\|u\|_2^2$ and multiplying by~$\lambda$ gives the second equality in~\eqref{e.diss.stationary}.
+
+Finally, suppose that the limit in~\eqref{e.diss.stationary} vanishes, and let~$M\in\N$. In~$\cu_M$, the functions~$u^\nu$ solve
+\begin{equation*}
+\nabla\cdot(\nu\Id+\ktilde)\nabla u^\nu=\lambda u^\nu-f\,,
+\end{equation*}
+and the right sides have norm at most~$2\|f\|_2$, by~\eqref{e.diss.resolvent.energy}. As~$\nu\downarrow0$, the solutions converge to~$u$ in~$L^2(\cu_M)$, and their dissipation in the cube tends to zero. These are the hypotheses of Corollary~\ref{c.rigidity}, so~$u$ is constant in the cube. The cube is arbitrary and~$u$ is square integrable, so~$u=0$. Since a resolvent is injective,~$f=0$, contrary to the assumption.
+\end{proof}
+
+\subsection{Two particles and dilated data}
+\label{ss.diss.particles}
+
+For real~$\theta_0,\theta_1\in L^2(\Rd)$, the autocorrelation~${C_{\theta_0}(y)=\int_{\Rd}\theta_0(x)\theta_0(x+y)\,dx}$ of Proposition~\ref{p.autocorrelation} is even and bounded by~$\|\theta_0\|_2^2$, and
+\begin{equation*}
+\sup_{y\in\Rd}\,\bigl|C_{\theta_0}(y)-C_{\theta_1}(y)\bigr|\leq\|\theta_0-\theta_1\|_2\bigl(\|\theta_0\|_2+\|\theta_1\|_2\bigr)\,.
+\end{equation*}
+
+\begin{proof}[Proof of Proposition~\ref{p.autocorrelation}]
+Fix~$\nu>0$. Both sides of~\eqref{e.autocorrelation} are continuous in~$\theta_0\in L^2(\Rd)$, the left side because~$P^\nu_T$ is a contraction and the right side by the bound on~$C_{\theta_0}-C_{\theta_1}$. So we may take~$\theta_0\in C_c(\Rd)$, for which~$P^\nu_T\theta_0(x)$ is defined at every point.
+
+Fix~$x\in\Rd$. By Lemma~\ref{l.stopped.identities}, the path from~$x$ in the stream of~$\bfj$ is~$x$ plus the path from the origin in the stream of the translated sample~$\tau_x\bfj$, so
+\begin{equation*}
+P^\nu_T\theta_0(x)=\Enu^{\k(\tau_x\bfj),0}_\nu\bigl[\theta_0(x+X_T)\bigr]\,.
+\end{equation*}
+By Lemma~\ref{l.shell.law},~$\tau_x$ preserves~$\P$, so the mean of the square of this quantity does not change if we replace~$\tau_x\bfj$ by~$\bfj$. The square of a mean under~$\Pnu^{\k,0}_\nu$ is the mean under the product of two copies of this law. Hence, with~$X,Y$ as in Proposition~\ref{p.autocorrelation},
+\begin{equation*}
+\E\Bigl[\bigl(P^\nu_T\theta_0(x)\bigr)^2\Bigr]=\E\Bigl[\bigl(\Enu^{\k,0}_\nu[\theta_0(x+X_T)]\bigr)^2\Bigr]=\E\bigl[\theta_0(x+X_T)\,\theta_0(x+Y_T)\bigr]\,.
+\end{equation*}
+
+It remains to integrate over~$x$. On the left, Tonelli's theorem gives~$\E[\|P^\nu_T\theta_0\|_2^2]$. On the right, for all~$y,z\in\Rd$ the function~$x\mapsto\theta_0(x+y)\theta_0(x+z)$ has absolute integral at most~$\|\theta_0\|_2^2$ and integral~$C_{\theta_0}(z-y)=C_{\theta_0}(y-z)$. So Fubini's theorem allows us to integrate over~$x$ first, with~$y=X_T$ and~$z=Y_T$, and this gives~\eqref{e.autocorrelation}.
+
+For the limiting laws we fix~$x$ again. Since~$\tau_x$ preserves~$\P$, almost surely both~$\bfj$ and~$\tau_x\bfj$ lie in~$\Omega_*$, and then Proposition~\ref{p.limit.covariance}(c) gives the same translation identity for the limiting laws. The rest of the argument is the same.
+\end{proof}
+
+The limiting loss of Theorem~\ref{t.dissipation}(i) is not bounded away from zero on the unit sphere of~$L^2(\Rd)$. By self-similarity, dilating a datum by the factor~$3^m$ has, on average over the streams, the same effect on its energy as shortening the time by the factor~$3^{(2-\gamma)m}$, and at short times the scalar loses little energy.
+
+\begin{proposition}[Dilated data]
+\label{r.diss.dilation}
+For a real, deterministic~$f\in L^2(\Rd)$ and~$m\in\N$, let~$f_m\coloneqq3^{-dm/2}f(3^{-m}\cdot)$, so that~$\|f_m\|_2=\|f\|_2$. For both signs of the stream, every~$t>0$ and every~$m\in\N$,
+\begin{equation}
+\label{e.diss.dilation}
+\E\Bigl[\bigl\|P_{3^{(2-\gamma)m}t}f_m\bigr\|_2^2\Bigr]=\E\Bigl[\|P_tf\|_2^2\Bigr]\,,
+\end{equation}
+and consequently~$\E[\|f_m\|_2^2-\|P_tf_m\|_2^2]\to0$ as~$m\to\infty$. If~$\|f\|_2=1$, there are deterministic integers~${m_n\uparrow\infty}$ such that, almost surely,~$\|P_t^{\pm\k}f_{m_n}\|_2\to1$ as~$n\to\infty$ for both signs and every~$t>0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{l.shell.law}, the change of sign preserves~$\P$, and~$\Omega_*$ is invariant under it. So the expectations are the same for both signs, and we consider the stream~$\k$.
+
+Let~$X,Y$ be independent given~$\bfj$, each with law~$\Plim^{\k,0}$. By Proposition~\ref{p.limit.covariance}(a) and~(b) at the origin, the dilated paths~$\Theta_mX$ and~$\Theta_mY$ of Section~\ref{ss.exits.laws} are independent given~$\bfj$, and each has the law~$\Plim^{\k(T_m\bfj),0}$ of the limit process in the stream of the dilated sample. By Lemma~\ref{l.shell.law}, the dilation~$T_m$ preserves~$\P$. Since~$(\Theta_mX)_t=3^{-m}X_{3^{(2-\gamma)m}t}$ and~$C_{f_m}(y)=C_f(3^{-m}y)$, Proposition~\ref{p.autocorrelation}, applied to~$f_m$ and to~$f$, gives
+\begin{equation*}
+\E\Bigl[\bigl\|P_{3^{(2-\gamma)m}t}f_m\bigr\|_2^2\Bigr]=\E\Bigl[C_f\bigl((\Theta_mX)_t-(\Theta_mY)_t\bigr)\Bigr]=\E\Bigl[C_f(X_t-Y_t)\Bigr]=\E\Bigl[\|P_tf\|_2^2\Bigr]\,.
+\end{equation*}
+
+By~\eqref{e.diss.dilation} at the time~$3^{-(2-\gamma)m}t$, the mean loss of~$f_m$ at the time~$t$ is the mean loss of~$f$ at the time~$3^{-(2-\gamma)m}t$. On~$\Omega_*$, the loss~$\|f\|_2^2-\|P_sf\|_2^2$ is at most~$\|f\|_2^2$ and tends to zero as~$s\downarrow0$, by Lemma~\ref{l.diss.invariance}(ii). So the mean loss tends to zero as~$m\to\infty$, by dominated convergence.
+
+Let now~$\|f\|_2=1$. On~$\Omega_*$, the loss~$1-\|P^{\pm\k}_tg\|_2^2$ of a unit datum~$g$ does not decrease in~$t$, because~$(P^{\pm\k}_t)$ is a contraction semigroup. So it suffices to consider the losses at the integer times. By the first part at the times~$t=n$, there are integers~$m_1<m_2<\cdots$ such that, for every~$n\in\N$, the mean losses~$\E[1-\|P^{\pm\k}_nf_{m_n}\|_2^2]$ of the two signs add up to at most~$2^{-n}$. The sum of these losses over~$n$ and both signs has finite mean, so it is finite almost surely, and the losses tend to zero. Hence, almost surely, for both signs and every~$t>0$,
+\begin{equation*}
+0\leq1-\|P_t^{\pm\k}f_{m_n}\|_2^2\leq1-\|P_n^{\pm\k}f_{m_n}\|_2^2\longrightarrow0\qquad(n\geq t,\ n\to\infty)\,.\qedhere
+\end{equation*}
+\end{proof}

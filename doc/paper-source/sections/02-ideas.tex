@@ -1,0 +1,501 @@
+\begingroup\emergencystretch=1.5em
+\section{Ideas of the proof}
+\label{s.ideas}
+
+\subsection{The mechanism}
+\label{ss.ideas.mechanism}
+
+The explicit diffusivity~$\nueff(r)=(\nu^2+\nueffzero(r)^2)^{\nf12}$ adds the molecular diffusivity and that of the shells in quadrature, so its logarithmic derivative in~$\nu$ is~$(\nu/\nueff(r))^2$, which decays along the scales. That of~$\shom_m(\nu)$ is at most a power of~$\nu/\shom_m(\nu)$, for the following reason.
+
+Add to the medium~$s\Id$, $s>0$, a small stationary field~$\mathbf b$ of antisymmetric matrices with mean zero. To first order in~$\mathbf b$, the solution with the unit slope~$e$ has the gradient~$e+\nabla\varphi$ with~$\nabla\varphi=-s^{-1}\RSZ(\mathbf be)$, where~$\RSZ\coloneqq\nabla\Delta^{-1}\nabla\cdot$ is the projection onto gradients of~\eqref{e.nondeg}. By antisymmetry the flux, paired with the gradient, is~$s|e+\nabla\varphi|^2$, so to second order the effective diffusivity is
+\begin{equation*}
+F(s)=s\bigl(1+\E\bigl[|\nabla\varphi|^2\bigr]\bigr)=s+\frac As\,,\qquad A\coloneqq\E\bigl[|\RSZ(\mathbf be)|^2\bigr]\,.
+\end{equation*}
+The enhancement~$A/s$ is inversely proportional to the diffusivity of the medium, because a faster diffusion leaves the particle less time to follow the velocity~$\nabla\cdot\mathbf b$. Hence~$F'(s)=1-A/s^2\leq1$, with strict inequality when~$A>0$. This derivative is also a pairing: for the transposed coefficient~$s\Id-\mathbf b$, that of the reversed velocity, the first-order correction is~$-\nabla\varphi$, and
+\begin{equation*}
+\E\bigl[(e+\nabla\varphi)\cdot(e-\nabla\varphi)\bigr]=1-\E\bigl[|\nabla\varphi|^2\bigr]=F'(s)\,.
+\end{equation*}
+
+Now let~$\mathbf b=\k_{m+h}-\k_m$ be the sum of the~$h$ shells above the scale~$3^m$, for which~$A$ is the sum of~$\cstar(\log3)\,3^{2\gamma k}$ over~$m<k\leq m+h$, by~\ref{a.j.zero} and~\eqref{e.nondeg}. If the shells up to~$m$ acted as the constant medium~$\shom_m(\nu)\Id$, we would have~$\shom_{m+h}(\nu)=F(\shom_m(\nu))$, and by the chain rule the logarithmic derivative in~$\nu$ at the scale~$m+h$ would be that at the scale~$m$ times~$sF'(s)/F(s)=(s^2-A)/(s^2+A)$, with~$s=\shom_m(\nu)$.
+
+When the shells dominate the molecular diffusivity,~$s^2$ is close to~$\cstar\gamma^{-1}3^{2\gamma m}$, so each shell contributes about~$\gamma\log3$ to~$A/s^2$: it multiplies the diffusivity by about~$3^{\gamma}$ and the logarithmic derivative by about~$3^{-2\gamma}$. This is the exponent two of the explicit diffusivity. Figure~\ref{f.diffusivity} shows the solutions of this recursion for three viscosities.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.05cm,y=0.5cm,>=stealth,font=\small]
+\colorlet{figblue}{blue!55!black}
+\colorlet{figred}{red!60!black}
+\def\figgam{0.03125}
+\pgfmathsetmacro\figa{ln(exp(\figgam*1.098612)-1)/1.098612-2*\figgam}
+\def\figcurve#1{%
+\xdef\figL{#1}\xdef\figpath{(-140,#1)}%
+\foreach \m in {-139,...,90}{%
+\pgfmathsetmacro\figLnew{\figL+ln(1+exp((\figa+2*\figgam*\m-2*\figL)*1.098612))/1.098612}%
+\xdef\figL{\figLnew}\xdef\figpath{\figpath--(\m,\figLnew)}}}
+\draw[->] (-140,-3.3)--(98,-3.3) node[below] {$m$};
+\draw[->] (-140,-3.3)--(-140,3.1) node[right] {$\log_3 s_m$};
+\draw[gray,thin] (-105.6,-3.3)--(90,2.8125);
+\node[anchor=south east,inner sep=2pt] at (60,1.95) {slope~$\gamma$};
+\foreach \m/\y/\i in {-35/-1.070/1,3/0.118/2,42/1.336/3}{%
+\draw[densely dotted] (\m,-3.3)--(\m,\y);
+\draw (\m,-3.3)--(\m,-3.44) node[below] {$\mact(\nu_\i)$};}
+\figcurve{-2.4}\draw[thick] \figpath;
+\figcurve{-1.2}\draw[thick,figblue,dashed] \figpath;
+\figcurve{0}\draw[thick,figred,dash dot] \figpath;
+\foreach \y/\i in {-2.4/1,-1.2/2,0/3}{%
+\draw (-140,\y)--(-141.6,\y) node[left] {$\log_3\nu_\i$};}
+\end{tikzpicture}
+\caption{The recursion~$s_m=s_{m-1}+A_m/s_{m-1}$ of Section~\ref{ss.ideas.mechanism}, one shell at a time from~$s=\nu$ at a small scale, for three viscosities and~$\gamma=1/32$; the curves are not computed from the true medium. Each starts nearly flat at its viscosity and, above the scale~$\mact(\nu)$ of Section~\ref{ss.ideas.toy}, approaches the line of slope~$\gamma$, which is the self-similar solution.}
+\label{f.diffusivity}
+\end{figure}
+
+The shells up to~$m$ do not act as a constant medium: the estimates of~\cite{ABK} bound the relative error of this replacement only by~$\gamma^{\nf12}$ times a power of~$|\log\gamma|$ (Proposition~\ref{p.abk.homogenization}), which is more than the whole gain, of order~$\gamma^{\nf12}$, of a block of~$\gamma^{-\nf12}$ shells. So we do not replace the medium. We expand the true gradients at the scale~$m+h$ around those at the scale~$m$, and the independence of the new shells from the old ones makes the expansion rigorous (Section~\ref{ss.ideas.toy}).
+
+\subsection{Two inputs from~\texorpdfstring{\cite{ABK}}{[ABK]}}
+\label{ss.ideas.abk}
+
+For a cube~$Q$ we write~$(v)_Q\coloneqq\fint_Qv\,dx$ for the mean and $\|v\|_{\L^2(Q)}\coloneqq(\fint_Q|v|^2\,dx)^{\nf12}$ for the normalized norm, and~$\|\cdot\|_2$ for the unnormalized~$L^2$ norm. The first input is~\cite[Theorem~B]{ABK} with zero boundary data (Section~\partnumber{ss.model.abk}{3.4}): on~$\cu_m$, the full operator is close to~$\shom_m(\nu)\Delta$ in the Dirichlet problem.
+
+\begin{proposition}[Homogenization at every scale]
+\label{p.abk.homogenization}
+There exists~$C(d,\cstar)<\infty$ such that, for every~$m\in\Z$ and $\nu>0$,
+\begin{equation}
+\label{e.shom.formula}
+\shom_m(\nu)=3^{\gamma m}\shom_0(3^{-\gamma m}\nu)
+\qand
+\bigl|\shom_m(\nu)-\nueff(3^m)\bigr|\leq C\gamma^{\nf12}|\log\gamma|\,\shom_m(\nu)\,,
+\end{equation}
+and there is a random variable~$\EthmB_m(\nu)\geq0$ which satisfies, for every~$1\leq p\leq C^{-1}\gamma^{-1}|\log\gamma|^{-1}$,
+\begin{equation}
+\label{e.thmB.error}
+\E\bigl[\EthmB_m(\nu)^p\bigr]^{\nf1p}\leq C\bigl(p^{\nf12}+|\log\gamma|^{\nf12}\bigr)\gamma^{\nf12}|\log\gamma|^3
+\end{equation}
+and, almost surely, the following bound holds for every $\g\in C^{0,\nf12}(\cu_m;\Rd)$. Let $u,\bar u\in H^1_0(\cu_m)$ solve $-\nabla\cdot(\nu\Id+\ktilde)\nabla u=\nabla\cdot\g$ and $-\shom_m(\nu)\Delta\bar u=\nabla\cdot\g$ in~$\cu_m$. Then
+\begin{equation}
+\label{e.thmB.Linfty}
+3^{-m}\|u-\bar u\|_{L^\infty(\cu_m)}\leq\EthmB_m(\nu)\,\shom_m(\nu)^{-1}3^{\frac m2}[\g]_{C^{0,\nf12}(\cu_m)}\,.
+\end{equation}
+\end{proposition}
+
+The second input is the regularity estimate of~\cite[Theorem~C]{ABK}, in a form which follows from its proof: solutions in a cube are H\"older continuous, up to the boundary if they vanish there, and their energy does not concentrate on small cubes, with constants governed by a random integer~$X_m$, the \emph{minimal scale separation}, which has an exponential tail. For~$y\in\Rd$ and $m\in\Z$ let~$Q\coloneqq y+\cu_m$ and $Q'\coloneqq y+\cu_{m-1}$, and write~$\k_\infty\coloneqq\ktilde$. For either sign, $L\in\{m,m+1,\ldots,\infty\}$ and $\g\in C^{0,\nf12}(Q;\Rd)$, the local equation is~$-\nabla\cdot(\nu\Id\pm\k_L)\nabla u=\nabla\cdot\g$ in~$Q$. The estimates of~\cite{ABK} are for a finite cutoff and smooth boundary values; Appendix~\partnumber{s.holder}{B} removes both restrictions (Proposition~\partnumber{p.regularity.cutoff}{3.11}).
+
+\begin{proposition}[Regularity]
+\label{p.abk.regularity}
+There exists~$C_{\mathrm{reg}}(d,\cstar)<\infty$ such that, for every~$y\in\Rd$, ${m\in\Z}$, $\nu>0$ and $0<\alpha\leq1-C_{\mathrm{reg}}\gamma^{\nf12}$, there is an~$\N$-valued random variable~$X_m=X_m(y,\alpha;\nu)$ satisfying, for~$k\in\N$,
+\begin{equation*}
+\P[X_m\geq k]\leq C_{\mathrm{reg}}\exp\bigl(-(1-\alpha)^2(k-C_{\mathrm{reg}})/(C_{\mathrm{reg}}\gamma)\bigr)\,.
+\end{equation*}
+Almost surely, for either sign and all such~$L,\g$, every local solution~$u\in H^1(Q)$ satisfies, with~$V=Q'$ and also~$V=\overline Q$ if~$u\in H^1_0(Q)$,
+\begin{equation}
+\label{e.thmC.holder}
+3^{\alpha m}[u]_{C^{0,\alpha}(V)}\leq C_{\mathrm{reg}}3^{(1-\alpha)X_m/2}\Bigl(\|u-(u)_Q\|_{\L^2(Q)}+\shom_m(\nu)^{-1}3^{\frac{3m}2}[\g]_{C^{0,\nf12}(Q)}\Bigr)
+\end{equation}
+and, for every~$x\in V\cap Q$ and integer~$n\leq m-X_m$,
+\begin{equation}
+\label{e.thmC.energy}
+\nu^{\nf12}\|\nabla u\|_{\L^2((x+\cu_n)\cap Q)}\leq C_{\mathrm{reg}}3^{(1-\alpha)(m-n)}\Bigl(\nu^{\nf12}\|\nabla u\|_{\L^2(Q)}+\shom_m(\nu)^{-\nf12}3^{\frac m2}[\g]_{C^{0,\nf12}(Q)}\Bigr)\,.
+\end{equation}
+\end{proposition}
+
+\subsection{Two quantities and one contraction}
+\label{ss.ideas.toy}
+
+Fix~$m\in\Z$, $\nu>0$ and a unit vector~$e$, and let~$\a_m\coloneqq\nu\Id+\k_m$. Its transpose~$\a_m^t=\nu\Id-\k_m$ is the coefficient for the reversed stream. For~$\a\in\{\a_m,\a_m^t\}$, the \emph{stationary gradient}~$\nabla u_e(\cdot;\a)$ is the gradient of the solution of~$-\nabla\cdot\a\nabla u_e=0$ in~$\Rd$ for which~$\nabla u_e-e$ is a function of the shells which commutes with translations, and has mean zero and finite second moment.
+
+For~$M\in\N$ and~$\lambda>0$, the \emph{killed resolvent}~$R^{\k,M}_{\nu,\lambda}$ maps~$f\in L^2(\cu_M)$ to the solution~$u\in H^1_0(\cu_M)$ of~$\lambda u-\nabla\cdot(\nu\Id+\ktilde)\nabla u=f$. It is the resolvent of the diffusion killed at its exit time~$\tau_M$ from~$\cu_M$, and its adjoint in~$L^2(\cu_M)$ is~$R^{-\k,M}_{\nu,\lambda}$, the killed resolvent for the reversed stream.
+
+\begin{proposition}[Derivatives in the viscosity]
+\label{p.viscosity.derivative}
+For every~$m\in\Z$ and unit vector~$e$, the function~${\nu\mapsto\shom_m(\nu)}$ is continuously differentiable on~$(0,\infty)$, and
+\begin{equation}
+\label{e.shom.derivative}
+\begin{aligned}
+\partial_\nu\shom_m(\nu)&=\E\bigl[\nabla u_e(\cdot;\a_m)\cdot\nabla u_e(\cdot;\a_m^t)\bigr]\,,\\
+\nu\,\E\bigl[|\nabla u_e(\cdot;\a_m)|^2\bigr]&=\shom_m(\nu)=\nu\,\E\bigl[|\nabla u_e(\cdot;\a_m^t)|^2\bigr]\,.
+\end{aligned}
+\end{equation}
+Almost surely, for every~$M\in\N$, $\lambda>0$ and $f,g\in L^2(\cu_M)$, the function~$\nu\mapsto\langle g,R^{\k,M}_{\nu,\lambda}f\rangle$ is continuously differentiable on~$(0,\infty)$, and
+\begin{equation}
+\label{e.resolvent.derivative}
+\partial_\nu\langle g,R^{\k,M}_{\nu,\lambda}f\rangle=-\int_{\cu_M}\nabla R^{-\k,M}_{\nu,\lambda}g\cdot\nabla R^{\k,M}_{\nu,\lambda}f\,dx
+\qand
+\nu\|\nabla R^{\k,M}_{\nu,\lambda}f\|_2^2\leq\frac{\|f\|_2^2}{4\lambda}\,.
+\end{equation}
+\end{proposition}
+
+Both derivatives (Sections~\partnumber{ss.model.resolvents}{3.3} and~\partnumber{ss.fc.gradients}{4.1}) come from testing the difference of the equations at two viscosities against the solution for the reversed stream, for which the skew terms cancel.
+
+For fixed~$m$ and~$0<\nu\leq1$, the energy bounds in~\eqref{e.shom.derivative} and~\eqref{e.resolvent.derivative} bound the derivatives only by a constant times~$1/\nu$, which is not integrable at zero. We therefore follow two quantities across the scales. The first is the \emph{sensitivity}
+\begin{equation*}
+\vartheta_m(\nu)\coloneqq\frac{\nu\,|\partial_\nu\shom_m(\nu)|}{\shom_m(\nu)}\,,
+\end{equation*}
+the absolute value of the logarithmic derivative. By~\eqref{e.shom.derivative} and the Cauchy--Schwarz inequality,~$\vartheta_m(\nu)\leq1$: it is the modulus of the correlation of the two stationary gradients.
+
+The sensitivity alone does not close a recurrence. When a block of shells is added, the errors are means of pairings~$\nu\nabla u\cdot\nabla v$ of solutions which are not stationary: they solve the equations of~$\a_m$ and of~$\a_m^t$ with right-hand sides at the scale~$3^m$, and the Cauchy--Schwarz inequality bounds such a pairing by a quantity which does not decrease along the scales. The second quantity, the \emph{local pairing}, is the largest such pairing among normalized solutions. Let~$\beta\coloneqq C_{\mathrm{reg}}\gamma^{\nf12}$. We measure a function~$u$ and a field~$\mathbf F$ on a domain~$U$ by
+\begin{equation*}
+\Nhol_m(u,\mathbf F;U)\coloneqq 3^{-\beta m}[u]_{C^{0,1-\beta}(U)}+\shom_m(\nu)^{-1}3^{(1-\beta)m}[\mathbf F]_{C^{0,1-\beta}(U)}\,.
+\end{equation*}
+Consider the pairs~$(u,\mathbf F)$ and $(v,\mathbf G)$, with~$u$ and~$v$ in~$H^1(\cu_{m+1})\cap C^{0,1-\beta}(\overline{\cu}_{m+1})$ and with~$\mathbf F$ and~$\mathbf G$ in~$C^{0,1-\beta}(\overline{\cu}_{m+1};\Rd)$, which solve
+\begin{equation*}
+-\nabla\cdot\a_m\nabla u=\nabla\cdot\mathbf F\qand-\nabla\cdot\a_m^t\nabla v=\nabla\cdot\mathbf G\quad\text{in~$\cu_{m+1}$}
+\end{equation*}
+and are normalized by~$\Nhol_m(u,\mathbf F;\cu_{m+1})\leq1$ and $\Nhol_m(v,\mathbf G;\cu_{m+1})\leq1$. Taking the supremum over these pairs and over~$\phi\in C_c^1(\cu_m)$ with~$\|\phi\|_{L^\infty}+3^m\|\nabla\phi\|_{L^\infty}\leq1$, we let
+\begin{equation}
+\label{e.ideas.local.pairing}
+\varrho_m(\nu)\coloneqq\E\biggl[\,\sup\,\biggl|\frac{\nu}{\shom_m(\nu)}\fint_{\cu_m}\phi\,\nabla u\cdot\nabla v\,dx\biggr|^4\biggr]^{\nf14}\,.
+\end{equation}
+
+The drift dominates the molecular diffusivity at the scales~$m\geq\mact(\nu)$, where~$\mact(\nu)$ is the least integer~$m$ with~$\nueffzero(3^m)\geq4\nu$. Above this scale, each block of shells contracts a weighted sum of the two quantities.
+
+\begin{proposition}[Coupled contraction]
+\label{p.contraction}
+There exist a constant~$c_{\mathrm b}(d,\cstar)\in(0,1]$, an integer ${h\in[c_{\mathrm b}\gamma^{-\nf12},\gamma^{-\nf12}]}$ and a weight~$\omega\in[c_{\mathrm b}\gamma^{\nf12},\gamma^{\nf12}]$, both depending only on~$(d,\cstar,\gamma)$, such that, for every~$\nu>0$ and every integer~${m\geq\mact(\nu)}$,
+\begin{equation}
+\label{e.contraction}
+\vartheta_{m+h}(\nu)+\omega\varrho_{m+h}(\nu)\leq\bigl(1-c_{\mathrm b}\gamma^{\nf12}\bigr)\bigl(\vartheta_m(\nu)+\omega\varrho_m(\nu)\bigr)\,.
+\end{equation}
+\end{proposition}
+
+The proof, in Section~\partnumber{s.contraction}{5}, has two parts. The first follows the diffusivity and its derivative across a block of~$h\leq\gamma^{-\nf12}$ shells: with~$A$ as in Section~\ref{ss.ideas.mechanism} and~$\mu\coloneqq A/\shom_m(\nu)^2$, which is of order~$\gamma h$ if~$m\geq\mact(\nu)$,
+\begin{equation*}
+\bigl|\shom_{m+h}-(1+\mu)\shom_m\bigr|\leq C\gamma h^{\nf12}\,\shom_m
+\qand
+\bigl|\nu\,\partial_\nu\shom_{m+h}-(1-\mu)\,\nu\,\partial_\nu\shom_m\bigr|\leq C\gamma h^{\nf12}\,\shom_m\,\varrho_m
+\end{equation*}
+(Proposition~\partnumber{p.adding.shells}{5.1}). These are the relations~$\shom_{m+h}=F(\shom_m)$ and~$\partial_\nu\shom_{m+h}=F'(\shom_m)\,\partial_\nu\shom_m$ of the constant medium, with errors smaller than~$\mu$ by the factor~$h^{-\nf12}$.
+
+To prove them, we expand the stationary potentials at the scale~$m+h$ around those at the scale~$m$. Let~$u_p$ be the stationary potential of~$\a_m$ with the slope~$p\in\Rd$, which is linear in~$p$, and let~$\mathbf q\coloneqq-\shom_m^{-1}\RSZ(\mathbf be)$ be the gradient part of the new shells~$\mathbf b=\k_{m+h}-\k_m$, divided by the diffusivity; for the reversed stream it changes sign. In a cube of scale~$m$ about the origin we write
+\begin{equation*}
+u_e(\cdot;\a_{m+h})=u_e+u_{\mathbf q(0)}+r\,,
+\end{equation*}
+which defines the remainder~$r$. The slope~$\mathbf q(0)$ is independent of the shells up to~$m$, with mean zero and mean square~$\mu$, so the middle term is of size~$(\gamma h)^{\nf12}$. The remainder~$r$ is of size~$\gamma^{\nf12}$, in the norms of Section~\partnumber{ss.fc.toolkit}{4.5}. This is the relative size of the variation of the new shells across the cube, and of the homogenization error of the old shells at their own scale; the terms of second order in the new shells are of size~$\gamma h$, which is no larger, since~$h\leq\gamma^{-\nf12}$.
+
+The terms of second order are as large as~$\mu$, and we treat them by the conditional expectation given the shells up to~$m$. It removes the middle term, because the slope has mean zero, and it turns the second-order term of the flux, the product of the new shells with~$\mathbf q$, into its mean: a constant vector, which has no gradient part. Each term which is left is a product of two factors: one of size at most~$(\gamma h)^{\nf12}$, the new shells or the difference of the potentials, and one of size~$\gamma^{\nf12}$, the remainder, the variation of the new shells across the cube or the homogenization error. So the conditional expectation of the difference is a solution at the scale~$m$ of size~$\gamma h^{\nf12}$. The terms of the two relations which are linear in the difference contain only this conditional expectation, since the gradients at the scale~$m$ are functions of the shells up to~$m$, and the quadratic terms give~$\mu\shom_m$ and~$-\mu\,\partial_\nu\shom_m$. In the second relation the linear terms pair a stationary gradient at the scale~$m$ with this solution for the reversed stream. The Cauchy--Schwarz inequality would bound them by~$\gamma h^{\nf12}\shom_m$, which does not decrease with the sensitivity; the local pairing gives the factor~$\varrho_m$.
+
+The second part bounds the local pairing above the block. On each cube of scale~$m$, a pair at the scale~$m+h$ is a pair at the scale~$m$ whose right-hand side contains the new shells; this alone bounds~$\varrho_{m+h}$ by a constant times~$\varrho_m$. To gain, we collect the small cubes in groups. On a group the pair is close to a pair of solutions with affine data, with the same slopes in every cube; the mean of the pairing of such solutions is given by the sensitivity up to an error of order~$\gamma^{\nf12}\varrho_m$, and its fluctuations average out, because distant cubes are independent (Proposition~\partnumber{p.local.block}{5.3}). For~$h=\lfloor\gamma^{-\nf12}\rfloor$ and~$m\geq\mact(\nu)$, the two parts give
+\begin{equation*}
+\vartheta_{m+h}\leq\bigl(1-c\gamma^{\nf12}\bigr)\vartheta_m+C\gamma^{\nf34}\varrho_m
+\qand
+\varrho_{m+h}\leq C\vartheta_m+\tfrac14\varrho_m\,,
+\end{equation*}
+and since~$\gamma^{\nf34}$ is small compared with~$\gamma^{\nf12}$, a weight~$\omega$ of order~$\gamma^{\nf12}$ combines them into~\eqref{e.contraction}.
+
+\begin{proposition}[Vanishing-viscosity rates]
+\label{p.rate}
+There exist constants~$\kappa_1(d,\cstar)\in(0,1)$ and $C(d,\cstar)<\infty$ such that, for every~$m\in\Z$ and $\nu>0$,
+\begin{equation}
+\label{e.rate.sensitivity}
+\vartheta_m(\nu)+\gamma^{\nf12}\varrho_m(\nu)\leq C\biggl(\frac{\nu}{\shom_m(\nu)}\biggr)^{\kappa_1}\,.
+\end{equation}
+For every~$M\in\N$ and $\lambda>0$ there exists~$C'(d,\cstar,\gamma,M,\lambda)<\infty$ such that, for every~$0<\nu\leq1$,
+\begin{equation}
+\label{e.rate.pairing}
+\E\biggl[\,\sup_{\|f\|_{L^\infty},\|g\|_{L^\infty}\leq1}\biggl|\nu\int_{\cu_M}\nabla R^{-\k,M}_{\nu,\lambda}g\cdot\nabla R^{\k,M}_{\nu,\lambda}f\,dx\biggr|\,\biggr]\leq C'\nu^{\kappa_1}
+\end{equation}
+and
+\begin{equation}
+\label{e.rate.resolvent}
+\E\biggl[\,\sup_{0<\mu,\mu'\leq\nu}\bigl\|R^{\k,M}_{\mu,\lambda}-R^{\k,M}_{\mu',\lambda}\bigr\|_{L^\infty(\cu_M)\to L^1(\cu_M)}\biggr]\leq C'\nu^{\kappa_1}\,.
+\end{equation}
+\end{proposition}
+
+The power of~$\nu$ comes from counting blocks. Let~$\mathsf V_m(\nu)\coloneqq\vartheta_m(\nu)+\omega\varrho_m(\nu)$. At every scale~$\mathsf V$ is at most a constant, since~$\vartheta\leq1$ and an energy estimate bounds~$\varrho$. Each complete block between the scales~$\mact(\nu)$ and~$m$ multiplies~$\mathsf V$ by at most~$1-c_{\mathrm b}\gamma^{\nf12}$ and contains~${h\asymp\gamma^{-\nf12}}$ shells, a gain of~$e^{-c\gamma}$ per shell, while by~\eqref{e.shom.formula} the ratio~$\shom_m(\nu)/\nu$ is comparable to~$3^{\gamma(m-\mact(\nu))_+}$, which grows by~$3^\gamma$ per shell. The ratio of the two logarithmic rates does not depend on~$\gamma$:
+\begin{equation*}
+\mathsf V_m(\nu)\leq C\bigl(1-c_{\mathrm b}\gamma^{\nf12}\bigr)^{\lfloor(m-\mact(\nu))_+/h\rfloor}\leq Ce^{-c\gamma(m-\mact(\nu))_+}\leq C\bigl(\nu/\shom_m(\nu)\bigr)^{\kappa_1}\,.
+\end{equation*}
+This is~\eqref{e.rate.sensitivity}, and it makes~$\partial_\nu\shom_m(\nu)$ integrable at~$\nu=0$.
+
+For the resolvent, in Section~\partnumber{s.rate}{6}, we divide~$\cu_M$ into cubes whose size is proportional to their distance to the boundary. On such a cube the constant part of the larger shells drops out of the equation and their oscillation enters the right-hand side, so the two resolvents form a pair at the scale of the cube, and~\eqref{e.rate.sensitivity} bounds their pairing by a power of~$\nu$. The H\"older bound~\eqref{e.thmC.holder} up to the boundary bounds the norms of the pair on a cube of size~$r$ by~$r^{-\beta}$, and the cubes of size~$r$ fill a layer of relative volume~$r$, so the sum over the sizes converges. Integrating~\eqref{e.resolvent.derivative} in~$\nu$ gives~\eqref{e.rate.resolvent}.
+
+\subsection{The limit process}
+\label{ss.ideas.limit}
+
+The rate~\eqref{e.rate.resolvent} compares the killed resolvents at two viscosities only in expectation and against bounded test functions. To select a path law we need them to converge uniformly on closed cubes, for almost every stream and along all viscosities at once, and we need the path laws to be tight.
+
+Convergence on closed cubes comes first. The rate~\eqref{e.rate.resolvent} bounds the local means of the difference of two killed resolvents, and the H\"older bound~\eqref{e.thmC.holder} bounds the distance of a killed resolvent from its local means, but with a random constant whose moments are bounded only at each fixed viscosity. As an operator on~$L^2$, the killed resolvent is Lipschitz in~$\log\nu$, by~\eqref{e.resolvent.derivative}, so the average of the H\"older constants over a short interval of~$\log\nu$ serves at every viscosity of the interval. This gives a rate in the operator norm of~$L^\infty$, in expectation and summable over the dyadic intervals of viscosities; duality and interpolation give it in the operator norm of~$L^2$ (Proposition~\partnumber{p.closed.cube}{7.3}).
+
+For tightness we use the exit estimate of~\cite[Section~5]{ABK} (Proposition~\partnumber{p.abk.transfer}{7.10}, Lemma~\partnumber{l.abk.threshold}{7.11}). Let~$\tau(Q)$ be the exit time of the path from a cube~$Q$, and let~$b$ be the smaller of~$3^{2m}/(\nu t)$ and a multiple of~$(3^m/\Rzero(t))^q$, with~$q$ as in Theorem~\ref{t.tails}. For both signs,
+\begin{equation}
+\label{e.visc.exit.threshold}
+\sup_{x\in z+\cu_{m-1}}\Pnu_\nu^{\pm\k,x}\bigl[\tau(z+\cu_m)\leq t\bigr]\leq e^{-cb}\,,
+\end{equation}
+provided that~$b$ exceeds a random threshold, whose tail is exponential uniformly in~$\nu$,~$m$ and~$z$.
+
+\begin{proposition}[Tightness]
+\label{p.tightness}
+Almost surely, for every compact~$K\subset\Rd$, the laws~$\{\Pnu_\nu^{\pm\k,x}:0<\nu\le1,\ x\in K\}$ are tight in~$\PathSpace$.
+\end{proposition}
+
+The event on which the exit estimate holds depends on the viscosity, so it cannot be used at all small viscosities at once. Here and below we argue as follows. If a bound holds with probability at least~$1-\delta$ at each viscosity of a sequence which tends to zero, then with probability at least~$1-\delta$ it holds at infinitely many of them, by Fatou's lemma, and hence for the limit of the bounded quantity, if this converges. For the exits the quantity is the Laplace transform of the exit time from a cube, which is one minus a multiple of the killed resolvent of the function one, and so converges uniformly as~$\nu\downarrow0$. The proof of the exit estimate bounds this transform, for the exit from~$z+\cu_m$ at the diffusive rate of a smaller scale~$3^n$, by~$\exp(-2c3^{m-n})$, with probability at least~$1-\exp(-c3^{m-n})$ at each of the viscosities~$2^{-i}3^{\gamma n}$. The bound therefore holds in the limit and, by the uniform convergence and with~$c$ in place of~$2c$, at every small enough viscosity (Lemma~\partnumber{l.vanishing.exit}{7.12}).
+
+In Sections~\partnumber{ss.exits.abk}{7.4} and~\partnumber{ss.exits.tight}{7.5} we apply this on one grid of cubes of the side lengths~$3^N$ and~$3^{-N}$, for all but finitely many~$N$: at small viscosities the small cubes bound the modulus of continuity of the paths, and the large ones keep them in a bounded set. Continuity of the viscous laws in~$\nu$ and the starting point covers the viscosities away from zero.
+
+Convergence of the killed resolvents and tightness determine the limit of the path laws. We say that \emph{the killed resolvents converge on cubes} if, for every~$M\in\N$, $\lambda>0$ and ${f\in C_0(\cu_M)}$, the functions~$R^{\k,M}_{\nu,\lambda}f$ converge uniformly on~$\overline{\cu}_M$ as~$\nu\downarrow0$; we then write~$R^{\k,M}_{0,\lambda}f$ for the limit. We say that \emph{the viscous laws are tight from compact sets} if the family~$\{\Pnu^{\k,x}_\nu:0<\nu\leq1,\ x\in K\}$ is tight in~$\PathSpace$ for every compact~$K\subset\Rd$. The triadic dilations act on the shells by~$(T_m\bfj)_n=3^{-\gamma m}\bfj_{n+m}(3^m\cdot)$.
+
+\begin{proposition}[Selection]
+\label{p.selection}
+Suppose~$\bfj\in\Omegareg$, the killed resolvents converge on cubes, and the viscous laws are tight from compact sets. Then, whenever~$x_n\to x$ and~$0<\nu_n\to0$, $\Pnu_{\nu_n}^{\k,x_n}$ converges to a law~$\Plim^{\k,x}$ depending only on~$x$. There exists an event~$\Omega_*\in\mathcal F$ of probability one, invariant under sign and every triadic dilation and contained in~$\Omegareg$, on which, for both signs:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the killed resolvents converge on cubes and the viscous laws are tight from compact sets;
+\item $\Plim^{\k,x}[X_0=x]=1$, the laws are continuous in~$x$, satisfy~\eqref{e.main.uniform.LP} for every compact~$K$, and form a~$C_0$-Feller strong Markov family;
+\item \eqref{e.intro.duality.lebesgue} holds for all~$t\geq0$.
+\end{enumerate}
+On~$\Omega_*\times\Rd$, $(\bfj,x)\mapsto\Plim^{\k(\bfj),x}$ is~$\mathcal F\otimes\mathcal B(\Rd)$-measurable.
+\end{proposition}
+
+\begin{proposition}[Stopped martingale tests]
+\label{p.stopped.tests}
+Almost surely, for every~$x\in\Rd$, the law~$\Plim^{\k,x}$ is the only law~$\mathbf Q$ on~$\PathSpace$ with~$\mathbf Q[X_0=x]=1$ under which, for every~$M\in\N$ with~$x\in\cu_M$, every~$\lambda>0$ and $f\in C_c^\infty(\cu_M)$, the process~\eqref{e.intro.stopped.test} with~$u=R^{\k,M}_{0,\lambda}f$ is a martingale in the coordinate filtration.
+\end{proposition}
+
+One argument, in Sections~\partnumber{ss.exits.selection}{7.2} and~\partnumber{ss.limit.selection}{8.1}, proves both propositions: the limit is identified by martingales. Under a viscous law, the process~\eqref{e.intro.stopped.test} with~$u=R^{\k,M}_{\nu,\lambda}f$ is a martingale. Under a limit point of the laws~$\Pnu^{\k,x_n}_{\nu_n}$ we stop it at the exit from a smaller concentric cube. This exit time is not continuous on the path space, since a path may touch the boundary and turn back, but for almost every size of the cube it is continuous at almost every path. Since the killed resolvents converge uniformly, the stopped process is a martingale under the limit point, with~$u=R^{\k,M}_{0,\lambda}f$, and the smaller cubes exhaust~$\cu_M$. Only one law has these martingales: they give the Laplace transform, in the next time increment, of the law of the killed path given its past, and an induction determines the finite-dimensional laws.
+
+Locally uniform convergence in the starting point passes the Markov property to the limit, and the exit bounds on the large cubes give the decay at infinity. The killed resolvents for~$\k$ and $-\k$ are adjoint, which gives~\eqref{e.intro.duality.lebesgue}, the reversed process being conservative.
+
+\begin{proposition}[Killed resolvents, occupation times and modulus]
+\label{p.occupation.modulus}
+On~$\Omega_*$, the following hold for both signs and every~$x\in\Rd$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every~$M\in\N$ with~$x\in\cu_M$, every~$\lambda>0$ and $f\in C_0(\cu_M)$,
+\begin{equation}
+\label{e.killed.identification}
+R^{\k,M}_{0,\lambda}f(x)=\Elim^{\k,x}\biggl[\int_0^{\tau_M}e^{-\lambda t}f(X_t)\,dt\biggr]\,.
+\end{equation}
+\item For every Borel set~$Z\subset\Rd$ of Lebesgue measure zero, $\Elim^{\k,x}\bigl[\int_0^\infty e^{-t}\indc_Z(X_t)\,dt\bigr]=0$.
+\item There is a constant~$C(d,\cstar,\gamma)<\infty$ such that, for every~$T>0$, $\Plim^{\k,x}$-almost every path satisfies
+\begin{equation}
+\label{e.upper.modulus}
+\limsup_{\delta\downarrow0}\,\sup_{s,t\in[0,T],\,0<t-s\leq\delta}\frac{|X_t-X_s|}{\delta^{1/(2-\gamma)}\bigl(\log(2/\delta)\bigr)^{(1-\gamma)/(2-\gamma)}}\leq C\,.
+\end{equation}
+\item For every~$y\in\Rd$, $\Plim^{\k,x}[X_s=y\text{ for some }s>0]=0$. In particular, for every~$T>0$, the laws of~$X_T$ and of the path on~$[0,T]$ under~$\Plim^{\k,x}$ have no atoms.
+\end{enumerate}
+\end{proposition}
+
+Part~(i) comes with the martingales. For~(ii), duality bounds the spatial integral of the killed resolvent of the indicator of an open set by its volume, and the limit of the killed resolvents is compact from~$L^\infty$ to the continuous functions, as a norm limit of operators with H\"older continuous values. So this resolvent is uniformly small when the volume is small. For~(iii), the exit bounds on the small cubes pass to the limit; the logarithm in~\eqref{e.upper.modulus} makes their probabilities summable.
+
+For~(iv), fix~$y$ and~$1/d<\alpha<1/(2-\gamma)$. By~(iii) the paths are H\"older continuous of exponent~$\alpha$. A path with H\"older constant at most~$L$ which reaches~$y$ by the time~$T$ is in~$B_{Lh^\alpha}(y)$ at one of the times~$ih$ with~$0\leq i\leq T/h$. By Lebesgue invariance, the probability of this event, integrated over the starting points, is at most a multiple of~$(1+T/h)L^dh^{\alpha d}$, which tends to zero with~$h$. So the path from almost every starting point never reaches~$y$, and~(ii) and the Markov property extend this, at positive times, to every starting point (Sections~\partnumber{ss.limit.occupation}{8.2} and~\partnumber{ss.limit.points}{8.3}).
+
+\subsection{The law at a fixed time}
+\label{ss.ideas.fixed.time}
+
+Let~$m(t)$ be the integer with~$3^{m(t)}\leq\Rzero(t)<3^{m(t)+1}$, and~$\mathcal L^\k_{t,\nu}$ the law of~$X_t/\Rzero(t)$ under~$\Pnu^{\k,0}_\nu$.
+
+\begin{proposition}[Gaussian approximation at a fixed time]
+\label{p.gaussian}
+There exist constants~$C(d,\cstar)<\infty$, and~$C_d<\infty$ depending only on~$d$, with the following property. Let~$t>0$, $0<\nu\leq3^{\gamma m(t)}$ and $p\geq1$. With probability at least~$1-e^{-p}$, the law~$\mathcal L=\mathcal L^{\k}_{t,\nu}$ satisfies
+\begin{equation}
+\label{e.gaussian}
+\dBL\bigl(\mathcal L,\mathcal N(0,2\Id)\bigr)\leq C(1+|\log\gamma|)^4\bigl(\gamma(p+1+|\log\gamma|)\bigr)^{\nf12}
+\end{equation}
+and, for every~$r>0$,
+\begin{equation}
+\label{e.gaussian.balls}
+\sup_{y\in\Rd}\mathcal L\bigl(\overline B_r(y)\bigr)\leq C_dr^d+C\Bigl((1+|\log\gamma|)^4\bigl(\gamma(p+1+|\log\gamma|)\bigr)^{\nf12}\Bigr)^{\frac d{d+1}}\,.
+\end{equation}
+The same bounds hold for~$\mathcal L=\mathcal L^{\k}_t$ with the same probability bound.
+\end{proposition}
+
+We compare the diffusion with a Brownian motion through their Green operators. On a cube~$Q$, Proposition~\ref{p.abk.homogenization} bounds the difference of the Green operators of the diffusion and of a Brownian motion with a constant diffusivity, both killed at the exit from~$Q$, by a small multiple of the diffusive time of~$Q$, on bounded functions. By the Markov property, the two semigroups at a time~$h$ then nearly agree on the smooth functions supported in~$Q$ which have derivatives up to order four at the diffusive scale of~$h$ (Lemma~\partnumber{l.semigroup.comparison}{9.1}).
+
+A Lipschitz test function has only one derivative. In Section~\partnumber{ss.fixed.gauss}{9.2} we therefore cut~$[0,t]$ into intervals of the lengths~$t/2,t/4,\ldots$, down to~$\gamma t$: on the interval of length~$2^{-j}t$ the test function has been smoothed by the heat flow over the remaining time, of the same length, and the comparison contributes~$2^{-j/2}$ times the homogenization error. By~\eqref{e.shom.formula} the diffusivity at the scale~$\Rzero(t)$ is~$\Rzero(t)^2/t$ up to a small relative error, which gives the covariance~$2\Id$, and Lipschitz cutoffs of balls give~\eqref{e.gaussian.balls}. By the argument of Section~\ref{ss.ideas.limit} along the viscosities~$2^{-i}3^{\gamma m(t)}$, the bounds pass with the same probability to the weak limit~$\mathcal L^\k_t$.
+
+The upper bounds in Theorem~\ref{t.tails} are the exit estimate~\eqref{e.visc.exit.threshold} in the limit~$\nu\downarrow0$: the events~$\{\sup_{s\leq t}|X_s-x|>\sqrt d\,3^m\}$ are open in~$\PathSpace$ and imply the exit from~$z+\cu_m$ for~$x\in z+\cu_{m-1}$, and the lower limits of the thresholds along~$\nu=2^{-i}$ have a uniform exponential tail (Section~\partnumber{ss.fixed.tails}{9.3}). For the lower bound, proved there too, some streams must carry the particle far. By the dilation invariance of~$\overline P$ (Lemma~\partnumber{l.limit.exits}{9.4}(ii)), we may consider a large time and a displacement proportional to it.
+
+\begin{proposition}[A lower tail]
+\label{p.tails}
+There exist constants~$C(d,\cstar)<\infty$, $b_0(d,\cstar)<\infty$ and~$v(d,\cstar)>0$ such that, for every unit vector~$e$ and every~$T$ with~$\nueffzero(1)T\geq b_0$,
+\begin{equation*}
+\overline P\bigl[e\cdot X_T\geq v\,\nueffzero(1)T\bigr]\geq\exp\bigl(-C\,\nueffzero(1)T\bigr)\,.
+\end{equation*}
+\end{proposition}
+
+For~$0<\nu\leq\nueffzero(1)$, consider a chain of overlapping unit cubes whose centres advance in the direction~$e$. When the operator on such a cube is close to a multiple of the Laplacian, a path started in a small ball about its centre lies, at a prescribed time of order~$1/\nueffzero(1)$, in the same ball about the next centre, without having left the cube, with probability at least~$p_0(d)>0$. The closeness fails only on rare events of finite range at each shell scale, and a recurrence over the cubes gives probability at least~$e^{-N}$ to the streams for which it holds on the first~$N$ cubes. For such a stream, with~$N$ proportional to~$\nueffzero(1)T$, the paths follow the chain with probability at least~$p_0^N$, by the Markov property, and then~$e\cdot X_T\geq v\,\nueffzero(1)T$. This condition is closed, so the averaged bound passes to the limit.
+
+The lower bound in Theorem~\ref{t.spreading} comes from a functional of the law which vanishes on every Gaussian law. If a real random variable is Gaussian with mean~$a$ and variance~$\sigma^2$, its characteristic function takes the values~$w_n=\exp(\mathrm ina-n^2\sigma^2/2)$ at the integers~$n$, so~$w_2\overline{w_1}^{\,2}=e^{-3\sigma^2}$ is real.
+
+\begin{proposition}[Deviation from Gaussian laws]
+\label{p.deviation}
+There exists a constant~$c(d,\cstar)>0$ such that, for every~$t>0$, the characteristic function~$\phi(u)\coloneqq\Elim^{\k,0}\bigl[\exp(\mathrm iu\,e_1\cdot X_t/\Rzero(t))\bigr]$ satisfies
+\begin{equation}
+\label{e.deviation}
+\E\Bigl[\bigl|\mathrm{Im}\,\bigl(\phi(2)\,\overline{\phi(1)}^{\,2}\bigr)\bigr|\Bigr]\geq c\gamma^{\nf12}\,.
+\end{equation}
+Consequently, $\E[D_t(\k)]\geq c\gamma^{\nf12}$, for a smaller~$c$.
+\end{proposition}
+
+The proof, in Section~\partnumber{ss.fixed.deviation}{9.4}, works first at positive viscosity, where the functional in~\eqref{e.deviation}, for the displacement from a point~$x$, is stationary in~$x$. We change the sign of the single shell at the scale of~$\Rzero(t)$. This preserves~$\P$, so the mean absolute value of the functional is at least half the mean absolute value of its change, averaged over~$x$ against a Gaussian weight. The stream changes by twice the shell, and the difference of the two Green operators on a cube solves a Dirichlet problem with a right-hand side in divergence form, to which Proposition~\ref{p.abk.homogenization} applies. The comparison of semigroups then gives the averaged changes of the two characteristic values to first order: linear functionals of the velocity of the shell, of size~$\gamma^{\nf12}$, up to an error of order~$\gamma$ times a power of~$|\log\gamma|$ (Lemma~\partnumber{l.flip.response}{9.8}). Both values are close to the Gaussian values~$e^{-1}$ and~$e^{-4}$, so the functional may be linearized there. Its linear part turns the response into a Fourier multiplier of the velocity of the shell, with a nonnegative symbol which vanishes only on the frequencies orthogonal to~$e_1$. By~\ref{a.j.nondeg} and the finite range of dependence, the spectral measure of the velocity charges the other frequencies, so the response has mean absolute value of order~$\gamma^{\nf12}$, and the bound passes to the limit~$\nu\downarrow0$.
+
+\subsection{Potentials, currents and dissipation}
+\label{ss.ideas.currents}
+
+The energy~\eqref{e.intro.current.energy} bounds the gradient of the potential only with the weight~$\nu$, which vanishes in the limit. Yet the means of the gradient over cubes of side length~$r$ are bounded by the energy and the divergence of the current, for arbitrary boundary values, with constants bounded along a sequence of viscosities. The reason is that the coarse-grained diffusivity of a cube of side length~$r$ is typically at least of order~$r^\gamma$, however small~$\nu$ is, so the energy bounds the mean gradient over the cube with the weight~$r^\gamma$.
+
+\begin{proposition}[Local gradient estimate]
+\label{p.gradient.estimate}
+Almost surely, for every~$\gamma<a\leq\nf12$ and $\delta>0$ there are numbers~${K_i\in[1,\infty)}$, $i\in\N_0$, with~$\liminf_{i\to\infty}K_i<\infty$ and $\sup_i(1+i)^{-2}K_i<\infty$, for which the following holds for both signs of the stream. Let~$i\in\N_0$, $\nu\in[2^{-i-1},2^{-i}]$, $M\in\N$, $v\in H^1(\cu_M)$ and $j\in L^2(\cu_M;\Rd)$ with~$\nabla\cdot j\in L^2(\cu_M)$, and let~$K\coloneqq3^{\delta M}K_i$. For every~$r\in\{3^{-n}:n\in\N_0\}$ and every union~$U$ of triadic subcubes of~$\cu_M$ of side length~$r$,
+\begin{equation}
+\label{e.gradient.cells}
+\biggl(\sum_{Q\subseteq U}|Q|\,\bigl|(\nabla v)_Q\bigr|^2\biggr)^{\nf12}
+\leq C(d,a)\Bigl(K^{\nf12}r^{-\nf a2}\mathscr E_\nu(v,j;U)^{\nf12}+Kr^{1-a}\|\nabla\cdot j\|_{L^2(U)}\Bigr)\,,
+\end{equation}
+where the sum is over the triadic cubes~$Q\subseteq U$ of side length~$r$, and~$\mathscr E_\nu(v,j;U)$ is the energy~\eqref{e.intro.current.energy} with the norms of~$L^2(U)$. For every~$0<s<1-\nf a2$,
+\begin{equation}
+\label{e.gradient.sobolev}
+\|\indc_{\cu_M}\nabla v\|_{H^{s-1}(\Rd)}\leq C(d,a,s)\Bigl(K^{\nf12}\mathscr E_\nu(v,j)^{\nf12}+K\|\nabla\cdot j\|_2\Bigr)\,.
+\end{equation}
+\end{proposition}
+
+So vanishing dissipation forces a constant limit, the source of the positivity in Theorem~\ref{t.dissipation}.
+
+\begin{corollary}[Rigidity]
+\label{c.rigidity}
+Almost surely, the following holds for every~$M\in\N$ and for both signs of the stream. Let~$v_\nu\in H^1(\cu_M)$, $0<\nu\leq1$, be such that~$\nabla\cdot(\nu\Id+\ktilde)\nabla v_\nu$ belongs to~$L^2(\cu_M)$ and is bounded there uniformly in~$\nu$ and, as~$\nu\downarrow0$, both~$v_\nu\to v$ in~$L^2(\cu_M)$ and $\nu\|\nabla v_\nu\|_2^2\to0$. Then~$v$ is constant in~$\cu_M$. If~$v_\nu\in H^1_0(\cu_M)$ for every~$\nu$, then~$v=0$.
+\end{corollary}
+
+\begin{proof}
+Summing~\eqref{e.gradient.cells} over the scales below~$r$ bounds~$|\int_{\cu_M}\nabla v\cdot V\,dx|$, for~$V\in H^1(\cu_M;\Rd)$, by the right side of~\eqref{e.gradient.cells} times~$C(d)(\|V\|_2+r\|\nabla V\|_2)$ (Section~\partnumber{ss.currents.cells}{10.1}). We apply this with~$a=5\gamma/4$ and~$\delta=1$ to~$v_\nu$ and its current~$j=(\nu\Id+\ktilde)\nabla v_\nu$. The energy of this pair is~$2\nu\|\nabla v_\nu\|_2^2$, which tends to zero, and the divergence of the current is bounded in~$L^2$. Letting~$\nu\downarrow0$ along dyadic viscosities at which the numbers~$K_i$ are bounded, and then~$r\downarrow0$, the integral for~$v_\nu$ tends to zero.
+
+For~$V\in C_c^\infty(\cu_M;\Rd)$ this integral is~$-\int_{\cu_M}v_\nu\,\nabla\cdot V\,dx$, so~$\nabla v=0$ and~$v$ is constant. If~$v_\nu\in H^1_0(\cu_M)$, the field~$V(x)=x$ gives~$-d\int_{\cu_M}v_\nu\,dx$, so the constant is zero.
+\end{proof}
+
+The proof of the proposition, in Section~\partnumber{ss.currents.cells}{10.1}, is an integration by parts in each cell. On a triadic cube~$Q$ of side length~$r$, let~$\s_*^{-1}(Q;\nu\Id+\ktilde)$ be the matrix of~\cite{ABK} whose quadratic form at a unit vector~$e$ is the least energy per unit volume of a pair on~$Q$ whose potential vanishes on~$\partial Q$ and whose current is divergence-free with the normal flux of~$e$. Integrating by parts against the minimizer bounds the mean of~$\nabla v$ over~$Q$ by the two energies, in which the antisymmetric parts cancel, and the divergence of~$j$. By~\cite{ABK}, the norm of this matrix times~$r^\gamma$ has moments of every order, bounded uniformly in~$r$ and~$\nu$; this gives the numbers~$K_i$ and~\eqref{e.gradient.cells}, and a sum over the scales gives~\eqref{e.gradient.sobolev}.
+
+The next proposition concerns the admissible pairs~$(v_n,j_n)$ of Section~\ref{ss.intro.generator} and their sources~$w_n$.
+
+\begin{proposition}[Potentials and currents]
+\label{p.currents}
+Almost surely, for both signs, every~$M\in\N$ and every~$\lambda>0$, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For~$0<\nu_n\to0$ and admissible pairs with~$(v_n,w_n)\rightharpoonup(u,w)$ in~$L^2(\cu_M)^2$,
+\begin{equation}
+\label{e.intro.current.lower.bound}
+\liminf_{n\to\infty}\Bigl(\lambda\|v_n\|_2^2+\lambda^{-1}\|w_n\|_2^2+\mathscr E_{\nu_n}(v_n,j_n)\Bigr)
+\geq\lambda\|u\|_2^2+\lambda^{-1}\|w\|_2^2+2\Phi_\k(u,w)\,.
+\end{equation}
+If~$\sup_n\mathscr E_{\nu_n}(v_n,j_n)<\infty$, the currents~$j_n$, extended by zero, converge in the sense of distributions on~$\Rd$ to a current which depends only on~$u$.
+\item If~$\Phi_\k(u,w)<\infty$, every prescribed~$0<\nu_n\to0$ admits admissible pairs attaining equality in the limit with~$(v_n,w_n)\to(u,w)$ strongly in~$L^2(\cu_M)^2$.
+\item For~$u,w\in L^2(\cu_M)$, $\Phi_\k(u,w)=\langle u,w\rangle$ if and only if~$u=R^{\k,M}_{0,\lambda}(\lambda u+w)$, where~$R^{\k,M}_{0,\lambda}$ also denotes the limit of~$R^{\k,M}_{\nu,\lambda}$ in the operator norm of~$L^2(\cu_M)$ (Proposition~\partnumber{p.closed.cube}{7.3}).
+\end{enumerate}
+\end{proposition}
+
+At a fixed viscosity, an admissible pair is determined by two functions which may be prescribed freely: the combination~$p=\lambda v+w$ of the potential and the source, and the residual~$b=\nu^{-\nf12}(j-(\nu\Id+\ktilde)\nabla v)$. The quantity in the lower limit in~\eqref{e.intro.current.lower.bound} is~$\lambda^{-1}\|p\|_2^2+\|b\|_2^2$, and the potential is
+\begin{equation*}
+v=R_\nu p+T_\nu b\,,
+\end{equation*}
+where~$R_\nu=R^{\k,M}_{\nu,\lambda}$ is the killed resolvent and~$T_\nu$ is a bounded linear operator which satisfies
+\begin{equation*}
+T_\nu T_\nu^*=\tfrac12\bigl(R_\nu+R_\nu^*\bigr)-\lambda R_\nu R_\nu^*\,.
+\end{equation*}
+Since the resolvents converge in the operator norm of~$L^2(\cu_M)$, to~$R_0=R^{\k,M}_{0,\lambda}$ (Section~\ref{ss.ideas.limit}), the relaxation becomes a quadratic problem for their limit: with~$D_0$ the limit of~$T_\nu T_\nu^*$, twice the excess~$\Phi_\k(u,w)-\langle u,w\rangle$ is the supremum over~$g\in L^2(\cu_M)$ of
+\begin{equation*}
+2\bigl\langle u-R_0(\lambda u+w),g\bigr\rangle-\langle g,D_0g\rangle\,.
+\end{equation*}
+This gives~(i) and, by maximizing sequences,~(ii); it vanishes only if~$u=R_0(\lambda u+w)$, which is~(iii).
+
+Bounded energy gives~$j_n-\ktilde\nabla v_n\to0$ in~$L^2$. For the limit of~$j_n$, we bound the potentials in~$H^s(\Rd)$ for~$s<s_\gamma$, uniformly in~$\nu$: low frequencies are compared with the limit, by Proposition~\partnumber{p.closed.cube}{7.3}, and on high frequencies~\eqref{e.gradient.sobolev} applies, a power of the frequency absorbing the growth of~$K_i$. The gradients then converge in~$H^{s-1}$, and so do their products with the stream (Section~\partnumber{ss.currents.limit}{10.3}).
+
+Let~$G,L,s_\gamma$ be as in Theorem~\ref{t.domain}. Write~$S_n$ for convolution in the interior of~$G$ with a fixed smooth unit-mass mollifier rescaled to radius~$2^{-n}$. For the resolvent~$u$ below, write~$[S_n,\ktilde]\nabla u\coloneqq S_n(\ktilde\nabla u)-\ktilde\nabla S_nu$, where~$\ktilde\nabla u$ is the flux defined by duality in Proposition~\ref{p.domain}.
+
+\begin{proposition}[Resolvent gradients and local dissipation]
+\label{p.domain}
+Almost surely, simultaneously for both signs and every~$G$, the resolvent~$u=(1-L)^{-1}f$ of each~$f\in L^2(G)$ satisfies~$Lu=\nabla\cdot(\ktilde\nabla u)$ in the sense of distributions in~$G$, with the product~$\ktilde\nabla u$ defined by duality. For every~$s<s_\gamma$ and $\zeta\in C_c^\infty(\Rd)$ there is a random constant~$C(\k,s,\zeta)$ such that, for every~$G$ which contains the support of~$\zeta$ and every~$f\in L^2(G)$,
+\begin{equation*}
+\|\nabla(\zeta u)\|_{H^{s-1}(\Rd)}\leq C\|f\|_{L^2(G)}\,.
+\end{equation*}
+On a cube the bound holds for the zero extension of~$u$ with a constant~$C(\k,G,s)$. If~$u\in H^{s_\gamma}_{\mathrm{loc}}(U)$ on an open~$U\subseteq G$, then for every nonnegative~$\chi\in C_c^\infty(U)$,
+\begin{equation*}
+\lim_{n\to\infty}\int\chi\,[S_n,\ktilde]\nabla u\cdot\nabla S_nu\,dx=0\,.
+\end{equation*}
+Vanishing of these limits for all such~$\chi$ implies~$\nabla u=0$ in~$U$.
+\end{proposition}
+
+As~$a$ may be close to~$\gamma$, the estimate~\eqref{e.gradient.sobolev} holds for every~$s<s_\gamma$. It bounds the viscous resolvents~$v_\nu$ of~$f$ in~$H^s$ on bounded sets along a sequence of viscosities, and duality with the stream defines the flux. Testing the equation of~$v_\nu$ with~$\chi v_\nu$, the local dissipation~$\int\chi\,\nu|\nabla v_\nu|^2\,dx$ converges to a functional of~$u$, its flux and~$\chi$, and mollifying the limit equation shows, by antisymmetry, that the commutator integrals have the same limit.
+
+Let~$c_n$ be the commutator integral of Proposition~\ref{p.domain} at the scale~$2^{-n}$, to which the modulus of continuity of the stream contributes a factor~$\sqrt{1+n}$. If~$u\in H^{s_\gamma}_{\rm loc}(U)$, or if~$u$ satisfies the weaker condition with the logarithmic weight which is stated after Theorem~\ref{t.domain}, the Cauchy--Schwarz inequality gives~$\sum_n|c_n|/(1+n)<\infty$, so the limit of the~$c_n$ is zero. So the local dissipation vanishes in~$U$, and the argument of Corollary~\ref{c.rigidity} in small cubes gives~$\nabla u=0$ in~$U$ (Section~\partnumber{ss.currents.domain}{10.4}).
+
+For either sign write~$P^\nu_tf(x)\coloneqq\Enu^{\k,x}_\nu[f(X_t)]$ and $P_tf(x)\coloneqq\Elim^{\k,x}[f(X_t)]$. Lebesgue invariance extends both semigroups to contractions of~$L^2(\Rd)$, strongly continuous by path continuity.
+
+\begin{proposition}[Energy identities]
+\label{p.dissipation}
+Almost surely, for both signs of the stream, every real ${\theta_0\in L^2(\Rd)}$ and every~$T>0$, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every~$\nu>0$, $\theta(t)=P^\nu_t\theta_0$ solves~$\partial_t\theta=\nabla\cdot(\nu\Id+\ktilde)\nabla\theta$, $\theta(0)=\theta_0$, uniquely in ${C([0,T];L^2)\cap L^2(0,T;H^1)}$, and
+\begin{equation}
+\label{e.energy.identity}
+\|\theta_0\|_2^2-\|P^\nu_T\theta_0\|_2^2=2\nu\int_0^T\|\nabla P^\nu_t\theta_0\|_2^2\,dt\,.
+\end{equation}
+\item As~$\nu\downarrow0$, $P^\nu_T\theta_0\to P_T\theta_0$ in~$L^2(\Rd)$, and $\|\theta_0\|_2^2-\|P_T\theta_0\|_2^2=\int_{\Rd}\var^{\k}_x[\theta_0(X_T)]\,dx$.
+\end{enumerate}
+\end{proposition}
+
+For~(ii) and nonnegative~$f\in C_c(\Rd)$, the functions~$P^\nu_Tf$ converge pointwise to~$P_Tf$ and have the same integral, by Lebesgue invariance; so they converge in~$L^1$, and in~$L^2$ because they are bounded. Linearity, density and contraction give all data (Section~\partnumber{ss.limit.semigroups}{8.5}).
+
+Let~$C_{\theta_0}(y)\coloneqq\int_{\Rd}\theta_0(x)\theta_0(x+y)\,dx$ be the autocorrelation of a datum~$\theta_0$.
+
+\begin{proposition}[Autocorrelation]
+\label{p.autocorrelation}
+Let~$\theta_0\in L^2(\Rd)$ be real and deterministic, $T>0$ and $\nu>0$, and let~$X,Y$ be independent given the stream, with law~$\Pnu^{\k,0}_\nu$. Then, with the expectation on the right taken over the stream and the two paths,
+\begin{equation}
+\label{e.autocorrelation}
+\E\Bigl[\|P^\nu_T\theta_0\|_{L^2(\Rd)}^2\Bigr]=\E\Bigl[C_{\theta_0}(X_T-Y_T)\Bigr]\,.
+\end{equation}
+The same holds for~$P_T$ and paths with law~$\Plim^{\k,0}$.
+\end{proposition}
+
+Squaring the scalar mean samples two paths independently in the same stream. The path law from~$x$ is the translate of the path law from the origin in the translated stream, and translations preserve the law of the shells; integrating over~$x$ gives~\eqref{e.autocorrelation} (Section~\partnumber{ss.diss.particles}{11.2}).
+
+Yaglom's law comes from a balance at two points. Test the equation~\eqref{e.intro.stationary} with the scalar translated by~$y$: the advection terms form a divergence in the separation~$y$, and averaging over~$y\in B_r$ gives, with the pairing of~$L^2(\Rd)$,
+\begin{equation*}
+\frac{\mathsf Y^\nu(r)}r=\frac{4\nu}r\fint_{\partial B_1}\bigl\langle e\cdot\nabla\theta^\nu,\delta_{re}\theta^\nu\bigr\rangle\,d\sigma(e)-\frac4d\fint_{B_r}\bigl\langle f-\lambda\theta^\nu,\theta^\nu(\cdot+y)\bigr\rangle\,dy
+\end{equation*}
+(Lemma~\partnumber{l.yaglom.balance}{12.1}). The first term on the right is the molecular diffusion, at most a multiple of~$\sqrt\nu/r$. At~$y=0$ the integrand of the second term is the dissipation~$\nu\|\nabla\theta^\nu\|_2^2$, and~$\theta^\nu$ converges in~$L^2(\Rd)$ as~$\nu\downarrow0$. So the second term converges for each~$r$, and as~$r\downarrow0$ its limit tends to~$-4/d$ times the limit of the dissipation.
+
+\subsection{Proof of the main theorems}
+\label{ss.ideas.deduction}
+
+\begin{proof}[Proof of Theorem~\ref{t.selection}]
+Proposition~\ref{p.selection} gives the event~$\Omega_*$ and, on it, the laws, the convergence~\eqref{e.main.uniform.LP}, continuity and the time-homogeneous~$C_0$-Feller strong Markov family, which is conservative because its laws are carried by~$\PathSpace$; it also gives the properties of~$\Omega_*$ and the measurability stated after the theorem. Proposition~\ref{p.occupation.modulus}(iv) gives the rest.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.spreading}]
+The lower bound in~\eqref{e.intro.deviation} is Proposition~\ref{p.deviation}. For the upper bound, apply Proposition~\ref{p.gaussian} to~$\mathcal L^\k_t$ with~$p=1+|\log\gamma|$: off an event of probability~$e^{-p}\leq\gamma$ we have~$D_t(\k)\leq C\gamma^{\nf12}(1+|\log\gamma|)^{\nf92}$, and~$D_t(\k)\leq2$ always.
+
+For the event, take~$p=\gamma^{-\nf12}(1+|\log\gamma|)^{-8}$. For~$\gamma_0$ small enough in~\eqref{e.gamma.small}, we have~$p\geq1$ and~$\gamma(p+1+|\log\gamma|)\leq2\gamma^{\nf12}(1+|\log\gamma|)^{-8}$, so~\eqref{e.gaussian} and~\eqref{e.gaussian.balls} give~\eqref{e.intro.BL.gauss} and~\eqref{e.intro.small.ball}. In the conditional product law, replacing each normalized marginal in turn by~$\mathcal N(0,2\Id)$ changes the law of the normalized difference by at most~$C\gamma^{\nf14}$ in~$\dBL$, since translation, reflection and averaging preserve the bounded-Lipschitz test ball, and then the difference has the law~$\mathcal N(0,4\Id)$. Conditioning on~$Y_t$ in~\eqref{e.intro.small.ball} with~$r=c_0$ gives~$|X_t-Y_t|\leq c_0\Rzero(t)$ with probability at most~$C_dc_0^d+C\gamma^{d/(4(d+1))}$. Each term is at most~$\nf18$, by the choice of~$c_0(d)$ and for~$\gamma_0$ small enough in~\eqref{e.gamma.small}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.tails}]
+Section~\partnumber{ss.fixed.tails}{9.3} proves the upper bounds. For the lower bound, in Proposition~\ref{p.tails} take~$T=3^{(2-\gamma)k}t$ with~$k\in\Z$ least such that~$\nueffzero(1)T\geq\max\{b_0,(2r/v)^q\}$. By minimality,~$\nueffzero(1)T\leq C'r^q$. Since~$\Rzero(T)=3^k\Rzero(t)$ and $\Rzero(T)^{2-\gamma}=\nueffzero(1)T$, we have~$3^{-k}v\,\nueffzero(1)T=v(\nueffzero(1)T)^{1/q}\,\Rzero(t)\geq2r\Rzero(t)$. Under~$\overline P$,~$X_T$ and~$3^kX_t$ have the same law (Lemma~\partnumber{l.limit.exits}{9.4}(ii)), so~$e\cdot X_t>r\Rzero(t)$ is at least as probable as~$e\cdot X_T\geq v\,\nueffzero(1)T$, whose probability is at least~$\exp(-C\nueffzero(1)T)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.dissipation}]
+For the reversed stream write~$\theta^\nu(t)=P^\nu_t\theta_0$ and $\theta^*(t)=P_t\theta_0$. On the event of probability one on which Corollary~\ref{c.rigidity} and Proposition~\ref{p.dissipation} hold, the latter gives both equalities in~\eqref{e.intro.dissipation}. Suppose the loss vanishes at some~$T>0$. For~$0<s\leq T$ the time integral~$v_\nu=\int_0^sP^\nu_t\theta_0\,dt$ belongs to~$H^1(\Rd)$. Integrating the equation in time and using the Cauchy--Schwarz inequality gives
+\begin{equation*}
+-\nabla\cdot(\nu\Id-\ktilde)\nabla v_\nu=\theta_0-P^\nu_s\theta_0
+\qand
+\nu\|\nabla v_\nu\|_2^2\leq s\nu\int_0^T\|\nabla P^\nu_t\theta_0\|_2^2\,dt\longrightarrow0\,.
+\end{equation*}
+The source has~$L^2$ norm at most~$2\|\theta_0\|_2$. By Proposition~\ref{p.dissipation}(ii) and dominated convergence in~$t$, ${v_\nu\to\int_0^sP_t\theta_0\,dt}$ in~$L^2$. Corollary~\ref{c.rigidity} makes this limit constant on every~$\cu_M$, hence zero in~$L^2(\Rd)$. Dividing by~$s$ and letting~$s\downarrow0$, strong continuity gives~$\theta_0=0$.
+
+For~(ii), by sign symmetry we may use~$\k$. Let~$t=\Rzero^{-1}(A\ell)$. By the support of~$\theta_0$,~$|C_{\theta_0}(y)|\leq\|\theta_0\|_2^2\indc_{\{|y|\leq2\ell\}}$. Condition on the stream and~$Y_t$ in~\eqref{e.autocorrelation}. On the event of Proposition~\ref{p.gaussian} at~$p=\gamma^{-\nf12}(1+|\log\gamma|)^{-8}$,~\eqref{e.gaussian.balls} with~$r=2/A$ bounds the probability that~$|X_t-Y_t|\leq2\ell$; off it, we bound it by one. So
+\begin{equation*}
+\E\bigl[\|P_t\theta_0\|_2^2\bigr]\leq\Bigl(C_d(2/A)^d+C\gamma^{\frac d{4(d+1)}}+\exp\bigl(-\gamma^{-\nf12}(1+|\log\gamma|)^{-8}\bigr)\Bigr)\|\theta_0\|_2^2\,.
+\end{equation*}
+As~$3^{m(t)}>A\ell/3\geq\ell$, it holds for~$P^\nu_t$, $0<\nu\leq\ell^\gamma$. Its first term is at most~$\nf18$ by the choice of~$A(d)\geq3$, and so is the rest for~$\gamma_0$ small enough in~\eqref{e.gamma.small}; Proposition~\ref{p.dissipation} gives the losses.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.yaglom.intro}]
+The flux exists by Lemma~\partnumber{l.yaglom.balance}{12.1}, and the dissipation has a positive limit by Proposition~\partnumber{p.resolvent.dissipation}{11.1} for the stream~$-\k$. The limits are Theorem~\partnumber{t.yaglom.global}{12.2} (see the end of Section~\ref{ss.ideas.currents}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.diffusivity}]
+Fix~$m$. By~\eqref{e.shom.formula}, $\shom_m(\nu)\asymp\nueffzero(3^m)$ throughout~$0<\nu\leq\nueffzero(3^m)$, and Proposition~\ref{p.viscosity.derivative} with~\eqref{e.rate.sensitivity} gives~$|\partial_\nu\shom_m(\nu)|\leq C(\nueffzero(3^m))^{1-\kappa_1}\nu^{\kappa_1-1}$. This is integrable at~$\nu=0$, so the limit~$\shom_m(0)$ exists, is comparable to~$\nueffzero(3^m)$, hence positive, and satisfies~\eqref{e.intro.scalar.rate}. Letting~$\nu\downarrow0$ in the two parts of~\eqref{e.shom.formula} gives~$\shom_m(0)=3^{\gamma m}\shom_0(0)$ and~\eqref{e.intro.scalar.asymptotic}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.currents}]
+Proposition~\ref{p.currents}(i) gives~(i) upon testing $-\nabla\cdot j_n=w_n$ against~$C_c^\infty(\cu_M)$. With~$w=f-\lambda u$, Proposition~\ref{p.currents}(iii) gives the unique equality case $u=R^{\k,M}_{0,\lambda}f$. Its zero boundary values follow by uniform convergence on~$\overline{\cu}_M$ in Proposition~\ref{p.selection}. Part~(iii) is Proposition~\ref{p.stopped.tests}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.domain}]
+For~$u\in D(L)$ take~$f=u-Lu$ in Proposition~\ref{p.domain}. Then~$u=(1-L)^{-1}f$, and as~$\|f\|_2\leq\|u\|_2+\|Lu\|_2$, the Fourier bound $\|v\|_{H^s}\leq C(\|v\|_2+\|\nabla v\|_{H^{s-1}})$ gives both estimates, for~$v=\zeta u$ and for the zero extension. If~$u\in H^{s_\gamma}_{\mathrm{loc}}(U)$, the commutator limits vanish, so~$\nabla u=0$ in~$U$. On connected~$U$ this makes~$u$ constant and $Lu=\nabla\cdot(\ktilde\nabla u)=0$ there, and constants belong to~$H^{s_\gamma}_{\mathrm{loc}}(U)$. When~$U=G=\Rd$, square integrability forces the constant to vanish. On a cube the zero-extension bound excludes a nonzero constant: for~$\nf12<s<s_\gamma$ its squared seminorm is at least~$c\int_0^\varepsilon b^{-2s}\,db=\infty$, where~$b$ is the distance to a face.
+\end{proof}
+\endgroup

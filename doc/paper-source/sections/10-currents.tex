@@ -1,0 +1,620 @@
+\section{Potentials, currents and the domain}
+\label{s.currents}
+
+This section proves the local gradient estimate (Proposition~\ref{p.gradient.estimate}), the limits of the energy and of the currents (Proposition~\ref{p.currents}) and the regularity of the domain of the generator (Proposition~\ref{p.domain}), with the assertions stated after Theorem~\ref{t.domain}. Every statement holds for both signs of the stream: the reversed stream replaces~$\ktilde$ by~$-\ktilde$ in the coefficient, in the energy~\eqref{e.intro.current.energy} and in~$\Phi_\k$. We write the proofs for~$\ktilde$. The norm~$\|\cdot\|_2$ and the pairing~$\langle\cdot,\cdot\rangle$ are those of~$L^2(\cu_M)$, or of~$L^2(G)$ in Section~\ref{ss.currents.domain}, and~$H^s(\Rd)$ has the Fourier norm with the squared weight~$(1+|\xi|^2)^s$.
+
+\subsection{The local gradient estimate}
+\label{ss.currents.cells}
+
+We prove Proposition~\ref{p.gradient.estimate}. On a cell, the mean of a gradient is paired with the minimizer which defines the matrix~$\s_*^{-1}$ of the cell (Lemma~\ref{l.cell}), and the moments of these matrices come from~\cite{ABK} (Lemma~\ref{l.cell.moments}).
+
+For a translate~$D$ of~$\cu_m$ and an integer~$n\leq m$, the \emph{triadic subcubes} of~$D$ of side length~$3^n$ are the~$3^{d(m-n)}$ translates of~$\cu_n$ which tile~$D$ up to a null set; those of~$\cu_M$ are the cubes~$z+\cu_n$ with~$z\in3^n\Zd\cap\cu_M$. We write~$\mathscr P_n$ for the orthogonal projection of~$L^2(D)$ onto the functions which are constant on each of them: it replaces a function, or each component of a vector field, by its mean on each subcube.
+
+Let~$n<l\leq m$, and let~$U$ be a union of triadic subcubes of~$D$ of side length~$3^l$. Since~$\mathscr P_n-\mathscr P_{n+1}=\mathscr P_n(\mathrm{Id}-\mathscr P_{n+1})$, Poincar\'e's inequality on the subcubes of side length~$3^{n+1}$ gives, for~$V\in H^1(U;\R^k)$,
+\begin{equation}
+\label{e.cells.poincare}
+\bigl\|(\mathscr P_n-\mathscr P_{n+1})V\bigr\|_{L^2(U)}\leq C(d)\,3^n\|\nabla V\|_{L^2(U)}\,,
+\end{equation}
+and its fractional version, in the Gagliardo form of the norm~\cite[Proposition~3.4]{DNPV12}, gives, for~$0<s<1$ and~$V\in H^{1-s}(\Rd;\R^k)$,
+\begin{equation}
+\label{e.cells.fractional}
+\bigl\|(\mathscr P_n-\mathscr P_{n+1})V\bigr\|_{L^2(D)}\leq C(d,s)\,3^{(1-s)n}\|V\|_{H^{1-s}(\Rd)}\,.
+\end{equation}
+For~$n\leq l$ the projection~$\mathscr P_n$ commutes with the restriction to~$U$. Moreover,~$\mathscr P_n\mathscr P_{n+1}=\mathscr P_{n+1}$, and~$\mathscr P_nV\to V$ in~$L^2(D)$ as~$n\to-\infty$. Summing the differences of~$\int_U\mathscr P_nV'\cdot\mathscr P_nV$ at consecutive~$n$ therefore gives, for~$V,V'\in L^2(D;\R^k)$,
+\begin{equation}
+\label{e.cells.telescope}
+\int_UV'\cdot V=\int_U\mathscr P_lV'\cdot\mathscr P_lV+\sum_{n<l}\int_U\mathscr P_nV'\cdot\bigl(\mathscr P_n-\mathscr P_{n+1}\bigr)V\,.
+\end{equation}
+
+We use the coarse-grained matrices~$\bfA(D;\a)$ of Section~\ref{ss.model.abk}, for the coefficient~$\a=\nu\Id+\ktilde$ unless another one is named. By~\cite[(2.34)]{ABK}, the block of~$\bfA(D;\a)$ which acts on the second variable is the matrix which~\cite{ABK} denotes by~$\s_*^{-1}(D)$; we write~$\s_*^{-1}(D;\a)$. It is symmetric and nonnegative, and by the definition of~$\bfA(D;\a)$, for every unit vector~$e\in\Rd$,
+\begin{equation}
+\label{e.cell.block}
+e\cdot\s_*^{-1}(D;\a)e=\min\,\fint_D\bigl(\nu|\nabla w|^2+\nu^{-1}|q-\ktilde\nabla w|^2\bigr)\,,
+\end{equation}
+where the minimum is over the functions~$w\in H^1_0(D)$ and the fields~$q\in L^2(D;\Rd)$ such that~$q-e$ is orthogonal to~$\nabla H^1(D)$. Such a field has zero divergence in~$D$.
+
+For a potential~$v$ and a current~$j$ on a set which contains~$U$, the energy in~$U$ at the viscosity~$\nu$ is, as in Proposition~\ref{p.gradient.estimate},
+\begin{equation*}
+\mathscr E_\nu(v,j;U)=\int_U\bigl(\nu|\nabla v|^2+\nu^{-1}|j-\ktilde\nabla v|^2\bigr)\,.
+\end{equation*}
+
+\begin{lemma}[Cell estimate]
+\label{l.cell}
+Let~$\nu>0$, $K\geq1$ and~$a\in(0,\nf12]$. Let~$D$ be a translate of~$\cu_m$ such that
+\begin{equation}
+\label{e.cell.hypothesis}
+\bigl|\s_*^{-1}(D';\nu\Id+\ktilde)\bigr|\leq K3^{-an}
+\end{equation}
+for every integer~$n\leq m$ and every triadic subcube~$D'$ of~$D$ of side length~$3^n$. Let~$v\in H^1(D)$ and~$j\in L^2(D;\Rd)$ with~$\nabla\cdot j\in L^2(D)$. Then
+\begin{equation}
+\label{e.cell.pairing}
+|D|^{\nf12}\bigl|(\nabla v)_D\bigr|\leq K^{\nf12}3^{-\frac{am}2}\mathscr E_\nu(v,j;D)^{\nf12}+C(d)\,K3^{(1-a)m}\|\nabla\cdot j\|_{L^2(D)}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a unit vector~$e$, let~$(w,q)$ be a minimizer in~\eqref{e.cell.block}, and let~$E_D$ be its energy~$\mathscr E_\nu(w,q;D)$. This is~$|D|\,e\cdot\s_*^{-1}(D;\nu\Id+\ktilde)e$, so~$E_D\leq|D|K3^{-am}$ by~\eqref{e.cell.hypothesis}. Since~$q-e$ is orthogonal to~$\nabla v$ and~$w$ vanishes on~$\partial D$,
+\begin{equation}
+\label{e.cell.identity}
+|D|\,(\nabla v)_D\cdot e=\int_D\bigl(\nabla v\cdot q+j\cdot\nabla w\bigr)+\int_Dw\,\nabla\cdot j\,.
+\end{equation}
+Since~$\ktilde$ is antisymmetric, the first integrand equals~$\nabla v\cdot(q-\ktilde\nabla w)+(j-\ktilde\nabla v)\cdot\nabla w$, and the Cauchy--Schwarz inequality gives
+\begin{equation}
+\label{e.cell.swap}
+\Bigl|\int_D\bigl(\nabla v\cdot q+j\cdot\nabla w\bigr)\Bigr|\leq\mathscr E_\nu(v,j;D)^{\nf12}E_D^{\nf12}\,.
+\end{equation}
+We claim that
+\begin{equation}
+\label{e.cell.w}
+\|w\|_{L^2(D)}\leq C(d)\,K^{\nf12}3^{(1-\frac a2)m}E_D^{\nf12}\,.
+\end{equation}
+With~$E_D\leq|D|K3^{-am}$, the last three displays bound~$|D|\,|(\nabla v)_D\cdot e|$ by~$|D|^{\nf12}$ times the right side of~\eqref{e.cell.pairing}, and the maximum over~$e$ gives the lemma.
+
+To prove~\eqref{e.cell.w}, we first bound the means of~$\nabla w$ on the subcubes. Let~$n<m$, and let~$D'$ be a triadic subcube of~$D$ of side length~$3^n$. On this subcube, the pair~$(w,q)$ is a potential and a current of zero divergence. So~\eqref{e.cell.identity} and~\eqref{e.cell.swap} hold there for this pair, without the last integral, and with a minimizer on~$D'$, for a unit vector~$e'$, in the other role. The energy of this minimizer is at most~$|D'|K3^{-an}$, by~\eqref{e.cell.hypothesis}. Taking the maximum over~$e'$ and summing over the subcubes, we obtain
+\begin{equation}
+\label{e.cell.means}
+\|\mathscr P_n\nabla w\|_{L^2(D)}\leq K^{\nf12}3^{-\frac{an}2}E_D^{\nf12}\qquad(n<m)\,.
+\end{equation}
+
+Now let~$\phi\in H^1_0(D)$ solve~$-\Delta\phi=w$. Its expansion in sines gives~$\|\nabla^2\phi\|_{L^2(D)}=\|w\|_{L^2(D)}$ and~$(\nabla\phi)_D=0$. So~\eqref{e.cells.telescope} on~$D$, with~$l=m$, in which the first term vanishes, gives
+\begin{equation*}
+\|w\|_{L^2(D)}^2=\int_D\nabla w\cdot\nabla\phi=\sum_{n<m}\int_D\mathscr P_n\nabla w\cdot\bigl(\mathscr P_n-\mathscr P_{n+1}\bigr)\nabla\phi\,.
+\end{equation*}
+By~\eqref{e.cells.poincare}, the increment of~$\nabla\phi$ has norm at most~$C(d)3^n\|w\|_{L^2(D)}$. With~\eqref{e.cell.means}, the term of index~$n$ is at most~$C(d)K^{\nf12}3^{(1-a/2)n}E_D^{\nf12}\|w\|_{L^2(D)}$. Since~$a\leq\nf12$, the sum of~$3^{(1-a/2)n}$ over~$n<m$ is at most~$3^{(1-a/2)m}$, and~\eqref{e.cell.w} follows.
+\end{proof}
+
+The matrix~$\s_*^{-1}(D;\nu\Id+\k)$ of a cube~$D$ and a field~$\k\in L^\infty(D;\Rskew)$, which is given by~\eqref{e.cell.block} with~$\k$ in place of~$\ktilde$, changes as follows with the coefficient. If~$\nu\leq\nu'\leq2\nu$, the integrands at the two viscosities are each at most twice the other, and hence so are the matrices. Adding a constant~$\mathbf c\in\Rskew$ to~$\k$ replaces~$q$ by~$q-\mathbf c\nabla w$ in the integrand. This is a bijection of the admissible fields, because~$\mathbf c\nabla H^1_0(D)$ is orthogonal to~$\nabla H^1(D)$, by~\eqref{e.constant.skew}. Therefore
+\begin{equation}
+\label{e.cell.gauge}
+\s_*^{-1}(D;\nu\Id+\k+\mathbf c)=\s_*^{-1}(D;\nu\Id+\k)\,.
+\end{equation}
+
+\begin{lemma}[Moments of~$\s_*^{-1}$]
+\label{l.cell.moments}
+For every~$p\in[1,\infty)$ there exists~$C(p,d,\cstar,\gamma)<\infty$ such that, for all~$m\in\Z$, $z\in\Rd$ and~$\nu>0$,
+\begin{equation}
+\label{e.cell.moments}
+\E\Bigl[\max_\pm\bigl(3^{\gamma m}\bigl|\s_*^{-1}(z+\cu_m;\nu\Id\pm\ktilde)\bigr|\bigr)^p\Bigr]\leq C\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let~$\a_m=\nu\Id+\k_m$, and let~$\delta\k_{m,z}$ and~$H_{m,z}$ be as in Section~\ref{ss.model.abk}. Since~$\ktilde-\k_m-\delta\k_{m,z}$ is constant, \eqref{e.cell.gauge} allows us to replace~$\nu\Id+\ktilde$ by~$\a_m+\delta\k_{m,z}$. By~\cite[(2.51)]{ABK} and the sensitivity estimate~\cite[Lemma~2.20]{ABK}, applied on the rescaled unit cube with~$s=t=\nf14$ and the integrability exponent equal to~$2$,
+\begin{equation}
+\label{e.cell.sensitivity}
+\bigl|\s_*^{-1}(z+\cu_m;\a_m+\delta\k_{m,z})\bigr|\leq C\bigl(1+H_{m,z}\,\lambda^{-1}_{\nf14,2}(z+\cu_m;\a_m)\bigr)\lambda^{-1}_{\nf14,2}(z+\cu_m;\a_m)\,,
+\end{equation}
+and by~\cite[Definition~2.4 and Lemma~2.6]{ABK},
+\begin{equation*}
+\shom_m(\nu)\,\lambda^{-1}_{\nf14,2}(z+\cu_m;\a_m)\leq C\bigl(1+\mathcal E_{\nf14,\infty,2}(z+\cu_m;\a_m,\shom_m(\nu))^2\bigr)\,.
+\end{equation*}
+For~$\gamma_0$ small enough, namely~$8\gamma\leq\nf14$ and~$\gamma\leq C(d)^{-10}\cstar^{10}$ with the constant of~\cite[Proposition~3.1]{ABK}, that proposition applies with~$s=\nf14$~\eqref{e.gamma.small}. It bounds every moment of this defect, uniformly in~$z$ by stationarity.
+
+So~$\shom_m(\nu)\lambda^{-1}_{\nf14,2}(z+\cu_m;\a_m)$ has bounded moments of every order, and so has~$H_{m,z}/\shom_m(\nu)$, by~\eqref{e.upper.shell.moments}. Since~$3^{\gamma m}\leq C\shom_m(\nu)$ by Lemma~\ref{l.shom.scaling}, we multiply~\eqref{e.cell.sensitivity} by~$3^{\gamma m}$ and apply H\"older's inequality. By~\ref{a.j.iso}, the reversed stream has the same law.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.gradient.estimate}]
+Let~$\gamma<a\leq\nf12$ and~$\delta>0$. For~$i\in\N_0$, let
+\begin{equation}
+\label{e.cell.factors}
+K_i\coloneqq2+2\sup\,3^{an-\delta M}\bigl|\s_*^{-1}(z+\cu_n;2^{-i}\Id\pm\ktilde)\bigr|\,,
+\end{equation}
+where the supremum is over~$M\in\N$, the integers~$n\leq0$, the points~$z\in3^n\Zd\cap\cu_M$ and the two signs.
+
+We first show that, almost surely, these numbers are finite and have the two properties of the statement, for all~$a$ and~$\delta$ at once. For given~$M$ and~$n$ there are~$3^{d(M-n)}$ points~$z$. Bounding the supremum by the sum, we obtain from~\eqref{e.cell.moments}, for every~$p\geq1$, a constant~$C(p,d,\cstar,\gamma)<\infty$ such that, for every~$i\in\N_0$,
+\begin{equation*}
+\E\bigl[K_i^p\bigr]\leq C\Bigl(1+\sum_{M\geq1}3^{(d-p\delta)M}\sum_{n\leq0}3^{(p(a-\gamma)-d)n}\Bigr)\,.
+\end{equation*}
+Both series converge if~$p>\max\{d/\delta,d/(a-\gamma)\}$, and we fix such a~$p$. Fatou's lemma then gives~$\liminf_iK_i<\infty$ almost surely. Since~$\P[K_i>(1+i)^2]\leq C(1+i)^{-2p}$ is summable in~$i$, the Borel--Cantelli lemma gives~$K_i\leq(1+i)^2$ for all large~$i$, almost surely.
+
+These properties hold almost surely for all rational~$a$ and~$\delta$ at once. For general~$a$ and~$\delta$ there are rational~$a'\in(\gamma,a]$ and~$\delta'\in(0,\delta]$. Since~$n\leq0$ and~$M\geq1$, we have~$3^{an-\delta M}\leq3^{a'n-\delta'M}$, so~$K_i$ is at most the number defined with~$(a',\delta')$.
+
+Now let~$i$, $\nu$, $M$, $v$ and~$j$ be as in the statement, and let~$K=3^{\delta M}K_i$. By the comparison of two viscosities before Lemma~\ref{l.cell.moments} and by~\eqref{e.cell.factors}, for both signs, every integer~$n\leq0$ and every~$z\in3^n\Zd\cap\cu_M$,
+\begin{equation*}
+\bigl|\s_*^{-1}(z+\cu_n;\nu\Id\pm\ktilde)\bigr|\leq2\,\bigl|\s_*^{-1}(z+\cu_n;2^{-i}\Id\pm\ktilde)\bigr|\leq K3^{-an}\,.
+\end{equation*}
+So Lemma~\ref{l.cell} applies on every triadic subcube~$Q$ of~$\cu_M$ of side length~$r=3^n$, $n\leq0$. The left side of~\eqref{e.gradient.cells} is~$\|\mathscr P_n\nabla v\|_{L^2(U)}$, and the root of the sum of the squares of~\eqref{e.cell.pairing} over the cubes~$Q\subseteq U$ gives~\eqref{e.gradient.cells}.
+
+For~\eqref{e.gradient.sobolev}, let~$0<s<1-\nf a2$ and~$V\in H^{1-s}(\Rd;\Rd)$. By~\eqref{e.cells.telescope} on~$\cu_M$, with~$l=0$ and~$V'=\nabla v$,
+\begin{equation*}
+\int_{\cu_M}\nabla v\cdot V=\int_{\cu_M}\mathscr P_0\nabla v\cdot\mathscr P_0V+\sum_{n<0}\int_{\cu_M}\mathscr P_n\nabla v\cdot\bigl(\mathscr P_n-\mathscr P_{n+1}\bigr)V\,.
+\end{equation*}
+By~\eqref{e.gradient.cells} with~$U=\cu_M$ and~$r=1$, the first term is at most~$C(d)$ times the bracket of~\eqref{e.gradient.sobolev} times~$\|V\|_{L^2(\Rd)}$. By~\eqref{e.gradient.cells} with~$r=3^n$ and by~\eqref{e.cells.fractional}, the term of index~$n<0$ is at most
+\begin{equation*}
+C(d,s)\Bigl(3^{(1-s-\frac a2)n}K^{\nf12}\mathscr E_\nu(v,j)^{\nf12}+3^{(2-s-a)n}K\|\nabla\cdot j\|_2\Bigr)\|V\|_{H^{1-s}(\Rd)}\,.
+\end{equation*}
+Both exponents are positive, because~$s<1-\nf a2$. Summing the two geometric series bounds the integral by the right side of~\eqref{e.gradient.sobolev} times~$\|V\|_{H^{1-s}(\Rd)}$. The constant does not depend on~$M$, because the sum starts at the unit cells. Since~$H^{s-1}(\Rd)$ is the dual of~$H^{1-s}(\Rd)$, this is~\eqref{e.gradient.sobolev}.
+\end{proof}
+
+We also use the estimate for tests which vary on the scale~$r$. In the setting of Proposition~\ref{p.gradient.estimate}, for every~$V\in H^1(U;\Rd)$,
+\begin{equation}
+\label{e.gradient.tests}
+\Bigl|\int_U\nabla v\cdot V\Bigr|\leq C(d)\Bigl(K^{\nf12}r^{-\nf a2}\mathscr E_\nu(v,j;U)^{\nf12}+Kr^{1-a}\|\nabla\cdot j\|_{L^2(U)}\Bigr)\bigl(\|V\|_{L^2(U)}+r\|\nabla V\|_{L^2(U)}\bigr)\,.
+\end{equation}
+Indeed, let~$r=3^l$, and consider~\eqref{e.cells.telescope} with~$V'=\nabla v$. Its first term is at most the left side of~\eqref{e.gradient.cells} times~$\|V\|_{L^2(U)}$. By~\eqref{e.cells.poincare} and by~\eqref{e.gradient.cells} at the side length~$3^n$, the term of index~$n<l$ is at most
+\begin{equation*}
+C(d)\Bigl(3^{(1-\frac a2)n}K^{\nf12}\mathscr E_\nu(v,j;U)^{\nf12}+3^{(2-a)n}K\|\nabla\cdot j\|_{L^2(U)}\Bigr)\|\nabla V\|_{L^2(U)}\,,
+\end{equation*}
+and the sum of these bounds over~$n<l$ is at most the same expression with~$n=l$.
+
+\subsection{The killed generator}
+\label{ss.currents.stopped}
+
+We identify the generator of the limit process killed on leaving a cube. From now on, the sample belongs to~$\Omega_*$ and to the events of Propositions~\ref{p.closed.cube} and~\ref{p.gradient.estimate}. Fix~$M\in\N$. For~$\lambda>0$ and both signs, Proposition~\ref{p.closed.cube} gives the limits~$R^{\pm\k,\cu_M}_{0,\lambda}$ of the killed resolvents, which Part~I writes~$R^{\pm\k,M}_{0,\lambda}$. They are bounded operators on~$L^2(\cu_M)$, the operators for the two signs are adjoint, and there are an exponent~$\kappa_2(d,\cstar)>0$ and a random constant~$C<\infty$, which depends on~$M$ and~$\lambda$, such that, for every~$0<\nu\leq1$,
+\begin{equation}
+\label{e.killed.rate}
+\bigl\|R^{\pm\k,\cu_M}_{\nu,\lambda}-R^{\pm\k,\cu_M}_{0,\lambda}\bigr\|_{L^2(\cu_M)\to L^2(\cu_M)}\leq C\nu^{\kappa_2}\,.
+\end{equation}
+
+Functions on~$\cu_M$ are extended by zero to~$\Rd$, and~$\tau(\cu_M)$ is the exit time~$\tau_M$ of Part~I. For a bounded Borel function~$f$, $t\geq0$ and~$x\in\Rd$, the semigroup of the killed process is
+\begin{equation*}
+P^M_tf(x)\coloneqq\Elim^{\k,x}\bigl[f(X_t)\indc_{\{t<\tau(\cu_M)\}}\bigr]\,,
+\end{equation*}
+and~$P_tf(x)=\Elim^{\k,x}[f(X_t)]$, as in Section~\ref{ss.limit.semigroups}.
+
+\begin{lemma}[The killed semigroup]
+\label{l.killed.semigroup}
+For every~$M\in\N$, the family~$(P^M_t)_{t\geq0}$ extends to a strongly continuous contraction semigroup on~$L^2(\cu_M)$. Its generator~$L_M$ satisfies~$(\lambda-L_M)^{-1}=R^{\k,\cu_M}_{0,\lambda}$ for every~$\lambda>0$. The adjoint~$L_M^*$ is the generator of the killed semigroup of the stream~$-\k$, and~$(\lambda-L_M^*)^{-1}=R^{-\k,\cu_M}_{0,\lambda}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l.diss.invariance}(i), $\int_{\Rd}P_tg\,dx=\int_{\Rd}g\,dx$ for every nonnegative Borel function~$g$, and Jensen's inequality gives~$|P^M_tf|^2\leq P_t|f|^2$. So~$P^M_t$ is a contraction of~$L^2(\cu_M)$, and the Markov property gives the semigroup property. For~$f\in C_c(\cu_M)$, path continuity gives~$P^M_tf\to f$ pointwise as~$t\downarrow0$, and by contraction~$\|P^M_tf-f\|_2^2\leq2\langle f-P^M_tf,f\rangle\to0$. Density gives strong continuity.
+
+For~$f\in C_c(\cu_M)$, Fubini's theorem and~\eqref{e.killed.identification} give~$\int_0^\infty e^{-\lambda t}P^M_tf\,dt=R^{\k,\cu_M}_{0,\lambda}f$ on~$\cu_M$. The left side is~$(\lambda-L_M)^{-1}f$~\cite[Section~1.3]{Pazy83}, and both operators are bounded on~$L^2(\cu_M)$, so they agree. The resolvent of~$L_M^*$ is the adjoint of that of~$L_M$, which is~$R^{-\k,\cu_M}_{0,\lambda}$. By the first part for the stream~$-\k$, this is the resolvent of the generator of its killed semigroup, and a closed operator is determined by its resolvent.
+\end{proof}
+
+\subsection{The relaxed energy and the limit of the currents}
+\label{ss.currents.limit}
+
+We prove Proposition~\ref{p.currents}. In this subsection~$M\in\N$ is fixed, a \emph{trial} is an admissible pair~$(v,j)$ on~$\cu_M$ in the sense of Section~\ref{ss.intro.generator}, and~$w=-\nabla\cdot j$ is its source. At a fixed viscosity, a trial is determined by two functions which can be prescribed freely: a combination of the potential and the source, and the defect of the current. The energy is the sum of their squared norms, and the potential depends on them through the killed resolvent. This turns the relaxation~\eqref{e.intro.current.relaxation} into a quadratic problem for the limit of the resolvents.
+
+For~$\lambda>0$ and~$\nu\geq0$ we write~$R_\nu$ for~$R^{\k,\cu_M}_{\nu,\lambda}$, so that~$R_\nu^*=R^{-\k,\cu_M}_{\nu,\lambda}$, by Lemma~\ref{l.cube.resolvent}(i) and Proposition~\ref{p.closed.cube}. For~$\nu>0$ and~$b\in L^2(\cu_M;\Rd)$, let~$T_\nu b\in H^1_0(\cu_M)$ be the solution~$z$ of
+\begin{equation*}
+\lambda z-\nabla\cdot(\nu\Id+\ktilde)\nabla z=\sqrt\nu\,\nabla\cdot b\,,
+\end{equation*}
+that is, of~\eqref{e.killed.weak} with~$f=0$ and~$\g=\sqrt\nu\,b$.
+
+\begin{lemma}[Loads and residuals]
+\label{l.trials}
+Let~$\lambda,\nu>0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let~$(v,j)$ be a trial with source~$w$, and let~$p\coloneqq\lambda v+w$ and~$b\coloneqq\nu^{-\nf12}(j-(\nu\Id+\ktilde)\nabla v)$. Then~$v=R_\nu p+T_\nu b$ and
+\begin{equation}
+\label{e.trials.energy}
+\lambda\|v\|_2^2+\lambda^{-1}\|w\|_2^2+\mathscr E_\nu(v,j)=\lambda^{-1}\|p\|_2^2+\|b\|_2^2\,.
+\end{equation}
+Conversely, for every~$p\in L^2(\cu_M)$ and~$b\in L^2(\cu_M;\Rd)$, the potential~$v=R_\nu p+T_\nu b$ and the current~$j=(\nu\Id+\ktilde)\nabla v+\sqrt\nu\,b$ form a trial for which these identities hold.
+
+\item The adjoint of~$T_\nu$ is~$h\mapsto-\sqrt\nu\,\nabla R_\nu^*h$, and
+\begin{equation}
+\label{e.trials.D}
+T_\nu T_\nu^*=\tfrac12\bigl(R_\nu+R_\nu^*\bigr)-\lambda R_\nu R_\nu^*\,,\qquad0\leq T_\nu T_\nu^*\leq(4\lambda)^{-1}\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+We call~$p$ the \emph{load} and~$b$ the \emph{residual} of the trial.
+
+\begin{proof}
+The residual is the difference of~$\nu^{-\nf12}(j-\ktilde\nabla v)$ and~$\nu^{\nf12}\nabla v$. Since~$\ktilde$ is antisymmetric and~$v$ vanishes on the boundary, expanding the square gives
+\begin{equation*}
+\|b\|_2^2=\mathscr E_\nu(v,j)-2\langle j-\ktilde\nabla v,\nabla v\rangle=\mathscr E_\nu(v,j)-2\langle v,w\rangle\,.
+\end{equation*}
+Adding~$\lambda^{-1}\|p\|_2^2=\lambda\|v\|_2^2+2\langle v,w\rangle+\lambda^{-1}\|w\|_2^2$, we obtain~\eqref{e.trials.energy}. The current~$j=(\nu\Id+\ktilde)\nabla v+\sqrt\nu\,b$ has the divergence~$-w=\lambda v-p$. So~$v$ is the solution in~$H^1_0(\cu_M)$ of
+\begin{equation*}
+\lambda v-\nabla\cdot(\nu\Id+\ktilde)\nabla v=p+\sqrt\nu\,\nabla\cdot b\,,
+\end{equation*}
+which is~$R_\nu p+T_\nu b$. Conversely, for given~$p$ and~$b$, this equation for the potential~$R_\nu p+T_\nu b$ shows that the current of the statement has its divergence in~$L^2(\cu_M)$. So the pair is a trial, with the load~$p$ and the residual~$b$.
+
+For~(ii), let~$h\in L^2(\cu_M)$ and~$b\in L^2(\cu_M;\Rd)$, and let~$y=R_\nu^*h$ and~$z=T_\nu b$. We test the equation of~$y$, whose coefficient is~$\nu\Id-\ktilde$, with~$z$, and the equation of~$z$ with~$y$:
+\begin{equation*}
+\langle h,z\rangle=\lambda\langle y,z\rangle+\int_{\cu_M}\nabla y\cdot(\nu\Id+\ktilde)\nabla z=-\sqrt\nu\,\langle b,\nabla y\rangle\,.
+\end{equation*}
+This is the formula for~$T_\nu^*$. With the energy identity of~$y$, it gives
+\begin{equation*}
+\langle h,T_\nu T_\nu^*h\rangle=\nu\|\nabla y\|_2^2=\langle h,y\rangle-\lambda\|y\|_2^2=\frac{\|h\|_2^2}{4\lambda}-\lambda\Bigl\|y-\frac h{2\lambda}\Bigr\|_2^2\,.
+\end{equation*}
+The third expression is the quadratic form of the operator on the right of~\eqref{e.trials.D}, and the first and the last give the two bounds.
+\end{proof}
+
+For~$\nu\geq0$, let
+\begin{equation*}
+D_\nu\coloneqq\tfrac12\bigl(R_\nu+R_\nu^*\bigr)-\lambda R_\nu R_\nu^*\,,
+\end{equation*}
+so that~$D_\nu=T_\nu T_\nu^*$ for~$\nu>0$. By~\eqref{e.killed.rate}, $D_\nu\to D_0$ in the operator norm as~$\nu\downarrow0$, and therefore~$0\leq D_0\leq(4\lambda)^{-1}$.
+
+\begin{proposition}[The relaxed energy]
+\label{p.relaxed.energy}
+Let~$M\in\N$ and~$u,w\in L^2(\cu_M)$. Then, with both sides possibly infinite,
+\begin{equation}
+\label{e.relaxed.dual}
+\Phi_\k(u,w)=\langle u,w\rangle+\frac12\sup_{z\in D(L_M^*)}\Bigl(\langle z,L_M^*z\rangle-2\langle u,L_M^*z\rangle-2\langle w,z\rangle\Bigr)\,,
+\end{equation}
+and, for every~$\lambda>0$,
+\begin{equation}
+\label{e.relaxed.gap}
+\Phi_\k(u,w)-\langle u,w\rangle\geq2\lambda\,\bigl\|u-(\lambda-L_M)^{-1}(\lambda u+w)\bigr\|_2^2\,.
+\end{equation}
+Moreover, for every~$\lambda>0$ and all viscosities~$0<\nu_n\to0$, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Trials~$(v_n,j_n)$ at the viscosities~$\nu_n$ with~$(v_n,w_n)\rightharpoonup(u,w)$ in~$L^2(\cu_M)^2$ satisfy~\eqref{e.intro.current.lower.bound}.
+
+\item If~$\Phi_\k(u,w)<\infty$, there are trials~$(v_n,j_n)$ at the viscosities~$\nu_n$ such that~$\lambda v_n+w_n=\lambda u+w$ for every~$n$, $(v_n,w_n)\to(u,w)$ in~$L^2(\cu_M)^2$ and
+\begin{equation}
+\label{e.relaxed.recovery}
+\lim_{n\to\infty}\Bigl(\lambda\|v_n\|_2^2+\lambda^{-1}\|w_n\|_2^2+\mathscr E_{\nu_n}(v_n,j_n)\Bigr)=\lambda\|u\|_2^2+\lambda^{-1}\|w\|_2^2+2\Phi_\k(u,w)\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+The semigroup of~$L_M^*$ is a contraction, so~$-\langle z,L_M^*z\rangle\geq0$: it is the dissipation of~$z$ under the killed process of the reversed stream. The supremum in~\eqref{e.relaxed.dual} is nonnegative, since~$z=0$ is admissible, and it vanishes if the linear terms cancel.
+
+\begin{lemma}[Graph of the killed generator]
+\label{l.killed.graph}
+For every~$M\in\N$ and~$u,w\in L^2(\cu_M)$,
+\begin{equation}
+\label{e.killed.graph}
+\Phi_\k(u,w)=\langle u,w\rangle\qquad\Longleftrightarrow\qquad u\in D(L_M)\ \text{and}\ -L_Mu=w\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If~$\Phi_\k(u,w)=\langle u,w\rangle$, then~$u=(\lambda-L_M)^{-1}(\lambda u+w)$ by~\eqref{e.relaxed.gap}, which is the right side of~\eqref{e.killed.graph}. Conversely, if~$u\in D(L_M)$ and~$-L_Mu=w$, then~$\langle u,L_M^*z\rangle=-\langle w,z\rangle$ for every~$z\in D(L_M^*)$. So the supremum in~\eqref{e.relaxed.dual} is that of~$\langle z,L_M^*z\rangle$, which is zero.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.relaxed.energy}]
+Fix~$\lambda>0$, and let~$R_\nu$, $T_\nu$ and~$D_\nu$ be as above. Let~$p=\lambda u+w$ and~$q=u-R_0p$, and for~$h\in L^2(\cu_M)$ let
+\begin{equation*}
+F(h)\coloneqq2\langle q,h\rangle-\langle h,D_0h\rangle
+\qand
+S\coloneqq\sup_{h\in L^2(\cu_M)}F(h)\in[0,\infty]\,.
+\end{equation*}
+We show that the lower limit in~(i) is at least~$\lambda^{-1}\|p\|_2^2+S$ (Step~1), that the trials of~(ii) attain this value (Step~2), and that~$S=2(\Phi_\k(u,w)-\langle u,w\rangle)$ (Step~3). Step~4 rewrites~$S$ through the generator. The heart of the proof is Step~2, in which the operator~$D_0$ need not have a closed range.
+
+\emph{Step 1.} We prove that trials as in~(i) satisfy
+\begin{equation}
+\label{e.relaxed.lower}
+\liminf_{n\to\infty}\Bigl(\lambda\|v_n\|_2^2+\lambda^{-1}\|w_n\|_2^2+\mathscr E_{\nu_n}(v_n,j_n)\Bigr)\geq\lambda^{-1}\|p\|_2^2+S\,.
+\end{equation}
+Let~$p_n$ and~$b_n$ be their loads and residuals. By~\eqref{e.trials.energy}, the expression under the lower limit is~$\lambda^{-1}\|p_n\|_2^2+\|b_n\|_2^2$. The loads converge weakly to~$p$, and~$R_{\nu_n}^*\to R_0^*$ in the operator norm, so~$R_{\nu_n}p_n\rightharpoonup R_0p$. Hence~$T_{\nu_n}b_n=v_n-R_{\nu_n}p_n$ converges weakly to~$q$. For every~$h\in L^2(\cu_M)$, expanding~$\|b_n-T_{\nu_n}^*h\|_2^2\geq0$ gives
+\begin{equation*}
+\|b_n\|_2^2\geq2\langle T_{\nu_n}b_n,h\rangle-\langle h,D_{\nu_n}h\rangle\longrightarrow F(h)\,.
+\end{equation*}
+Since the norm is weakly lower semicontinuous, \eqref{e.relaxed.lower} follows by taking the supremum over~$h$.
+
+\emph{Step 2.} We assume that~$S<\infty$ and construct, along the prescribed viscosities, trials with the load~$p$ whose potentials~$v_n$ converge to~$u$ in~$L^2(\cu_M)$ and whose residuals satisfy
+\begin{equation}
+\label{e.relaxed.attained}
+\lim_{n\to\infty}\|b_n\|_2^2=S\,.
+\end{equation}
+Their sources~$w_n=p-\lambda v_n$ then converge to~$w$. For a fixed~$h$, the trials with the load~$p$ and the residuals~$T_{\nu_n}^*h$ have the potentials~$R_{\nu_n}p+D_{\nu_n}h$, which converge to~$R_0p+D_0h$, and the squared norms of their residuals are~$\langle h,D_{\nu_n}h\rangle$, which converge to~$\langle h,D_0h\rangle$. By a diagonal choice, it therefore suffices to find~$h_k\in L^2(\cu_M)$ such that, as~$k\to\infty$,
+\begin{equation}
+\label{e.relaxed.maximizing}
+D_0h_k\to q\quad\text{in }L^2(\cu_M)
+\qand
+\langle h_k,D_0h_k\rangle\to S\,.
+\end{equation}
+
+Let~$h_k$ be such that~$F(h_k)\to S$. Replacing~$h_k$ by its multiple~$th_k$ at which~$t\mapsto F(th_k)$ is largest, which does not decrease~$F(h_k)$, we may assume that~$\langle h_k,D_0h_k\rangle=\langle q,h_k\rangle=F(h_k)$; if~$\langle h_k,D_0h_k\rangle=0$, then~$\langle q,h_k\rangle=0$ because~$S<\infty$, and we replace~$h_k$ by zero. This gives the second limit in~\eqref{e.relaxed.maximizing}. For the first, let~$h\in L^2(\cu_M)$ and~$g=q-D_0h$. Since~$D_0\leq(4\lambda)^{-1}$,
+\begin{equation*}
+S\geq F(h+4\lambda g)=F(h)+8\lambda\|g\|_2^2-16\lambda^2\langle g,D_0g\rangle\geq F(h)+4\lambda\|g\|_2^2\,.
+\end{equation*}
+Hence~$4\lambda\|q-D_0h_k\|_2^2\leq S-F(h_k)$, which tends to zero.
+
+\emph{Step 3.} We show that~$S=2(\Phi_\k(u,w)-\langle u,w\rangle)$, with both sides possibly infinite. Suppose first that~$\Phi_\k(u,w)<\infty$, and let~$\eps>0$. By~\eqref{e.intro.current.relaxation}, there are trials~$(v_n,j_n)$ with~$(v_n,w_n,j_n-\ktilde\nabla v_n)\to(u,w,0)$ in~$L^2$ for which the products of~$A_n=\|\nabla v_n\|_2$ and~$B_n=\|j_n-\ktilde\nabla v_n\|_2$ converge to a number which is at most~$\Phi_\k(u,w)+\eps$. Let
+\begin{equation*}
+\nu_n\coloneqq\frac{B_n+n^{-1}(1+A_n)^{-1}}{1+A_n}\,.
+\end{equation*}
+Then~$\nu_n\to0$, and bounding the two terms of the energy separately gives
+\begin{equation*}
+\mathscr E_{\nu_n}(v_n,j_n)=\nu_nA_n^2+\nu_n^{-1}B_n^2\leq\Bigl(A_nB_n+\frac1n\Bigr)+(1+A_n)B_n\,.
+\end{equation*}
+So the upper limit of these energies is at most~$2\Phi_\k(u,w)+2\eps$. Since~$\lambda\|u\|_2^2+\lambda^{-1}\|w\|_2^2=\lambda^{-1}\|p\|_2^2-2\langle u,w\rangle$ and the trials converge strongly, \eqref{e.relaxed.lower} gives~$S\leq2\Phi_\k(u,w)+2\eps-2\langle u,w\rangle$, and~$\eps$ is arbitrary.
+
+Conversely, suppose that~$S<\infty$, and take the trials of Step~2 along the viscosities~$\nu_n=1/n$. By~\eqref{e.trials.energy} and~\eqref{e.relaxed.attained}, their energies converge to~$S+2\langle u,w\rangle$. So~$B_n^2\leq\nu_n\mathscr E_{\nu_n}(v_n,j_n)$ tends to zero, and these trials may be used in~\eqref{e.intro.current.relaxation}. Since~$2A_nB_n\leq\mathscr E_{\nu_n}(v_n,j_n)$, we obtain~$2\Phi_\k(u,w)\leq S+2\langle u,w\rangle$.
+
+With this identity, \eqref{e.relaxed.lower} is~\eqref{e.intro.current.lower.bound}, and the trials of Step~2 satisfy~\eqref{e.relaxed.recovery}, by~\eqref{e.trials.energy} and~\eqref{e.relaxed.attained}.
+
+\emph{Step 4.} We prove~\eqref{e.relaxed.dual} and~\eqref{e.relaxed.gap}. By Lemma~\ref{l.killed.semigroup}, $R_0=(\lambda-L_M)^{-1}$ and~$R_0^*=(\lambda-L_M^*)^{-1}$. So, as~$h$ ranges over~$L^2(\cu_M)$, the function~$z=R_0^*h$ ranges over~$D(L_M^*)$, with~$h=\lambda z-L_M^*z$, and
+\begin{equation*}
+\langle q,h\rangle=\langle u,h\rangle-\langle p,z\rangle=-\langle u,L_M^*z\rangle-\langle w,z\rangle\,,
+\qquad
+\langle h,D_0h\rangle=\langle h,z\rangle-\lambda\|z\|_2^2=-\langle z,L_M^*z\rangle\,.
+\end{equation*}
+Hence~$S$ is the supremum in~\eqref{e.relaxed.dual}, and Step~3 gives~\eqref{e.relaxed.dual}. Finally, since~$D_0\leq(4\lambda)^{-1}$, we have~$S\geq F(4\lambda q)\geq4\lambda\|q\|_2^2$, which is~\eqref{e.relaxed.gap}.
+\end{proof}
+
+The second ingredient of Proposition~\ref{p.currents} is a bound for the potentials which does not degenerate with the viscosity. Let~$s_\gamma=1-\gamma/2$, as in Theorem~\ref{t.domain}.
+
+\begin{lemma}[Sobolev bounds uniform in the viscosity]
+\label{l.uniform.sobolev}
+Let~$M\in\N$ and~$0<s<s_\gamma$. There is a constant~$C<\infty$, which depends on the stream, $M$ and~$s$, such that every trial~$(v,j)$ at every viscosity~$0<\nu\leq1$, with source~$w$, satisfies
+\begin{equation}
+\label{e.uniform.sobolev}
+\|\widetilde v\|_{H^s(\Rd)}\leq C\bigl(\|v\|_2^2+\|w\|_2^2+\mathscr E_\nu(v,j)\bigr)^{\nf12}\,,
+\end{equation}
+where~$\widetilde v$ is the extension of~$v$ by zero.
+\end{lemma}
+
+\begin{proof}
+The inequality is homogeneous, so we consider the trials in the \emph{unit ball}, those for which the bracket in~\eqref{e.uniform.sobolev} is at most one. Lemma~\ref{l.trials} computes the supremum over this ball of a linear functional of the potential through the resolvent. On low frequencies we compare the resolvent with its limit, by~\eqref{e.killed.rate}. On high frequencies we use the gradient estimate, whose logarithmic growth as~$\nu\downarrow0$ is absorbed by a power of the frequency.
+
+In this proof~$\lambda=1$, and for~$\nu\geq0$ and~$h\in L^2(\cu_M)$ we let~$m_\nu(h)\coloneqq\langle h,R_\nu h\rangle$. Let~$\nu>0$. By Lemma~\ref{l.trials}, the unit ball at the viscosity~$\nu$ consists of the trials with~$\|p\|_2^2+\|b\|_2^2\leq1$, and their potentials satisfy~$\langle h,v\rangle=\langle R_\nu^*h,p\rangle+\langle T_\nu^*h,b\rangle$. Since the load and the residual are arbitrary, \eqref{e.trials.D} gives
+\begin{equation}
+\label{e.uniform.support}
+\sup\bigl\{\langle h,v\rangle^2\,:\,(v,j)\text{ in the unit ball at the viscosity }\nu\bigr\}=\|R_\nu^*h\|_2^2+\|T_\nu^*h\|_2^2=m_\nu(h)\,.
+\end{equation}
+
+Fix~$t\in(s,s_\gamma)$ and~$a\in(\gamma,\nf12]$ with~$a<2(1-t)$, and let~$K_i$ be the numbers of Proposition~\ref{p.gradient.estimate} for this~$a$ and~$\delta=1$. In the rest of the proof,~$C<\infty$ depends on the stream and on~$(M,s,t,a)$.
+
+Let~$(v,j)$ be in the unit ball at a viscosity~$\nu\in[2^{-i-1},2^{-i}]$, $i\in\N_0$. Its energy and the norm of~$\nabla\cdot j$ are at most one, and~$\nabla\widetilde v=\indc_{\cu_M}\nabla v$ because~$v$ vanishes on the boundary. Since~$t<1-\nf a2$, \eqref{e.gradient.sobolev} gives
+\begin{equation}
+\label{e.uniform.coarse}
+\|\widetilde v\|_{H^t(\Rd)}\leq\|v\|_2+\|\nabla\widetilde v\|_{H^{t-1}(\Rd)}\leq C3^MK_i\,.
+\end{equation}
+Let~$i_k\uparrow\infty$ be integers with~$\sup_kK_{i_k}<\infty$. For~$g\in L^2(\Rd)$, we apply~\eqref{e.uniform.support} at the viscosity~$2^{-i_k}$ to the restriction of~$g$ to~$\cu_M$, bound~$\int_{\Rd}g\widetilde v$ by~\eqref{e.uniform.coarse} and duality, and let~$k\to\infty$:
+\begin{equation*}
+m_0\bigl(g|_{\cu_M}\bigr)=\lim_{k\to\infty}m_{2^{-i_k}}\bigl(g|_{\cu_M}\bigr)\leq C\|g\|_{H^{-t}(\Rd)}^2\,.
+\end{equation*}
+By~\eqref{e.killed.rate}, $|m_\nu(h)-m_0(h)|\leq C\nu^{\kappa_2}\|h\|_2^2$. So~\eqref{e.uniform.support} gives, for every trial in the unit ball at a viscosity~$0<\nu\leq1$ and every~$g\in L^2(\Rd)$,
+\begin{equation}
+\label{e.uniform.duality}
+\Bigl|\int_{\Rd}g\,\widetilde v\Bigr|^2\leq C\bigl(\|g\|_{H^{-t}(\Rd)}^2+\nu^{\kappa_2}\|g\|_{L^2(\Rd)}^2\bigr)\,.
+\end{equation}
+
+Let~$N\coloneqq\nu^{-\kappa_2/(2s)}\geq1$. If the Fourier transform of~$g$ vanishes outside the ball~$\{|\xi|\leq N\}$, then~$\|g\|_{H^{-t}}\leq\|g\|_{H^{-s}}$ and~$\|g\|_{L^2}^2\leq2N^{2s}\|g\|_{H^{-s}}^2$, and~$N^{2s}\nu^{\kappa_2}=1$. So~\eqref{e.uniform.duality} bounds~$|\int g\widetilde v|$ by~$C\|g\|_{H^{-s}(\Rd)}$, and by duality the part of~$\widetilde v$ with frequencies in this ball has norm at most~$C$ in~$H^s(\Rd)$. On the complement,~$(1+|\xi|^2)^s\leq N^{2(s-t)}(1+|\xi|^2)^t$. So, by~\eqref{e.uniform.coarse} and since~$K_i\leq C(1+i)^2$, the remaining part of~$\widetilde v$ has norm at most
+\begin{equation*}
+N^{s-t}\,C(1+i)^2=C\nu^{\kappa_2(t-s)/(2s)}(1+i)^2
+\end{equation*}
+in~$H^s(\Rd)$, which is bounded because~$\nu\leq2^{-i}$.
+\end{proof}
+
+By~\eqref{e.ktilde.modulus}, the stream is H\"older continuous on bounded sets with every exponent~$\varsigma<\gamma$, and we multiply distributions by it through the following estimate. For~$0<\sigma<\varsigma\leq1$, every bounded~$b\in C^{0,\varsigma}(\Rd)$ and every~$\varphi\in H^\sigma(\Rd)$,
+\begin{equation}
+\label{e.domain.mult}
+\|b\varphi\|_{H^\sigma(\Rd)}\leq C(d,\sigma,\varsigma)\bigl(\|b\|_{L^\infty(\Rd)}+[b]_{C^{0,\varsigma}(\Rd)}\bigr)\|\varphi\|_{H^\sigma(\Rd)}\,,
+\end{equation}
+by the Gagliardo form of the norm, and the same bound holds in~$H^{-\sigma}(\Rd)$, by duality.
+
+\begin{proof}[Proof of Proposition~\ref{p.currents}]
+The inequality in~(i) and assertion~(ii) are contained in Proposition~\ref{p.relaxed.energy}. By~\eqref{e.relaxed.gap} and Lemma~\ref{l.killed.semigroup}, the equality~$\Phi_\k(u,w)=\langle u,w\rangle$ implies~$u=R^{\k,\cu_M}_{0,\lambda}(\lambda u+w)$, and the converse is contained in Lemma~\ref{l.killed.graph}. This is~(iii).
+
+It remains to prove the convergence of the currents in~(i). Let the trials be as there, with bounded energies, and fix~$s$ and~$\varsigma$ with~$1-\gamma<s<s_\gamma$ and~$1-s<\varsigma<\gamma$. The potentials and the sources are bounded in~$L^2(\cu_M)$. By Lemma~\ref{l.uniform.sobolev}, the extensions~$\widetilde v_n$ are therefore bounded in~$H^s(\Rd)$ for large~$n$, and they converge weakly in this space to~$\widetilde u$, because~$v_n\rightharpoonup u$ in~$L^2(\cu_M)$.
+
+Let~$\psi\in C_c^\infty(\Rd;\Rd)$. The field~$\ktilde^t\psi$ belongs to~$H^{1-s}(\Rd)$, by~\eqref{e.domain.mult} for the product of~$\psi$ and the stream, cut off outside the support of~$\psi$. Since~$\|j_n-\ktilde\nabla v_n\|_2^2\leq\nu_n\mathscr E_{\nu_n}(v_n,j_n)$ tends to zero and~$\nabla\widetilde v_n=\indc_{\cu_M}\nabla v_n$,
+\begin{equation*}
+\int_{\cu_M}j_n\cdot\psi=\bigl\langle\nabla\widetilde v_n,\ktilde^t\psi\bigr\rangle+o(1)\longrightarrow\bigl\langle\nabla\widetilde u,\ktilde^t\psi\bigr\rangle\,,
+\end{equation*}
+where the brackets are the pairing of~$H^{s-1}(\Rd)$ with~$H^{1-s}(\Rd)$. So the currents, extended by zero, converge in~$\mathcal D'(\Rd)$ to the distribution~$J=\ktilde\nabla\widetilde u$ whose pairing with~$\psi$ is the right side. It depends only on~$u$ and the stream.
+\end{proof}
+
+Since the potentials~$\widetilde v_n$ are supported in~$\overline\cu_M$ and bounded in~$H^{s}(\Rd)$ for every~$s<s_\gamma$, they also converge to~$\widetilde u$ strongly in each of these spaces.
+
+\paragraph{Constants in the stream.} Adding a constant antisymmetric matrix~$\mathbf c$ to~$\ktilde$ maps the trials~$(v_n,j_n)$ to~$(v_n,j_n+\mathbf c\nabla v_n)$. This bijection preserves the residual~$j_n-\ktilde\nabla v_n$ and, by antisymmetry, the divergence, hence~$\Phi_\k$. Since~$v_n$ vanishes on~$\partial\cu_M$, the zero extension of~$\mathbf c\nabla v_n$ is~$\mathbf c\nabla\widetilde v_n$, which converges to~$\mathbf c\nabla\widetilde u$ in distributions. So the limit current gains~$\mathbf c\nabla\widetilde u$, as stated in Section~\ref{s.intro}.
+
+\subsection{The domain}
+\label{ss.currents.domain}
+
+We prove Proposition~\ref{p.domain} and the assertions stated after Theorem~\ref{t.domain}. Let~$G$ and~$L$ be as in that theorem; the generator exists by Lemma~\ref{l.diss.invariance}(ii) on~$\Rd$ and by Lemma~\ref{l.killed.semigroup} on~$\cu_M$. Let~$\iota$ be a smooth nonnegative function of unit mass supported in~$B_1$, and let~$\iota_\eps\coloneqq\eps^{-d}\iota(\cdot/\eps)$. The operator~$S_n$ of Section~\ref{ss.ideas.currents} is the convolution with~$\iota_{2^{-n}}$, taken at distance more than~$2^{-n}$ from the boundary of~$G$.
+
+At the exponent~$s_\gamma$, the proof rests on a bound for the commutator of~$S_n$ with the stream, which we state for a general matrix field. For~$\varphi\in H^s(\Rd)$ with~$s>1-\gamma$, the product~$\k'\nabla\varphi$ below is defined by duality, through~\eqref{e.domain.mult}, and~$[S_n,\k']\nabla\varphi\coloneqq S_n(\k'\nabla\varphi)-\k'\nabla S_n\varphi$.
+
+\begin{lemma}[Commutators at the critical exponent]
+\label{l.domain.endpoint}
+Let~$\k'\in L^\infty(\Rd;\R^{d\times d})$ satisfy
+\begin{equation}
+\label{e.domain.modulus}
+\sup_{l\in\N_0}\,\frac{2^{\gamma l}}{\sqrt{1+l}}\,\sup_{|y|\leq2^{-l}}\bigl\|\k'(\cdot+y)-\k'\bigr\|_{L^\infty(\Rd)}<\infty\,,
+\end{equation}
+and let~$\varphi\in L^2(\Rd)$ satisfy
+\begin{equation}
+\label{e.domain.endpoint}
+\int_{\Rd}|\hat\varphi(\xi)|^2\frac{(1+|\xi|^2)^{s_\gamma}}{\sqrt{\log(e+|\xi|)}}\,d\xi<\infty\,.
+\end{equation}
+Then
+\begin{equation*}
+\sum_{n\geq0}\frac1{1+n}\,\bigl\|[S_n,\k']\nabla\varphi\bigr\|_{L^2(\Rd)}\,\|\nabla S_n\varphi\|_{L^2(\Rd)}<\infty\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Here~$\|\cdot\|_2$ is the norm of~$L^2(\Rd)$, and~$C$ depends on~$d$, $\gamma$, $\iota$ and the supremum in~\eqref{e.domain.modulus}. We split~$\varphi$ into frequency bands: $\varphi_0$ is the part of~$\varphi$ with frequencies in~$\{|\xi|<2\}$ and, for~$l\geq1$, $\varphi_l$ is the part with frequencies in~$\{2^l\leq|\xi|<2^{l+1}\}$. Let
+\begin{equation*}
+\mathsf a_l\coloneqq(1+l)^{-\nf14}\,2^{s_\gamma l}\,\|\varphi_l\|_2\,.
+\end{equation*}
+On the band of index~$l$ we have~$\log(e+|\xi|)\leq C(1+l)$, so~\eqref{e.domain.endpoint} and Plancherel's theorem give~$\sum_l\mathsf a_l^2<\infty$.
+
+We first show that, for all~$l,n\geq0$,
+\begin{equation}
+\label{e.domain.piece.bound}
+\bigl\|[S_n,\k']\nabla\varphi_l\bigr\|_2\leq C\sqrt{1+\max\{l,n\}}\;2^{-\gamma\max\{l,n\}}\,2^l\,\|\varphi_l\|_2\,.
+\end{equation}
+Let first~$l\leq n$. The operator~$[S_n,\k']$ has the kernel~$\iota_{2^{-n}}(x-y)(\k'(y)-\k'(x))$, which vanishes if~$|x-y|>2^{-n}$. So, by~\eqref{e.domain.modulus}, its norm on~$L^2(\Rd)$ is at most~$C2^{-\gamma n}\sqrt{1+n}$, and~$\|\nabla\varphi_l\|_2\leq2^{l+1}\|\varphi_l\|_2$.
+
+Let now~$l>n$, and split~$\k'=(\k'-S_l\k')+S_l\k'$. By~\eqref{e.domain.modulus}, the first part is at most~$C2^{-\gamma l}\sqrt{1+l}$ in the supremum norm, so it contributes at most this number times~$2\|\nabla\varphi_l\|_2$. In the second part we integrate by parts to move the derivative off~$\varphi_l$. The derivative falls either on the kernel~$\iota_{2^{-n}}$, which gives an operator of norm at most~$C2^{(1-\gamma)n}\sqrt{1+n}$, or on the mollified field, whose gradient is at most~$C2^{(1-\gamma)l}\sqrt{1+l}$ in the supremum norm, because~$\int\nabla\iota=0$. Since~$n<l$, the three contributions are at most the right side of~\eqref{e.domain.piece.bound}.
+
+Next, the Fourier transform of~$\iota$ satisfies~$|\hat\iota(\xi)|\leq C(1+|\xi|)^{-2}$, so, for all~$l,n\geq0$,
+\begin{equation}
+\label{e.domain.piece.smooth}
+\|\nabla S_n\varphi_l\|_2\leq C\,2^l\,2^{-2\max\{l-n,0\}}\,\|\varphi_l\|_2\,.
+\end{equation}
+
+We sum over the bands. By~\eqref{e.domain.endpoint}, they sum to~$\varphi$ in~$H^s(\Rd)$ for every~$s<s_\gamma$, and for~$s>1-\gamma$ the operator~$[S_n,\k']\nabla$ is bounded from~$H^s(\Rd)$ to~$L^2(\Rd)$, by~\eqref{e.domain.modulus} and~\eqref{e.domain.mult}. So the norms of~$[S_n,\k']\nabla\varphi$ and of~$\nabla S_n\varphi$ are at most the sums over~$l$ of the left sides of~\eqref{e.domain.piece.bound} and~\eqref{e.domain.piece.smooth}. In these we insert~$\|\varphi_l\|_2=(1+l)^{\nf14}2^{-s_\gamma l}\mathsf a_l$, and use~$1-s_\gamma=\gamma/2$ and~$(1+l)/(1+n)\leq1+|l-n|$. This gives
+\begin{equation*}
+\frac{2^{\frac{\gamma n}2}}{(1+n)^{\nf34}}\bigl\|[S_n,\k']\nabla\varphi\bigr\|_2+\frac{2^{-\frac{\gamma n}2}}{(1+n)^{\nf14}}\|\nabla S_n\varphi\|_2\leq C\sum_{l\geq0}(1+|l-n|)^{\nf34}\,2^{-\frac{\gamma|l-n|}2}\,\mathsf a_l\,.
+\end{equation*}
+The right side is the convolution of a summable kernel with a square-summable sequence. By Young's inequality, each of the two terms on the left is square summable in~$n$. The terms of the series in the statement are the products of these two sequences, and the Cauchy--Schwarz inequality completes the proof.
+\end{proof}
+
+We now approximate a function~$u\in D(L)$ by viscous resolvents of~$f=u-Lu$. For~$\nu>0$, let
+\begin{equation}
+\label{e.domain.approx}
+v_\nu\coloneqq R^{\k,\cu_M}_{\nu,1}f\quad\text{if }G=\cu_M\,,
+\qquad
+v_\nu\coloneqq\int_0^\infty e^{-t}P^\nu_tf\,dt\quad\text{if }G=\Rd\,.
+\end{equation}
+We fix the exponents~$a=5\gamma/4$, which is at most~$\nf12$, and~$\delta=1$ in Proposition~\ref{p.gradient.estimate}, and integers~$i_k\uparrow\infty$ along which its numbers~$K_i$ are bounded, and we let~$\nu_k\coloneqq2^{-i_k}$. This sequence of viscosities depends only on the stream.
+
+\begin{lemma}[The current and the local dissipation]
+\label{l.local.dissipation}
+Let~$u\in D(L)$, and let~$f$ and~$v_\nu$ be as in~\eqref{e.domain.approx}. Then~$v_\nu\to u$ in~$L^2(G)$ as~$\nu\downarrow0$, and the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every~$s<s_\gamma$ and~$\delta>0$ there is a constant~$C(\k,s,\delta)<\infty$ such that, for every~$\rho\geq1$ and every~$\zeta\in C_c^\infty(B_\rho)$ whose support lies in~$G$,
+\begin{equation}
+\label{e.domain.cutoff}
+\|\zeta u\|_{H^s(\Rd)}\leq C\rho^\delta\bigl(\|\zeta\|_{L^\infty}+\|\nabla\zeta\|_{L^\infty}\bigr)\|f\|_2\,.
+\end{equation}
+If~$G$ is a cube, the extension~$\widetilde u$ of~$u$ by zero satisfies~$\|\widetilde u\|_{H^s(\Rd)}\leq C(\k,G,s)\|f\|_2$.
+
+\item Let~$1-\gamma<s<s_\gamma$. For~$\psi\in C_c^\infty(G;\Rd)$, the pairing
+\begin{equation}
+\label{e.domain.current}
+\langle J,\psi\rangle\coloneqq\bigl\langle\nabla(\zeta u),\ktilde^t\psi\bigr\rangle
+\end{equation}
+of~$H^{s-1}(\Rd)$ with~$H^{1-s}(\Rd)$ does not depend on~$s$ or on the function~$\zeta\in C_c^\infty(G)$ equal to one near the support of~$\psi$. The distribution~$J=\ktilde\nabla u$ which it defines, the \emph{current} of~$u$, belongs to~$H^{s-1}_{\loc}(G)$ and satisfies~$\nabla\cdot J=Lu$ in~$G$.
+
+\item For every nonnegative~$\chi\in C_c^\infty(G)$,
+\begin{equation}
+\label{e.domain.defect}
+\lim_{k\to\infty}\int_G\chi\,\nu_k|\nabla v_{\nu_k}|^2\,dx=\mathscr D(u;\chi)\coloneqq-\int_G\chi\,u\,Lu\,dx-\langle J,u\nabla\chi\rangle\,.
+\end{equation}
+In particular,~$\mathscr D(u;\chi)\geq0$. If~$G$ is a cube, the limit exists along every sequence of viscosities which tends to zero.
+
+\item If~$U\subseteq G$ is open and~$\mathscr D(u;\chi)=0$ for every nonnegative~$\chi\in C_c^\infty(U)$, then~$\nabla u=0$ in~$U$.
+\end{enumerate}
+\end{lemma}
+
+We call~$\mathscr D(u;\chi)$ the \emph{local dissipation} of~$u$ in the window~$\chi$. In~\eqref{e.domain.defect}, the current is paired with~$u\nabla\chi$, which has compact support in~$G$ and belongs to~$H^{1-s}(\Rd)$ by~(i); the pairing~\eqref{e.domain.current} extends to such fields by density.
+
+\begin{proof}
+Step~1 collects the properties of the approximations. Step~2 bounds them in~$H^s$ on bounded sets, with a constant which depends on the viscosity only through the numbers~$K_i$; this is the heart of the proof. Steps~3 to~5 pass to the limit in the equation, in the local energy identity and in the gradient estimate.
+
+\emph{Step 1.} We show that~$v_\nu\to u$ in~$L^2(G)$ as~$\nu\downarrow0$, and that, for every~$\nu>0$,
+\begin{equation}
+\label{e.domain.equation}
+\nabla\cdot(\nu\Id+\ktilde)\nabla v_\nu=v_\nu-f\quad\text{in }G
+\qand
+\max\bigl\{\|v_\nu\|_2^2\,,\ 2\nu\|\nabla v_\nu\|_2^2\bigr\}\leq\|f\|_2^2\,.
+\end{equation}
+On the cube these are the weak equation and Lemma~\ref{l.cube.resolvent}(ii), and~$v_\nu$ converges to~$R^{\k,\cu_M}_{0,1}f$, which is~$u$ by Lemma~\ref{l.killed.semigroup}. On~$\Rd$, Lemma~\ref{l.diss.resolvent} gives the equation, and its energy identity gives the bounds, by~$2\langle f,v_\nu\rangle\leq\|f\|_2^2+\|v_\nu\|_2^2$. The convergence follows from Proposition~\ref{p.dissipation}(ii) and dominated convergence in the time.
+
+\emph{Step 2.} Let~$\gamma<a'\leq\nf12$, $\delta>0$ and~$\nf12<s<1-\nf{a'}2$, and let~$K_i'$ be the numbers of Proposition~\ref{p.gradient.estimate} for the exponents~$a'$ and~$\delta$. Let~$\rho\geq1$, and let~$\zeta\in C_c^\infty(B_\rho)$ have its support in~$G$. We show that, for every~$i\in\N_0$ and~$\nu\in[2^{-i-1},2^{-i}]$,
+\begin{equation}
+\label{e.domain.local}
+\|\zeta v_\nu\|_{H^s(\Rd)}\leq C(d,a',s,\delta)\,\rho^\delta K_i'\,\bigl(\|\zeta\|_{L^\infty}+\|\nabla\zeta\|_{L^\infty}\bigr)\|f\|_2\,.
+\end{equation}
+Let~$M'\in\N$ be least such that~$\cu_{M'}$ contains the support of~$\zeta$. Then~$\cu_{M'}$ lies in~$G$, and~$3^{M'}\leq6\rho$ because~$\rho\geq1$. By~\eqref{e.domain.equation}, the current~$j_\nu=(\nu\Id+\ktilde)\nabla v_\nu$ satisfies
+\begin{equation*}
+\mathscr E_\nu(v_\nu,j_\nu;\cu_{M'})=2\nu\|\nabla v_\nu\|_{L^2(\cu_{M'})}^2\leq\|f\|_2^2
+\qand
+\|\nabla\cdot j_\nu\|_{L^2(\cu_{M'})}\leq2\|f\|_2\,.
+\end{equation*}
+So~\eqref{e.gradient.sobolev} on~$\cu_{M'}$ gives
+\begin{equation*}
+\|\indc_{\cu_{M'}}\nabla v_\nu\|_{H^{s-1}(\Rd)}\leq C(d,a',s)\,3^{\delta M'}K_i'\,\|f\|_2\,.
+\end{equation*}
+We write~$\nabla(\zeta v_\nu)=\zeta\indc_{\cu_{M'}}\nabla v_\nu+v_\nu\nabla\zeta$. By~\eqref{e.domain.mult}, multiplication by~$\zeta$ is bounded on~$H^{s-1}(\Rd)$, with norm at most a constant~$C(d,s)$ times the bracket in~\eqref{e.domain.local}, and the norm of~$v_\nu\nabla\zeta$ in~$L^2(\Rd)$ is at most~$\|\nabla\zeta\|_{L^\infty}\|f\|_2$. Since~$\|\zeta v_\nu\|_{H^s}\leq\|\zeta v_\nu\|_2+\|\nabla(\zeta v_\nu)\|_{H^{s-1}}$, this gives~\eqref{e.domain.local}.
+
+We prove~(i). Since the norm increases with~$s$, we may assume that~$s>\nf12$. Let~$a'\in(\gamma,\nf12]$ be such that~$a'<2(1-s)$, and take viscosities~$2^{-i}$ along which the numbers~$K_i'$ are bounded. Along them, \eqref{e.domain.local} bounds~$\zeta v_\nu$ in~$H^s(\Rd)$ by the right side of~\eqref{e.domain.cutoff}, with a constant which does not depend on~$G$,~$f$,~$\rho$ or~$\zeta$. By Step~1 and weak compactness, the same bound holds for~$\zeta u$.
+
+On a cube~$G=\cu_M$, the pair~$(v_\nu,j_\nu)$ is an admissible pair with the source~$f-v_\nu$, and by~\eqref{e.domain.equation},
+\begin{equation*}
+\|v_\nu\|_2^2+\|f-v_\nu\|_2^2+\mathscr E_\nu(v_\nu,j_\nu)\leq6\|f\|_2^2\,.
+\end{equation*}
+So Lemma~\ref{l.uniform.sobolev} bounds~$\widetilde v_\nu$ in~$H^s(\Rd)$ by~$C(\k,G,s)\|f\|_2$ for every~$0<\nu\leq1$, and the bound passes to~$\widetilde u$.
+
+\emph{Step 3.} We prove~(ii). Let~$s=1-3\gamma/4$ and~$\varsigma=7\gamma/8$, so that~$1-\gamma<s<1-5\gamma/8$ and~$1-s<\varsigma<\gamma$. For every~$\zeta\in C_c^\infty(G)$, by~\eqref{e.domain.local} with the exponents fixed before the lemma, the functions~$\zeta v_{\nu_k}$ are bounded in~$H^s(\Rd)$. Since they converge to~$\zeta u$ in~$L^2(\Rd)$ and~$1-s<s$, interpolation gives
+\begin{equation}
+\label{e.domain.strong}
+\zeta v_{\nu_k}\rightharpoonup\zeta u\quad\text{weakly in }H^s(\Rd)
+\qand
+\zeta v_{\nu_k}\to\zeta u\quad\text{in }H^{1-s}(\Rd)\,.
+\end{equation}
+Let~$\psi\in C_c^\infty(G;\Rd)$. By~\eqref{e.domain.mult}, the field~$\ktilde^t\psi$ belongs to~$H^{1-s'}(\Rd)$ for every~$s'>1-\gamma$. So, by~(i), the pairing~\eqref{e.domain.current} is defined for every exponent in~$(1-\gamma,s_\gamma)$, and it does not depend on the exponent. Two admissible functions~$\zeta$ agree near the support of~$\psi$, and mollifying~$\ktilde^t\psi$ there shows that the pairing does not depend on the choice. For fields supported in a fixed compact subset of~$G$, \eqref{e.domain.mult} bounds the pairing by a constant times the norm of the field in~$H^{1-s'}(\Rd)$, so~$J\in H^{s'-1}_{\loc}(G)$.
+
+With~$\zeta$ equal to one near the support of~$\psi$, we have
+\begin{equation*}
+\int_Gj_{\nu_k}\cdot\psi=\nu_k\int_G\nabla v_{\nu_k}\cdot\psi+\bigl\langle\nabla(\zeta v_{\nu_k}),\ktilde^t\psi\bigr\rangle\longrightarrow\langle J,\psi\rangle\,,
+\end{equation*}
+by~\eqref{e.domain.strong} and because~$\nu_k\|\nabla v_{\nu_k}\|_2\to0$, by~\eqref{e.domain.equation}. Since~$\nabla\cdot j_{\nu_k}=v_{\nu_k}-f$ converges to~$u-f=Lu$ in~$L^2(G)$, we obtain~$\nabla\cdot J=Lu$ in~$\mathcal D'(G)$.
+
+\emph{Step 4.} We prove~(iii). Let~$\chi$ be as there, and let~$\zeta\in C_c^\infty(G)$ be equal to one near the support of~$\chi$. We test the equation in~\eqref{e.domain.equation} with~$\chi v_\nu$. The antisymmetric part drops out against~$\chi\nabla v_\nu$, and
+\begin{equation*}
+\int_G\chi\,\nu|\nabla v_\nu|^2=-\int_G\chi\,v_\nu(v_\nu-f)-\nu\int_Gv_\nu\nabla v_\nu\cdot\nabla\chi-\bigl\langle\nabla(\zeta v_\nu),\ktilde^tv_\nu\nabla\chi\bigr\rangle\,.
+\end{equation*}
+Let~$\nu=\nu_k$ and~$k\to\infty$. The first term on the right converges to~$-\int\chi\,u\,Lu$, and the second vanishes in the limit, by~\eqref{e.domain.equation}. In the third,~$\ktilde^tv_{\nu_k}\nabla\chi\to\ktilde^tu\nabla\chi$ in~$H^{1-s}(\Rd)$, by~\eqref{e.domain.strong} and~\eqref{e.domain.mult}, and the gradients converge weakly in~$H^{s-1}(\Rd)$. This gives~\eqref{e.domain.defect}. On a cube, Step~2 bounds~$\widetilde v_\nu$ in~$H^s(\Rd)$ for all~$0<\nu\leq1$, so~\eqref{e.domain.strong} and the limit hold along every sequence of viscosities which tends to zero.
+
+\emph{Step 5.} We prove~(iv). Let~$\psi\in C_c^\infty(U;\Rd)$, let~$0\leq\chi\in C_c^\infty(U)$ be equal to one in a neighbourhood of the support of~$\psi$, and let~$M'\in\N$ be least such that~$\cu_{M'}$ contains the support of~$\chi$. For~$r\in\{3^{-n}:n\in\N_0\}$ small enough, the triadic subcubes of~$\cu_{M'}$ of side length~$r$ which meet the support of~$\psi$ lie in this neighbourhood.
+
+On the union of these subcubes, the energy of~$(v_{\nu_k},j_{\nu_k})$ is at most~$2\int\chi\,\nu_k|\nabla v_{\nu_k}|^2$, and the norm of the divergence of the current is at most~$2\|f\|_2$. So~\eqref{e.gradient.tests}, with the exponents and the viscosities fixed before the lemma, gives a constant~$C<\infty$, which does not depend on~$k$ or~$r$, such that
+\begin{equation*}
+\Bigl|\int_G\nabla v_{\nu_k}\cdot\psi\Bigr|\leq C\biggl[r^{-\frac{5\gamma}8}\Bigl(\int_G\chi\,\nu_k|\nabla v_{\nu_k}|^2\Bigr)^{\nf12}+r^{1-\frac{5\gamma}4}\|f\|_2\biggr]\bigl(\|\psi\|_2+r\|\nabla\psi\|_2\bigr)\,.
+\end{equation*}
+As~$k\to\infty$, the left side tends to~$|\int_Gu\,\nabla\cdot\psi|$, and the first term in the bracket tends to zero, by~\eqref{e.domain.defect} and the hypothesis. Letting then~$r\to0$, we find~$\int_Gu\,\nabla\cdot\psi=0$. Hence~$\nabla u=0$ in~$U$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.domain}]
+Let~$f\in L^2(G)$ and~$u=(1-L)^{-1}f$, so that~$f=u-Lu$. Lemma~\ref{l.local.dissipation}(ii) gives~$Lu=\nabla\cdot(\ktilde\nabla u)$ in~$G$. Lemma~\ref{l.local.dissipation}(i), with~$\delta=1$ and a ball~$B_\rho$ which contains the support of~$\zeta$, gives the two bounds, since~$\|\nabla(\zeta u)\|_{H^{s-1}}\leq\|\zeta u\|_{H^s}$. For the endpoint we show that the commutator integrals converge to the local dissipation, for every~$u\in D(L)$, and that Lemma~\ref{l.domain.endpoint} forces their limit to vanish where~$u$ belongs to~$H^{s_\gamma}_{\loc}$.
+
+Let~$0\leq\chi\in C_c^\infty(G)$, and let~$J$ be the current of~$u$. For large~$n$ we have~$\nabla\cdot S_nJ=S_nLu$ near the support of~$\chi$. We test this identity with~$\chi S_nu$ and write~$S_nJ=\ktilde\nabla S_nu+[S_n,\ktilde]\nabla u$. Since~$\ktilde\nabla S_nu\cdot\nabla S_nu=0$, we obtain
+\begin{equation}
+\label{e.domain.commutator}
+\int_G\chi\,[S_n,\ktilde]\nabla u\cdot\nabla S_nu
+=-\int_G\chi\,S_nu\,S_nLu-\langle S_nJ,S_nu\nabla\chi\rangle\longrightarrow\mathscr D(u;\chi)\,,
+\end{equation}
+by the convergence of the mollifications in~$L^2_{\loc}$, $H^{s-1}_{\loc}$ and~$H^{1-s}_{\loc}$, for some~$s\in(1-\gamma,s_\gamma)$. So, if the limits in the statement vanish for every nonnegative~$\chi\in C_c^\infty(U)$, then Lemma~\ref{l.local.dissipation}(iv) gives~$\nabla u=0$ in~$U$.
+
+Now let~$U\subseteq G$ be open, and assume that~$\zeta u$ satisfies~\eqref{e.domain.endpoint} for every~$\zeta\in C_c^\infty(U)$; this holds if~$u\in H^{s_\gamma}_{\loc}(U)$. Let~$0\leq\chi\in C_c^\infty(U)$, and let~$\chi'\in C_c^\infty(U)$ be equal to one near the support of~$\chi$. There is~$n_0$ such that, for~$n\geq n_0$, the left side of~\eqref{e.domain.commutator} does not change when~$u$ and~$\ktilde$ are replaced by~$\chi'u$ and~$\chi'\ktilde$. The field~$\chi'\ktilde$ satisfies~\eqref{e.domain.modulus}, by~\eqref{e.ktilde.modulus}. So Lemma~\ref{l.domain.endpoint} gives
+\begin{equation*}
+\sum_{n\geq n_0}\frac1{1+n}\Bigl|\int_G\chi\,[S_n,\ktilde]\nabla u\cdot\nabla S_nu\Bigr|\leq\|\chi\|_{L^\infty}\sum_{n\geq n_0}\frac1{1+n}\bigl\|[S_n,\chi'\ktilde]\nabla(\chi'u)\bigr\|_2\bigl\|\nabla S_n(\chi'u)\bigr\|_2<\infty\,.
+\end{equation*}
+Since these integrals converge to~$\mathscr D(u;\chi)$ and~$\sum_n1/(1+n)=\infty$, we conclude that~$\mathscr D(u;\chi)=0$, which is the vanishing of the limits in the statement.
+\end{proof}
+
+\emph{H\"older exponents and the logarithmic weight.} For~$\alpha>s_\gamma$ we have~$C^{0,\alpha}_{\loc}(U)\subseteq H^{s_\gamma}_{\loc}(U)$, by the Gagliardo seminorm. So, by Theorem~\ref{t.domain}, a function of~$D(L)$ which is locally~$C^{0,\alpha}$ on a connected open set is constant there: this is the limit on the H\"older regularity stated after that theorem. The preceding proof uses the endpoint hypothesis only through~\eqref{e.domain.endpoint} for~$\zeta u$, $\zeta\in C_c^\infty(U)$, which constants satisfy: this is the equivalence with the logarithmic weight stated there.
+
+\emph{Bounded sources.} We prove the H\"older regularity stated after Theorem~\ref{t.domain}: resolvents of sources in~$L^2\cap L^\infty$ are locally~$C^{0,1-\beta}$, where~$\beta=C_{\mathrm{reg}}\gamma^{\nf12}$. For~$y\in\mathbb Q^d$ and~$m\in\Z$, the tail bound of Proposition~\ref{p.abk.regularity} bounds the expectations of~$X_m(y,1-\beta;2^{-i})$ uniformly in~$i\in\N_0$, so~$\liminf_iX_m(y,1-\beta;2^{-i})<\infty$ almost surely, by Fatou's lemma. We restrict the sample to these events and to those of Proposition~\ref{p.abk.regularity} at the viscosities~$2^{-i}$, for all~$y$, $m$ and~$i$.
+
+Let~$f\in L^2(G)\cap L^\infty(G)$, and let~$v_\nu$ be as in~\eqref{e.domain.approx}, for~$u=(1-L)^{-1}f$, so that~$\|v_\nu\|_{L^\infty}\leq\|f\|_{L^\infty}$. Let~$y\in\mathbb Q^d$ and~$m\in\Z$ be such that the closure of~$y+\cu_m$ lies in~$G$.
+
+By Lemma~\ref{l.newtonian.field}, $f-v_\nu$ is, in~$y+\cu_m$, the divergence of a field whose seminorm in~$C^{0,\nf12}(y+\cu_m)$ is at most~$C(d)3^{m/2}\|f\|_{L^\infty}$. So~\eqref{e.thmC.holder} applies to~$v_\nu$ with~$\alpha=1-\beta$ and, with~$\shom_m(\nu)^{-1}\leq C3^{-\gamma m}$ from Lemma~\ref{l.shom.scaling}, it gives
+\begin{equation*}
+[v_\nu]_{C^{0,1-\beta}(y+\cu_{m-1})}\leq C(d,\cstar,\gamma,m)\,3^{\beta X_m(y,1-\beta;\nu)/2}\|f\|_{L^\infty}\,.
+\end{equation*}
+Along dyadic viscosities at which~$X_m(y,1-\beta;\cdot)$ is bounded, chosen for each such cube before~$f$, the bound is uniform, and it passes to~$u$ on~$y+\cu_{m-1}$ by the Arzel\`a--Ascoli theorem and the convergence in~$L^2_{\loc}$. These cubes cover~$G$. For a discount~$\lambda>0$, the resolvent identity writes~$(\lambda-L)^{-1}f$ as~$(1-L)^{-1}$ applied to~$f+(1-\lambda)(\lambda-L)^{-1}f$, which again lies in~$L^2\cap L^\infty$.
+
+\emph{The Feller generator.} For the last assertion after Theorem~\ref{t.domain}, let~$L_{C_0}$ be the generator of the~$C_0$-Feller semigroup~$(P_t)$, let~$f\in C_0(\Rd)$ and~$u=(1-L_{C_0})^{-1}f$, and let~$v_\nu=\int_0^\infty e^{-t}P^\nu_tf\,dt$. By Proposition~\ref{p.selection}, $v_\nu\to u$ locally uniformly as~$\nu\downarrow0$, since the discounted integral of~$f$ along a path is a bounded continuous function of the path. It suffices to show that, for every~$M\in\N$, the function~$v_\nu$ satisfies the equation in~\eqref{e.domain.equation} in~$\cu_M$ and
+\begin{equation}
+\label{e.domain.feller}
+\int_{\cu_M}\nu|\nabla v_\nu|^2\leq C\|f\|_{L^\infty}^2\qquad\text{for all small }\nu>0\,,
+\end{equation}
+with~$C$ independent of~$f$ and~$\nu$. Together with~$|v_\nu|\leq\|f\|_{L^\infty}$, these are the bounds which the proofs of Lemma~\ref{l.local.dissipation} and Proposition~\ref{p.domain} use on bounded sets, with~$\|f\|_{L^\infty}$ in place of~$\|f\|_2$ and~$u-f$ in place of~$Lu$. So the continuous function~$u$ is constant on every connected open set on which it satisfies the endpoint hypothesis, and a constant in~$C_0(\Rd)$ vanishes.
+
+To prove~\eqref{e.domain.feller}, let~$n>M$ and~$v_{\nu,n}=R^{\k,\cu_n}_{\nu,1}f$, let~$0\leq\chi\in C_c^\infty(\cu_{M+1})$ be equal to one near~$\overline\cu_M$, and let~$\varrho=R^{-\k,\cu_n}_{\nu,2}\chi$. We test the equation of~$v_{\nu,n}$ with~$\varrho v_{\nu,n}$, and the equation of~$\varrho$ with~$v_{\nu,n}^2$. The mixed terms cancel in twice the first identity minus the second (compare Lemma~\ref{l.weighted.energy}):
+\begin{equation*}
+2\int_{\cu_n}\varrho\,\nu|\nabla v_{\nu,n}|^2
+=2\int_{\cu_n}fv_{\nu,n}\varrho-\int_{\cu_n}\chi v_{\nu,n}^2\leq\|\chi\|_{L^1}\|f\|_{L^\infty}^2\,.
+\end{equation*}
+The inequality holds because~$|v_{\nu,n}|\leq\|f\|_{L^\infty}$ and the integral of~$\varrho$ is~$\langle\chi,R^{\k,\cu_n}_{\nu,2}1\rangle\leq\|\chi\|_{L^1}/2$.
+
+By Lemma~\ref{l.cube.resolvent}(iii), the weight~$\varrho$ is at least~$R^{-\k,\cu_{M+1}}_{\nu,2}\chi$ on~$\cu_{M+1}$. As~$\nu\downarrow0$, the latter converges uniformly to a continuous function which is positive on~$\overline\cu_M$, by~\eqref{e.killed.identification}, because paths started there spend a positive time where~$\chi=1$. Hence~$\int_{\cu_M}\nu|\nabla v_{\nu,n}|^2\leq C\|f\|_{L^\infty}^2$ for small~$\nu$ and all~$n>M$. At a fixed viscosity, \eqref{e.viscous.killed} and dominated convergence give~$v_{\nu,n}\to v_\nu$ pointwise as~$n\to\infty$, since the exit times increase to infinity. Weak compactness in~$H^1(\cu_M)$ then gives the equation there, and~\eqref{e.domain.feller}.

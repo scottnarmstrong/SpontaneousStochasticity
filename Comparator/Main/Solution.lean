@@ -1,0 +1,13 @@
+module
+
+public import SpontaneousStochasticity.Statements.QuenchedPathSelection
+public import SpontaneousStochasticity.Statements.SpreadingAtFixedTime
+public import SpontaneousStochasticity.Statements.TailsAtFixedTime
+public import SpontaneousStochasticity.Statements.AnomalousDissipation
+public import SpontaneousStochasticity.Statements.Yaglom.YaglomGlobal
+public import SpontaneousStochasticity.Statements.InviscidEffectiveDiffusivity
+public import SpontaneousStochasticity.Statements.PotentialCurrentPathLaw
+public import SpontaneousStochasticity.Statements.GeneratorDomainRegularity
+public import SpontaneousStochasticity.Statements.ExistsUniqueViscousPathFamily
+
+/-! # Proofs of the statements in `Challenge.lean`: the main theorems of the introduction -/

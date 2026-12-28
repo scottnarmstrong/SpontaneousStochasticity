@@ -1,0 +1,117 @@
+\section{The vanishing-viscosity rates}
+\label{s.rate}
+
+This section proves Proposition~\ref{p.rate}. The rate~\eqref{e.rate.sensitivity} follows by iterating the contraction of Proposition~\ref{p.contraction} over the blocks of shells between the scales~$\mact(\nu)$ and~$m$. The resolvent rates~\eqref{e.rate.pairing} and~\eqref{e.rate.resolvent} follow from it: we divide~$\cu_M$ into cubes whose size is proportional to their distance to the boundary, and on each of them the pairing of the two resolvents is a local pairing at the scale of the cube.
+
+\subsection{The sensitivity rate}
+\label{ss.rate.scalar}
+
+The number~$\nueffzero(3^m)$ is a multiple of~$3^{\gamma m}$. By the definition of~$\mact(\nu)$ in Section~\ref{ss.ideas.toy}, it is less than~$4\nu$ for~$m<\mact(\nu)$, and
+\begin{equation*}
+4\nu\,3^{\gamma(m-\mact(\nu))}\leq\nueffzero(3^m)<4\cdot3^\gamma\,\nu\,3^{\gamma(m-\mact(\nu))}\quad\text{for }m\geq\mact(\nu)\,.
+\end{equation*}
+Since~$\nueff(3^m)^2=\nu^2+\nueffzero(3^m)^2$ and~$3^\gamma\leq\nf54$, Lemma~\ref{l.shom.scaling} therefore gives, for every~$m\in\Z$ and~$\nu>0$,
+\begin{equation}
+\label{e.rate.ratio}
+\tfrac12\,3^{\gamma(m-\mact(\nu))_+}\leq\frac{\shom_m(\nu)}{\nu}\leq12\cdot3^{\gamma(m-\mact(\nu))_+}\,.
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{p.rate}, \eqref{e.rate.sensitivity}]
+Let~$c_{\mathrm b}$,~$h$ and~$\omega$ be as in Proposition~\ref{p.contraction}, and let
+\begin{equation*}
+\kappa_1\coloneqq\frac{c_{\mathrm b}}{\log3}\,,
+\end{equation*}
+which belongs to~$(0,1)$. Fix~$\nu>0$, and let~$\mathsf V_m\coloneqq\vartheta_m+\omega\varrho_m$. The sensitivity is at most one (Section~\ref{ss.ideas.toy}), and~$\varrho_m\leq C$ by~\eqref{e.pairing.base}. For~$\gamma_0$ small enough this constant is at most~$\gamma^{-\nf12}$~\eqref{e.gamma.small}, and~$\omega\leq\gamma^{\nf12}$, so~$\mathsf V_m\leq2$ for every~$m\in\Z$.
+
+Fix~$m\in\Z$, and let~$i$ be the integer part of~$(m-\mact(\nu))_+/h$. The scales~$m-h,\ldots,m-ih$ are not below~$\mact(\nu)$, so~$i$ applications of~\eqref{e.contraction} give
+\begin{equation*}
+\mathsf V_m\leq\bigl(1-c_{\mathrm b}\gamma^{\nf12}\bigr)^i\,\mathsf V_{m-ih}\leq2\exp\bigl(-c_{\mathrm b}\gamma^{\nf12}i\bigr)\,.
+\end{equation*}
+Since~$i\geq(m-\mact(\nu))_+/h-1$ and~$h\leq\gamma^{-\nf12}$, we have~$\gamma^{\nf12}i\geq\gamma(m-\mact(\nu))_+-1$. With~\eqref{e.rate.ratio} we obtain
+\begin{equation*}
+\mathsf V_m\leq2e^{c_{\mathrm b}}\,3^{-\kappa_1\gamma(m-\mact(\nu))_+}\leq2e\,\Bigl(\frac{12\nu}{\shom_m}\Bigr)^{\kappa_1}\leq72\,\Bigl(\frac\nu{\shom_m}\Bigr)^{\kappa_1}\,.
+\end{equation*}
+Since~$\omega\geq c_{\mathrm b}\gamma^{\nf12}$, the left side of~\eqref{e.rate.sensitivity} is at most~$c_{\mathrm b}^{-1}\mathsf V_m$.
+\end{proof}
+
+\subsection{The resolvent rates}
+\label{ss.rate.resolvent}
+
+We prove~\eqref{e.rate.pairing} and deduce~\eqref{e.rate.resolvent} from it by integration in the viscosity.
+
+\begin{proof}[Proof of Proposition~\ref{p.rate}, \eqref{e.rate.pairing}]
+Fix~$M\in\N$,~$\lambda>0$ and~$\nu\in(0,1]$. In this proof~$C'$ denotes constants which depend only on~$(d,\cstar,\gamma,M,\lambda)$. For~$f,g\in L^\infty(\cu_M)$ with~$\|f\|_{L^\infty}\leq1$ and~$\|g\|_{L^\infty}\leq1$, let~$u\coloneqq R^{\k,M}_{\nu,\lambda}f$ and~$v\coloneqq R^{-\k,M}_{\nu,\lambda}g$. The estimates below hold almost surely for all such~$f$ and~$g$ at once, and the random variables on their right sides do not depend on~$f$ and~$g$.
+
+\emph{Step 1.} We bound~$u$ and~$v$ in~$C^{0,1-\beta}(\overline\cu_M)$. By Lemma~\ref{l.cube.resolvent}(iii),~$\|u\|_{L^\infty(\cu_M)}\leq\lambda^{-1}$, so the function~$f-\lambda u$ is bounded by~$2$. Let~$\mathbf F$ be the field of Lemma~\ref{l.newtonian.field} for this function. Then~$u\in H^1_0(\cu_M)$ solves the equation of~$\nu\Id+\ktilde$ with the load~$\mathbf F$ in~$\cu_M$, and~\eqref{e.newtonian.holder} at the exponents~$\nf12$ and~$1-\beta$ gives
+\begin{equation}
+\label{e.whitney.load}
+3^{\frac M2}[\mathbf F]_{C^{0,\nf12}(\overline\cu_M)}+\beta\,3^{(1-\beta)M}[\mathbf F]_{C^{0,1-\beta}(\overline\cu_M)}\leq C(d)\,3^M\,.
+\end{equation}
+We apply~\eqref{e.thmC.holder} on~$\cu_M$, with the infinite cutoff, the exponent~$1-\beta$ and~$V=\overline\cu_M$, and write~$X_M$ for the scale separation~$X_M(0,1-\beta;\nu)$. With the lower bound for~$\shom_M$ in Lemma~\ref{l.shom.scaling}, it gives
+\begin{equation}
+\label{e.whitney.holder}
+[u]_{C^{0,1-\beta}(\overline\cu_M)}\leq C'\,3^{\frac\beta2X_M}\,.
+\end{equation}
+The same bounds hold for~$v$, with a field~$\mathbf G$ for~$g-\lambda v$ and the same variable~$X_M$.
+
+\emph{Step 2.} We divide~$\cu_M$ into cubes whose scale is that of their distance to the boundary. Fix a nondecreasing~$\eta\in C^\infty(\R)$ which is zero on~$(-\infty,4]$ and one on~$[5,\infty)$, and for~$n\in\Z$ let
+\begin{equation*}
+\psi_n(x)\coloneqq\prod_{i=1}^d\eta\bigl(3^{-n}(\tfrac12\,3^M-x_i)\bigr)\,\eta\bigl(3^{-n}(\tfrac12\,3^M+x_i)\bigr)\,.
+\end{equation*}
+In~$\cu_M$, the function~$\psi_n$ is one at the points whose distance to~$\partial\cu_M$ in the maximum norm is at least~$5\cdot3^n$, and zero at those where it is at most~$4\cdot3^n$. It is nonincreasing in~$n$, it vanishes in~$\cu_M$ if~$n\geq M-1$, and it tends to one in~$\cu_M$ as~$n\to-\infty$. With the partition of unity of Section~\ref{ss.fc.pairing}, let
+\begin{equation*}
+\phi_{n,z}\coloneqq(\psi_n-\psi_{n+1})\,\chi_{n,z}\quad\text{for }n\leq M-2\text{ and }z\in3^{n-1}\Zd\,.
+\end{equation*}
+These functions are nonnegative, they sum to one in~$\cu_M$, and
+\begin{equation*}
+\|\phi_{n,z}\|_{L^\infty}+3^n\|\nabla\phi_{n,z}\|_{L^\infty}\leq C(d)\,.
+\end{equation*}
+The support of~$\phi_{n,z}$ lies in~$z+\nf23\cu_n$ and in the set of the points whose distance to~$\partial\cu_M$ is between~$4\cdot3^n$ and~$15\cdot3^n$.
+
+Let~$\mathcal Z_n$ be the set of the~$z\in3^{n-1}\Zd$ for which~$\phi_{n,z}$ does not vanish identically. If~$z\in\mathcal Z_n$, then~$z+\cu_{n+1}\subseteq\cu_M$, because the points of this cube are at distance at most~$2\cdot3^n$ from a point of the support. The cubes~$z+\cu_n$,~$z\in\mathcal Z_n$, lie within distance~$17\cdot3^n$ of~$\partial\cu_M$, and a point belongs to at most~$3^d$ of them, so
+\begin{equation}
+\label{e.whitney.count}
+|\mathcal Z_n|\,|\cu_n|\leq C(d)\,3^{n-M}\,|\cu_M|\,.
+\end{equation}
+Since~$\nabla u$ and~$\nabla v$ are square integrable,
+\begin{equation}
+\label{e.whitney.split}
+\nu\int_{\cu_M}\nabla v\cdot\nabla u=\sum_{n\leq M-2}\ \sum_{z\in\mathcal Z_n}\nu\int_{z+\cu_n}\phi_{n,z}\,\nabla v\cdot\nabla u\,.
+\end{equation}
+
+\emph{Step 3.} We bound the term of one cube. Fix~$n\leq M-2$ and~$z\in\mathcal Z_n$. In~$z+\cu_{n+1}$ the stream~$\ktilde$ differs from~$\k_n+\delta\k_{n,z}$ by a constant matrix (Section~\ref{s.model}), which drops out of the equation by~\eqref{e.constant.skew}, and Lemma~\ref{l.skew.divergence} moves the shells above~$n$ into the load: the function~$u$ solves the equation of~$\a_n$ with the load
+\begin{equation*}
+\mathbf F_z\coloneqq\mathbf F+\bigl(u-u(z)\bigr)\nabla\cdot\delta\k_{n,z}\,,
+\end{equation*}
+and~$v$ solves the equation of~$\a_n^t$ with the load~$\mathbf G_z\coloneqq\mathbf G-(v-v(z))\nabla\cdot\delta\k_{n,z}$. These are a forward and an adjoint pair at the scale~$n$ on~$z+\cu_{n+1}$, so~\eqref{e.pairing.scaling} gives
+\begin{equation}
+\label{e.whitney.cell}
+\biggl|\nu\int_{z+\cu_n}\phi_{n,z}\,\nabla v\cdot\nabla u\biggr|\leq C(d)\,|\cu_n|\,\shom_n\,\Nhol_n(u,\mathbf F_z;z+\cu_{n+1})\,\Nhol_n(v,\mathbf G_z;z+\cu_{n+1})\,\Thol_n(z+\cu_n)\,.
+\end{equation}
+We bound the norms. By~\eqref{e.whitney.load} and the lower bound~$\shom_n\geq\nf12\nueffzero(3^n)$, the field~$\mathbf F$ contributes at most~$C'3^{(1-\beta-\gamma)n}\leq C'3^{-\beta n}$ to~$\Nhol_n(u,\mathbf F_z;z+\cu_{n+1})$, because~$n\leq M$. By~\eqref{e.forcing.holder} at the scale~$n$, applied to the field~$\shom_n^{-1}\delta\k_{n,z}$, the rest of the load contributes at most~$C(H_{n,z}/\shom_n)3^{-\beta n}[u]_{C^{0,1-\beta}(z+\cu_{n+1})}$, with~$H_{n,z}$ as in~\eqref{e.upper.shell.moments}. With~\eqref{e.whitney.holder} we obtain
+\begin{equation*}
+\Nhol_n(u,\mathbf F_z;z+\cu_{n+1})\leq C'\,3^{-\beta n}\Bigl(1+\frac{H_{n,z}}{\shom_n}\Bigr)3^{\frac\beta2X_M}\,,
+\end{equation*}
+and the same bound for~$\Nhol_n(v,\mathbf G_z;z+\cu_{n+1})$.
+
+\emph{Step 4.} We take the supremum over~$f$ and~$g$ in~\eqref{e.whitney.cell} and then the expectation, with H\"older's inequality for the exponents~$(4,\nf83,\nf83)$. The norm of~$\Thol_n(z+\cu_n)$ in~$L^4(\P)$ is~$\varrho_n$, by Lemma~\ref{l.local.pairing.law}, and the moments of order~$\nf{16}3$ of~$1+H_{n,z}/\shom_n$ and of~$3^{\beta X_M/2}$ are at most~$C$, by~\eqref{e.upper.shell.moments} and~\eqref{e.separation.moment}. Hence
+\begin{equation*}
+\E\biggl[\,\sup_{f,g}\,\biggl|\nu\int_{z+\cu_n}\phi_{n,z}\,\nabla v\cdot\nabla u\biggr|\,\biggr]\leq C'\,|\cu_n|\,3^{-2\beta n}\,\shom_n\,\varrho_n\,.
+\end{equation*}
+By~\eqref{e.rate.sensitivity} we have~$\shom_n\varrho_n\leq C\gamma^{-\nf12}\nu^{\kappa_1}\shom_n^{1-\kappa_1}$, and~$\shom_n\leq C'$ for~$n\leq M$ and~$\nu\leq1$, by~\eqref{e.shom.size}. We sum over~$z\in\mathcal Z_n$ with~\eqref{e.whitney.count}, and then over~$n$. Since~$\beta\leq\nf14$, the series~$\sum_{n\leq M}3^{(1-2\beta)n}$ converges, and~\eqref{e.whitney.split} gives
+\begin{equation*}
+\E\biggl[\,\sup_{f,g}\,\biggl|\nu\int_{\cu_M}\nabla v\cdot\nabla u\biggr|\,\biggr]\leq C'\,\nu^{\kappa_1}\sum_{n\leq M-2}3^{(1-2\beta)n}\leq C'\,\nu^{\kappa_1}\,.
+\end{equation*}
+This is~\eqref{e.rate.pairing}. The constants depend on~$\lambda$ only through the bound~$\|u\|_{L^\infty(\cu_M)}\leq\lambda^{-1}$ used for~\eqref{e.whitney.holder}, so they are bounded uniformly in~$\lambda\geq1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.rate}, \eqref{e.rate.resolvent}]
+Fix~$M\in\N$ and~$\lambda>0$, and for~$t\in(0,1]$ let~$\mathsf S(t)$ be the supremum in~\eqref{e.rate.pairing} at the viscosity~$t$, so that~$\E[\mathsf S(t)]\leq C't^{\kappa_1}$. Let~$0<\mu'<\mu\leq\nu\leq1$, and let~$f,g\in L^\infty(\cu_M)$ with~$\|f\|_{L^\infty}\leq1$ and~$\|g\|_{L^\infty}\leq1$. By~\eqref{e.resolvent.derivative},
+\begin{equation*}
+\bigl|\bigl\langle g,\bigl(R^{\k,M}_{\mu,\lambda}-R^{\k,M}_{\mu',\lambda}\bigr)f\bigr\rangle\bigr|=\biggl|\int_{\mu'}^\mu\int_{\cu_M}\nabla R^{-\k,M}_{t,\lambda}g\cdot\nabla R^{\k,M}_{t,\lambda}f\,dx\,dt\biggr|\leq\int_0^\nu\mathsf S(t)\,\frac{dt}t\,.
+\end{equation*}
+The norm of an operator from~$L^\infty(\cu_M)$ to~$L^1(\cu_M)$ is the supremum of such pairings over~$f$ and~$g$, so the right side bounds the supremum in~\eqref{e.rate.resolvent}. By Tonelli's theorem, its expectation is at most
+\begin{equation*}
+C'\int_0^\nu t^{\kappa_1-1}\,dt=\kappa_1^{-1}\,C'\,\nu^{\kappa_1}\,.\qedhere
+\end{equation*}
+\end{proof}

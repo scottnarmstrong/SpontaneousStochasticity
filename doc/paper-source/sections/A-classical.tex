@@ -1,0 +1,59 @@
+\section{Gaussian shells and a lemma on Laplace transforms}
+\label{s.classical}
+
+This appendix verifies the example of Section~\ref{ss.assumptions} and proves the uniqueness lemma for Laplace transforms which Sections~\ref{s.exits}--\ref{s.dissipation} use to identify laws and semigroups.
+
+\subsection{Gaussian shells}
+\label{ss.classical.gaussian}
+
+Let~$\psi$ be a nonzero smooth function with compact support in the open ball~$B_{\sqrt d/2}$, invariant under permutations and reflections of the coordinates. Let~$W_n$,~$n\in\Z$, be antisymmetric matrix white noises on~$\Rd$ with independent standard entries above the diagonal, independent also across~$n$.
+
+\begin{lemma}[Gaussian shells]
+\label{l.gaussian.shells}
+There exists~$a_0(d,\psi)>0$ such that, for every~$0<a\le a_0$, the fields
+\begin{equation*}
+\bfj_n(x)=a\,3^{\gamma n}(\psi*W_n)(3^{-n}x)\,,\qquad n\in\Z\,,
+\end{equation*}
+have smooth versions which satisfy~\ref{a.j.zero}--\ref{a.j.nondeg} with
+\begin{equation*}
+\cstar=\frac{(d-1)\,a^2\,\|\psi\|_{L^2(\Rd)}^2}{d\log3}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By the white-noise isometry, the entries of~$\bfj_0$ above the diagonal are independent centred Gaussian fields with the covariance
+\begin{equation*}
+(x,y)\mapsto a^2\int_{\Rd}\psi(u)\,\psi(u+y-x)\,du\,,
+\end{equation*}
+which is smooth, depends only on~$y-x$, vanishes if~$|y-x|\ge\sqrt d$, and is invariant under signed permutations of the coordinates. The field~$\psi*W_n$ has a smooth version, which we use. Indeed, for~$y\in\Rd$, let~$B_n(y)$ be the value of~$W_n$ on the function~$u\mapsto\prod_{i=1}^d\bigl(\indc_{\{0<u_i<y_i\}}-\indc_{\{y_i<u_i<0\}}\bigr)$. The field~$B_n$ is a Brownian sheet, and its paths are locally square integrable. Integration by parts and the white-noise isometry give, almost surely for each~$x\in\Rd$,
+\begin{equation*}
+(\psi*W_n)(x)=\int_{\Rd}(\partial_1\cdots\partial_d\psi)(x-y)\,B_n(y)\,dy\,,
+\end{equation*}
+and the right side is a smooth function of~$x$.
+
+The assumptions~\ref{a.j.zero},~\ref{a.j.frd} and~\ref{a.j.iso} follow from these properties of the covariance, because the noises are independent and identically distributed, and jointly Gaussian variables with zero covariance are independent.
+
+The sum in~\eqref{e.kn.reg.ass}, divided by~$a$, is the supremum of a continuous centred Gaussian process over a compact set: each of the three norms is a supremum over the points of the closed cube and over unit test matrices. Its law does not depend on~$a$. By Fernique's theorem~\cite{Fernique}, the square of this supremum has an exponential moment, so Chebyshev's inequality gives~\ref{a.j.reg} for~$a\le a_0(d,\psi)$.
+
+In~\eqref{e.nondeg}, the white-noise isometry intertwines the shifts with the translations of the integrands, so by Lemma~\ref{l.stationary.riesz} the projection acts on the integrands as the Fourier multiplier with the symbol~$|\xi|^{-2}\xi\otimes\xi$. The vector~$\bfj_0(0)e$ is the sum, over the pairs~$l<k$, of the entry~$(l,k)$ of~$\bfj_0(0)$ times the vector~$(e_l\otimes e_k-e_k\otimes e_l)e$. Since~$|\hat\psi|^2$ is invariant under signed permutations, the integral of~$|\hat\psi(\xi)|^2|\xi|^{-2}\xi\otimes\xi$ is~$\nf1d$ times the integral of~$|\hat\psi|^2$ times the identity. Plancherel's theorem therefore gives
+\begin{equation*}
+\E\Bigl[\bigl|\bigl(\nabla\Delta^{-1}\nabla\cdot(\bfj_0e)\bigr)(0)\bigr|^2\Bigr]=\frac{a^2}d\,\|\psi\|_{L^2(\Rd)}^2\sum_{l<k}\bigl|(e_l\otimes e_k-e_k\otimes e_l)e\bigr|^2\,,
+\end{equation*}
+and the sum is~$d-1$ for a unit vector~$e$. This is~\ref{a.j.nondeg} with the stated value of~$\cstar$.
+\end{proof}
+
+\subsection{Uniqueness of Laplace transforms}
+\label{ss.classical.laws}
+
+\begin{lemma}[Uniqueness of Laplace transforms]
+\label{l.laplace.transform.uniqueness}
+Let~$f:[0,\infty)\to\R$ be bounded and continuous. If
+\begin{equation*}
+\int_0^\infty e^{-\lambda s}f(s)\,ds=0\qquad\text{for every }\lambda\in\N\,,
+\end{equation*}
+then~$f=0$.
+\end{lemma}
+
+\begin{proof}
+Let~$g(t)=f(-\log t)$ for~$0<t<1$. By the substitution~$s=-\log t$, the hypothesis says that the bounded function~$g$ is orthogonal in~$L^2((0,1))$ to the monomials~$t^{\lambda-1}$,~$\lambda\in\N$, and hence to every polynomial. The polynomials are dense in this space, by the Weierstrass approximation theorem. So~$g$ vanishes almost everywhere, and~$f=0$ by continuity.
+\end{proof}

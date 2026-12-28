@@ -1,0 +1,718 @@
+\section{Homogenization at a fixed cutoff}
+\label{s.fixed.cutoff}
+
+This section proves the identity~\eqref{e.shom.derivative} of Proposition~\ref{p.viscosity.derivative}; the companion formula~\eqref{e.resolvent.derivative} was proved in Section~\ref{s.model}. It also provides what Sections~\ref{s.contraction} and~\ref{s.rate} use about the cutoff coefficients~$\a_m=\nu\Id+\k_m$ and~$\a_m^t=\nu\Id-\k_m$: the projection onto stationary gradients (Lemma~\ref{l.stationary.riesz}), the energy of the stationary gradients on cubes above the scale of the cutoff (Proposition~\ref{p.fixed.cutoff}), and estimates for solutions on cubes at the scale of the cutoff (Sections~\ref{ss.fc.toolkit} and~\ref{ss.fc.pairing}).
+
+In Sections~\ref{s.fixed.cutoff}--\ref{s.rate} we write~$\shom_m$ for~$\shom_m(\nu)$ when~$\nu$ is fixed, and a \emph{cube of scale}~$n$ is a translate of~$\cu_n$. The coarse-grained matrices, the ellipticity constants and the defect are those of Section~\ref{s.model} and~\cite[Section~2]{ABK}. A function~$w$ \emph{solves the equation of~$\a$ with the load~$\mathbf F$} in a domain if~$-\nabla\cdot(\a\nabla w)=\nabla\cdot\mathbf F$ there.
+
+\subsection{Stationary gradients and the viscosity derivative}
+\label{ss.fc.gradients}
+
+We define the space of stationary gradients, construct the stationary gradients of the cutoff coefficients (Proposition~\ref{p.stationary.gradients}), and prove~\eqref{e.shom.derivative}.
+
+The \emph{realization} of a random variable~$f$ is the function~$x\mapsto f(\tau_x\,\cdot)$, and we identify a stationary random field with its value at the origin. For a bounded random variable~$g$ and~$\psi\in C^\infty_c(\Rd)$, let~$g_\psi\coloneqq\int\psi(y)\,g(\tau_y\,\cdot)\,dy$ and
+\begin{equation*}
+\nabla_{\!\Omega}g_\psi\coloneqq-\int\nabla\psi(y)\,g(\tau_y\,\cdot)\,dy\,,
+\end{equation*}
+so that the realization of~$\nabla_{\!\Omega}g_\psi$ is the gradient of that of~$g_\psi$. The closed span of these fields in~$L^2(\P;\Rd)$ is the space~$\Lpoto$, and~$\RSZ$ denotes the orthogonal projection of~$L^2(\P;\Rd)$ onto it. The elements of~$\Lpoto$ have mean zero, and almost surely their realizations are gradients of functions in~$H^1_\loc(\Rd)$~\cite[Section~7.1]{JKO94}; we write them as~$\nabla\varphi$. For~$\mathbf q\in L^1(\P;\Rd)$, the invariance of~$\P$ under the shifts gives
+\begin{equation}
+\label{e.flux.adjoint}
+\E\bigl[\mathbf q\cdot\nabla_{\!\Omega}g_\psi\bigr]=-\E\biggl[g\int\nabla\psi(-x)\cdot\mathbf q(\tau_x\,\cdot)\,dx\biggr]\,.
+\end{equation}
+Hence~$\mathbf q$ is orthogonal to every field~$\nabla_{\!\Omega}g_\psi$ if and only if its realization is almost surely divergence free. If~$\mathbf q\in L^2(\P;\Rd)$, this says that~$\RSZ\mathbf q=0$.
+
+The products of an unbounded flux with a stationary gradient which occur below need not be integrable one by one. The next lemma tests such fluxes without an ergodic theorem.
+
+\begin{lemma}[Testing stationary fluxes]
+\label{l.flux.test}
+Let~$p\in(2d/(d+2),2)$ and~$p'\coloneqq p/(p-1)$.
+\begin{enumerate}[label=(\roman*),ref=(\roman*),leftmargin=*]
+\item\label{i.ft.sublinear} For every~$\nabla\varphi\in\Lpoto$,
+\begin{equation}
+\label{e.flux.sublinear}
+\lim_{R\to\infty}\E\Bigl[\bigl\|R^{-1}\bigl(\varphi(R\,\cdot)-(\varphi)_{R\cu_0}\bigr)\bigr\|_{L^{p'}(\cu_0)}^2\Bigr]=0\,.
+\end{equation}
+\item\label{i.ft.test} Let~$N\in\N$ and, for~$1\leq i\leq N$, let~$\nabla\varphi_i\in\Lpoto$ and~$\mathbf q_i\in L^p(\P;\Rd)$, where almost surely the realization of~$\mathbf q_i$ is locally square integrable and divergence free. If the sum~$\sum_{i=1}^N\mathbf q_i\cdot\nabla\varphi_i$ is integrable, then its mean is zero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~$\nabla\varphi\in\Lpoto$ and~$R\geq1$, let~$\varphi_R\coloneqq R^{-1}(\varphi(R\,\cdot)-(\varphi)_{R\cu_0})$, so that~$\nabla\varphi_R(x)$ is the value of~$\nabla\varphi$ at the sample~$\tau_{Rx}\bfj$. Let~$\eps>0$. By the definition of~$\Lpoto$ there is a finite sum~$g$ of functions~$g_\psi$, which is bounded, such that the corresponding sum~$\nabla_{\!\Omega}g$ satisfies~$\E[|\nabla\varphi-\nabla_{\!\Omega}g|^2]\leq\eps$. Let~$w$ be the difference of~$\varphi$ and the realization of~$g$. Since~$p'\leq2d/(d-2)$ if~$d\geq3$, the Sobolev--Poincar\'e inequality on~$\cu_0$ and the invariance of~$\P$ under the shifts give, with~$C(d,p)<\infty$,
+\begin{equation*}
+\E\Bigl[\bigl\|R^{-1}\bigl(w(R\,\cdot)-(w)_{R\cu_0}\bigr)\bigr\|_{L^{p'}(\cu_0)}^2\Bigr]\leq C\,\E\biggl[\int_{\cu_0}\bigl|(\nabla\varphi-\nabla_{\!\Omega}g)(\tau_{Rx}\,\cdot)\bigr|^2\,dx\biggr]\leq C\eps\,.
+\end{equation*}
+The realization of~$g$ contributes at most~$2R^{-1}\|g\|_{L^\infty(\P)}$ to the norm of~$\varphi_R$ in~$L^{p'}(\cu_0)$. Hence the upper limit of the expectation in~\eqref{e.flux.sublinear} is at most~$2C\eps$, which proves~\ref{i.ft.sublinear}.
+
+For~\ref{i.ft.test}, let~$F\coloneqq\sum_i\mathbf q_i\cdot\nabla\varphi_i$, fix a nonnegative~$\chi\in C^\infty_c(\cu_0)$ of integral one, and let
+\begin{equation*}
+A_R\coloneqq\int\chi(x)\,F(\tau_{Rx}\,\cdot)\,dx\,.
+\end{equation*}
+Then~$\E[A_R]=\E[F]$ for every~$R$. The family~$(A_R)_{R\geq1}$ is uniformly integrable: for~$L>0$, the part of~$F$ where~$|F|\leq L$ contributes at most~$L$ to~$|A_R|$, and the rest contributes at most~$\E[|F|\indc_{\{|F|>L\}}]$ to~$\E[|A_R|]$. On the other hand, the dilated realization~$\mathbf q_i(\tau_{Rx}\,\cdot)$ is divergence free and locally square integrable, and~$\chi\varphi_{i,R}\in H^1_0(\cu_0)$, so
+\begin{equation*}
+A_R=\sum_{i=1}^N\int\chi(x)\,\mathbf q_i(\tau_{Rx}\,\cdot)\cdot\nabla\varphi_{i,R}(x)\,dx=-\sum_{i=1}^N\int\varphi_{i,R}(x)\,\mathbf q_i(\tau_{Rx}\,\cdot)\cdot\nabla\chi(x)\,dx\,.
+\end{equation*}
+By H\"older's inequality,
+\begin{equation*}
+|A_R|\leq\|\nabla\chi\|_{L^\infty}\sum_{i=1}^N\bigl\|\mathbf q_i(\tau_{R\,\cdot}\,\cdot)\bigr\|_{L^p(\cu_0)}\,\|\varphi_{i,R}\|_{L^{p'}(\cu_0)}\,.
+\end{equation*}
+The moment of order~$p$ of the first norm is~$\E[|\mathbf q_i|^p]$ for every~$R$, and the second norm tends to zero in~$L^2(\P)$ by~\ref{i.ft.sublinear}. So~$A_R\to0$ in probability, and the uniform integrability gives~$\E[F]=\lim_{R\to\infty}\E[A_R]=0$.
+\end{proof}
+
+Fix~$r\in\Z$ and~$\nu>0$, and let~$\a\in\{\a_r,\a_r^t\}$. The field~$\k_r$ is stationary and continuous, and~$\sup_{\cu_0}|\k_r|$ has finite moments of every order, by~\eqref{e.kn.reg.ass} and~\eqref{e.diff.law.shift}. By~\cite[(2.8)]{ABK}, the coarse-grained matrices satisfy~$\s_*^{-1}(\cu_n;\a)\leq\nu^{-1}\Id$ and~$\b(\cu_n;\a)\leq(\nu+\nu^{-1}\fint_{\cu_n}|\k_r|^2)\Id$, so they are integrable. For~$t>0$ and a unit vector~$e\in\Rd$, let
+\begin{equation*}
+J_n(t;\a)\coloneqq J\bigl(\cu_n,t^{-\nf12}e,t^{\nf12}e;\a\bigr)\,.
+\end{equation*}
+
+\begin{lemma}[The mean defect]
+\label{l.mean.defect}
+Let~$r\in\Z$,~$\nu>0$ and~$\a\in\{\a_r,\a_r^t\}$. For every~$n\in\Z$, the means of~$\b(\cu_n;\a)$ and~$\s_*^{-1}(\cu_n;\a)$ are multiples~$\bhom(\cu_n)\Id$ and~$\shom_*^{-1}(\cu_n)\Id$ of the identity, which are nonincreasing in~$n$ and converge to~$\shom_r$ and~$\shom_r^{-1}$ as~$n\to\infty$, and~$\E[(\k^t\s_*^{-1})(\cu_n;\a)]=0$. Consequently,
+\begin{equation}
+\label{e.mean.defect.identity}
+2\,\E\bigl[J_n(\shom_r;\a)\bigr]=\frac{\bhom(\cu_n)-\shom_r}{\shom_r}+\shom_r\Bigl(\frac1{\shom_*(\cu_n)}-\frac1{\shom_r}\Bigr)\,.
+\end{equation}
+The \emph{mean defect}~$\E[J_n(\shom_r;\a)]$ is nonnegative, nonincreasing in~$n$ and tends to zero as~$n\to\infty$. It does not depend on~$e$, and it does not change if~$\cu_n$ is translated or~$\a$ is transposed.
+\end{lemma}
+\begin{proof}
+By~\ref{a.j.iso}, the two means commute with the matrices~$R$ of~\ref{a.j.iso}, so they are multiples of the identity. The change of sign of the shells turns~$\a$ into~$\a^t$, and~\cite[(2.20)]{ABK} relates the coarse-grained matrices of~$\a$ and~$\a^t$; this gives~$\E[(\k^t\s_*^{-1})(\cu_n;\a)]=0$ and the invariance under transposition. Stationarity and the subadditivity~\cite[(2.45)]{ABK} make~$\bhom(\cu_n)$ and~$\shom_*^{-1}(\cu_n)$ nonincreasing. Their limits are given by~\eqref{e.shom.def}, because~$\b(\cu_n;\a)$ and~$\s_*^{-1}(\cu_n;\a)$ are the diagonal blocks of~$\bfA(\cu_n;\a)$. Averaging~\cite[(2.5)]{ABK}, in which the mixed term has mean zero, gives~\eqref{e.mean.defect.identity}. Its two terms are nonnegative and nonincreasing in~$n$, and they tend to zero.
+\end{proof}
+
+A \emph{stationary gradient} of~$\a$ with slope~$e\in\Rd$ is a field~$\nabla u_e(\cdot;\a)\in e+\Lpoto$ whose flux~$\a\nabla u_e(\cdot;\a)$ has, almost surely, a divergence-free realization. Its realization is the gradient of a function~$u_e(\cdot;\a)$, which solves~$-\nabla\cdot\a\nabla u_e=0$ in~$\Rd$ and which we call a \emph{stationary potential}; a potential~$\varphi_e$ of~$\nabla u_e(\cdot;\a)-e$ is a \emph{corrector}.
+
+\begin{proposition}[Stationary gradients]
+\label{p.stationary.gradients}
+Let~$r\in\Z$,~$\nu>0$,~$\a\in\{\a_r,\a_r^t\}$ and~$e\in\Rd$. There is exactly one stationary gradient~$\nabla u_e(\cdot;\a)$ of~$\a$ with slope~$e$. It is linear in~$e$ and measurable with respect to~$\mathcal F_{\leq r}$, its mean flux is
+\begin{equation}
+\label{e.sg.flux}
+\E\bigl[\a\nabla u_e(\cdot;\a)\bigr]=\shom_r\,e\,,
+\end{equation}
+and its energy is
+\begin{equation}
+\label{e.sg.energy}
+\nu\,\E\bigl[|\nabla u_e(\cdot;\a)|^2\bigr]=\shom_r\,|e|^2\,.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We construct the gradient by truncation of the skew part~$\k\coloneqq\a-\nu\Id$. Fix a smooth~$\psi_0:[0,\infty)\to[0,1]$ equal to one on~$[0,1]$ and to zero on~$[2,\infty)$. For~$R\geq1$, the bilinear form of the bounded coefficient~$\nu\Id+\psi_0(|\k|/R)\k$ is coercive on~$\Lpoto$, so by the Lax--Milgram lemma there is~$\nabla\varphi_R\in\Lpoto$ such that
+\begin{equation*}
+\bigl(\nu\Id+\psi_0(|\k|/R)\k\bigr)(e+\nabla\varphi_R)\ \text{ is orthogonal to }\ \Lpoto\,.
+\end{equation*}
+Testing with~$\nabla\varphi_R$, skew symmetry and~$\E[\nabla\varphi_R]=0$ give~$\nu\,\E[|\nabla\varphi_R|^2]^{\nf12}\leq\E[|\k e|^2]^{\nf12}$. Let~$\nabla\varphi$ be a weak limit along a sequence~$R\to\infty$. A field~$\nabla_{\!\Omega}g_\psi$ is bounded, and its product with the truncated skew part converges in~$L^2(\P)$, so in the limit~$\a(e+\nabla\varphi)$ is orthogonal to~$\nabla_{\!\Omega}g_\psi$. By~\eqref{e.flux.adjoint},~$e+\nabla\varphi$ is a stationary gradient.
+
+Since~$\k$ has finite moments of every order and is locally bounded, the product of~$\a$ with a field in~$L^2(\P;\Rd)$ lies in~$L^p(\P)$ for every~$p<2$, and its realization is locally square integrable; so Lemma~\ref{l.flux.test} applies to the fluxes below. If~$e+\nabla\varphi_1$ and~$e+\nabla\varphi_2$ are stationary gradients, then the flux~$\a(\nabla\varphi_1-\nabla\varphi_2)$ has a divergence-free realization, and its product with~$\nabla\varphi_1-\nabla\varphi_2$ is~$\nu|\nabla\varphi_1-\nabla\varphi_2|^2$, which is integrable. Lemma~\ref{l.flux.test} gives~$\E[|\nabla\varphi_1-\nabla\varphi_2|^2]=0$. This is the uniqueness, and the linearity in~$e$ follows.
+
+The conditional expectation given~$\mathcal F_{\leq r}$ commutes with the shifts. So it maps each field~$\nabla_{\!\Omega}g_\psi$ to the field~$\nabla_{\!\Omega}g'_\psi$ with~$g'\coloneqq\E[g\,|\,\mathcal F_{\leq r}]$, and it maps~$\Lpoto$ into itself. Since~$\a$ is~$\mathcal F_{\leq r}$-measurable, the conditional expectation of~$\nabla u_e(\cdot;\a)$ is therefore again a stationary gradient with slope~$e$, and by uniqueness it equals~$\nabla u_e(\cdot;\a)$.
+
+We write~$\nabla u_e$ for~$\nabla u_e(\cdot;\a)$. The product~$\a\nabla u_e\cdot(\nabla u_e-e)=\nu|\nabla u_e|^2-\a\nabla u_e\cdot e$ is integrable, so Lemma~\ref{l.flux.test} gives
+\begin{equation*}
+\nu\,\E\bigl[|\nabla u_e|^2\bigr]=e\cdot\E\bigl[\a\nabla u_e\bigr]\,.
+\end{equation*}
+It remains to prove~\eqref{e.sg.flux} for a unit vector~$e$. Let~$e'\in\Rd$ be a unit vector and apply the linear response inequality~\cite[(2.16)]{ABK} on~$\cu_n$ to the~$\a$-harmonic function~$u_e$, with~$p=\shom_r^{-\nf12}e'$ and~$q=\shom_r^{\nf12}e'$. Taking expectations, stationarity and the Cauchy--Schwarz inequality give
+\begin{equation*}
+\bigl|\shom_r^{-\nf12}e'\cdot\E[\a\nabla u_e]-\shom_r^{\nf12}e'\cdot e\bigr|\leq\bigl(\nu\,\E[|\nabla u_e|^2]\bigr)^{\nf12}\bigl(2\,\E[J_n(\shom_r;\a)]\bigr)^{\nf12}\,,
+\end{equation*}
+since the mean defect does not depend on the unit vector. By Lemma~\ref{l.mean.defect}, the right side tends to zero as~$n\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.viscosity.derivative}, \eqref{e.shom.derivative}]
+Fix~$m$ and a unit vector~$e$, and write~$\a_m(\nu)=\nu\Id+\k_m$. The two energy identities in~\eqref{e.shom.derivative} are~\eqref{e.sg.energy}. For~$\nu_1,\nu_2>0$ and~$i\in\{1,2\}$, let~$u_i$ and~$v_i$ be the stationary potentials with slope~$e$ of~$\a_m(\nu_i)$ and of~$\a_m(\nu_i)^t$. Since~$\a_m(\nu_2)$ and~$\a_m(\nu_1)^t$ have the skew parts~$\k_m$ and~$-\k_m$,
+\begin{multline*}
+\a_m(\nu_2)\nabla u_2\cdot(\nabla v_1-e)-\a_m(\nu_1)^t\nabla v_1\cdot(\nabla u_2-e)
+\\
+=(\nu_2-\nu_1)\nabla u_2\cdot\nabla v_1-\a_m(\nu_2)\nabla u_2\cdot e+\a_m(\nu_1)^t\nabla v_1\cdot e\,.
+\end{multline*}
+The right side is integrable, although the two products on the left need not be. By Lemma~\ref{l.flux.test}\ref{i.ft.test}, applied to the two fluxes~$\a_m(\nu_2)\nabla u_2$ and~$-\a_m(\nu_1)^t\nabla v_1$, its mean vanishes, and by~\eqref{e.sg.flux} this says that
+\begin{equation}
+\label{e.shom.difference}
+\shom_m(\nu_2)-\shom_m(\nu_1)=(\nu_2-\nu_1)\,\E[\nabla u_2\cdot\nabla v_1]\,.
+\end{equation}
+It remains to show that the stationary gradients are continuous in~$\nu$ with values in~$L^2(\P)$. The flux~$\a_m(\nu_2)\nabla u_2-\a_m(\nu_1)\nabla u_1$ has a divergence-free realization, and its product with~$\nabla u_2-\nabla u_1$ is~$(\nu_2-\nu_1)\nabla u_2\cdot(\nabla u_2-\nabla u_1)+\nu_1|\nabla u_2-\nabla u_1|^2$, which is integrable. By Lemma~\ref{l.flux.test} its mean vanishes, so
+\begin{equation*}
+\nu_1\,\E\bigl[|\nabla u_2-\nabla u_1|^2\bigr]^{\nf12}\leq|\nu_2-\nu_1|\,\E\bigl[|\nabla u_2|^2\bigr]^{\nf12}\,.
+\end{equation*}
+We fix~$\nu_2$ and let~$\nu_1\to\nu_2$. The right side tends to zero, and this is the continuity at~$\nu_2$, also for the transposed coefficients. Dividing~\eqref{e.shom.difference} by~$\nu_2-\nu_1$ and letting~$\nu_1\to\nu_2$ gives the continuous derivative in~\eqref{e.shom.derivative}.
+\end{proof}
+
+The change of sign of the shells preserves~$\P$, by~\ref{a.j.iso}, and exchanges~$\a_m$ and~$\a_m^t$, hence also their stationary gradients. Since the stationary gradients are linear in the slope, polarization of~\eqref{e.sg.energy} and of the first line of~\eqref{e.shom.derivative} gives, for all~$p,p'\in\Rd$,
+\begin{equation}
+\label{e.forward.form}
+\nu\,\E\bigl[\nabla u_p(\cdot;\a_m)\cdot\nabla u_{p'}(\cdot;\a_m)\bigr]=\shom_m\,p\cdot p'
+\end{equation}
+and
+\begin{equation}
+\label{e.adjoint.form}
+\E\bigl[\nabla u_p(\cdot;\a_m)\cdot\nabla u_{p'}(\cdot;\a_m^t)\bigr]=\partial_\nu\shom_m\,p\cdot p'\,.
+\end{equation}
+
+\subsection{The projection onto gradients}
+\label{ss.fc.riesz}
+
+Section~\ref{s.contraction} applies the projection~$\RSZ$ to the mollified equations of the stationary gradients. We use the spectral calculus~$\mathsf m\mapsto\mathsf m(D)$ of the shifts (Lemma~\ref{l.translation.spectral}), componentwise.
+
+\begin{lemma}[The projection onto gradients]
+\label{l.stationary.riesz}
+The projection~$\RSZ$ has the following properties.
+\begin{enumerate}[label=(\roman*),ref=(\roman*),leftmargin=*]
+\item\label{i.sr.symbol} We have~$\RSZ=\mathsf m(D)$ for the symbol~$\mathsf m(\xi)\coloneqq|\xi|^{-2}\xi\otimes\xi$,~$\xi\neq0$, and~$\mathsf m(0)\coloneqq0$. In particular~$\RSZ$ commutes with the shifts.
+\item\label{i.sr.conditional} If the~$\sigma$-algebra~$\mathcal F'\subseteq\mathcal F$ is invariant under the shifts, then~$\RSZ$ commutes with the conditional expectation given~$\mathcal F'$.
+\item\label{i.sr.Lp} For every~$p\in[2,\infty)$ there exists~$C(d,p)<\infty$ such that, for every~$f\in L^p(\P;\Rd)$,
+\begin{equation}
+\label{e.riesz.Lp}
+\E\bigl[|\RSZ f|^p\bigr]^{\nf1p}\leq C\,\E\bigl[|f|^p\bigr]^{\nf1p}\,.
+\end{equation}
+\item\label{i.sr.shell} For every~$k\in\Z$ and every unit vector~$e\in\Rd$, the field~$\RSZ(\bfj_ke)$ is measurable with respect to the shell~$\bfj_k$, it has mean zero, and
+\begin{equation}
+\label{e.riesz.shell}
+\E\bigl[|\RSZ(\bfj_ke)|^2\bigr]=3^{2\gamma k}\cstar\log3\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since~$\mathsf m(\xi)$ is a real symmetric idempotent matrix and~$\mathsf m(-\xi)=\mathsf m(\xi)$, the operator~$\mathsf m(D)$ is an orthogonal projection which preserves real fields. A field~$\nabla_{\!\Omega}g_\psi$ is the image of~$g$ under the operator with the symbol~$\mathrm i\xi\int\psi(x)\exp(\mathrm i\xi\cdot x)\,dx$, which~$\mathsf m(\xi)$ fixes; so~$\mathsf m(D)$ is the identity on~$\Lpoto$. Conversely, let~$f\in L^2(\P;\Rd)$ and~$\kappa>0$. On~$\{|\xi|\geq\kappa\}$ the symbol~$\mathsf m(\xi)$ is~$\mathrm i\xi$ times the bounded row~$-\mathrm i|\xi|^{-2}\xi^t$, so the part~$f_\kappa$ of~$\mathsf m(D)f$ at these frequencies is the gradient along the shifts of a function~$g_\kappa\in L^2(\P)$. For~$\psi\in C^\infty_c(\Rd)$, the field~$\int\psi(y)f_\kappa(\tau_y\,\cdot)\,dy=\nabla_{\!\Omega}(g_\kappa)_\psi$ belongs to~$\Lpoto$, by approximation of~$g_\kappa$ in~$L^2(\P)$ with bounded functions. Letting~$\psi$ tend to the Dirac mass and then~$\kappa\to0$ shows that~$\mathsf m(D)f\in\Lpoto$, since~$\mathsf m(0)=0$. This proves~\ref{i.sr.symbol}.
+
+For~\ref{i.sr.conditional}, the conditional expectation given~$\mathcal F'$ commutes with the shifts, so it maps~$\nabla_{\!\Omega}g_\psi$ to~$\nabla_{\!\Omega}(\E[g\,|\,\mathcal F'])_\psi$ and~$\Lpoto$ into itself. Being self-adjoint, it maps the orthogonal complement of~$\Lpoto$ into itself as well, and therefore commutes with~$\RSZ$.
+
+For~\ref{i.sr.Lp}, let~$\RSZ_{\Rd}=-\nabla(-\Delta)^{-1}\nabla\cdot$ be the projection of~$L^2(\Rd;\Rd)$ onto gradients, which is the Fourier multiplier with the symbol~$\mathsf m$ and is bounded on~$L^p(\Rd;\Rd)$, with a norm~$A(d,p)<\infty$~\cite[Chapter~III, Section~1]{Stein}. By Lemma~\ref{l.shell.law}, an event which depends on finitely many shells in a bounded set is independent of its distant translates. Such events generate~$\mathcal F$, so the shifts are mixing, hence ergodic. Constant fields are orthogonal to~$\Lpoto$, so we may replace~$f$ by~$f-\E[f]$, at the price of a factor two.
+
+Let~$f$ and~$g$ be bounded, with~$\E[f]=0$. For~$R\geq1$ and a fixed sample, let~$F$ and~$G$ be the realizations of~$f$ and~$g$ multiplied by the indicator function of~$R\cu_0$. Then
+\begin{equation*}
+\biggl|\E\biggl[\int_{\Rd}G\cdot\RSZ_{\Rd}F\,dx\biggr]\biggr|\leq A\,\E\bigl[\|F\|_{L^p(\Rd)}\|G\|_{L^{p'}(\Rd)}\bigr]\leq AR^d\,\E\bigl[|f|^p\bigr]^{\nf1p}\,\E\bigl[|g|^{p'}\bigr]^{\nf1{p'}}\,.
+\end{equation*}
+On the other hand, Plancherel's theorem and the spectral resolution of the shifts give
+\begin{equation*}
+R^{-d}\,\E\biggl[\int_{\Rd}G\cdot\RSZ_{\Rd}F\,dx\biggr]=\sum_{i,j=1}^d\int\biggl(\int_{\Rd}\mathsf m_{ij}(\eta)\,\Phi_R(\eta-\xi)\,d\eta\biggr)\langle g_i,E(d\xi)f_j\rangle\,,
+\end{equation*}
+where~$\Phi_R(\eta)\coloneqq(2\pi R)^{-d}\bigl|\int_{R\cu_0}\exp(\mathrm i\eta\cdot x)\,dx\bigr|^2$ is nonnegative, has integral one and concentrates at the origin as~$R\to\infty$. The inner integral is bounded by one and converges to~$\mathsf m_{ij}(\xi)$ for every~$\xi\neq0$. The measures~$\langle g_i,E(\cdot)f_j\rangle$ do not charge the origin, because~$E(\{0\})$ is the projection onto the invariant functions, which are constant by ergodicity, and~$\E[f]=0$. By dominated convergence, the right side tends to~$\E[g\cdot\RSZ f]$ as~$R\to\infty$. Hence~$|\E[g\cdot\RSZ f]|\leq A\,\E[|f|^p]^{\nf1p}\E[|g|^{p'}]^{\nf1{p'}}$, and duality gives~\eqref{e.riesz.Lp} for bounded~$f$. Truncation and Fatou's lemma extend it to all~$f\in L^p(\P;\Rd)$.
+
+For~\ref{i.sr.shell}, the~$\sigma$-algebra generated by the shell~$\bfj_k$ is invariant under the shifts, so~\ref{i.sr.conditional} gives the measurability, and the elements of~$\Lpoto$ have mean zero. The dilation~$T_k$ of Lemma~\ref{l.shell.law} preserves~$\P$ and satisfies~$\tau_y\circ T_k=T_k\circ\tau_{3^ky}$. Composition with~$T_k$ therefore maps each field~$\nabla_{\!\Omega}g_\psi$ to a multiple of another such field, and it commutes with~$\RSZ$. By~\eqref{e.cutoff.cov}, it turns~$\bfj_0(0)e$ into~$3^{-\gamma k}\bfj_k(0)e$, so the left side of~\eqref{e.riesz.shell} is~$3^{2\gamma k}\E[|\RSZ(\bfj_0e)|^2]$, and~$\E[|\RSZ(\bfj_0e)|^2]$ is the left side of~\eqref{e.nondeg} (see the comment after it).
+\end{proof}
+
+\subsection{The cutoff coefficient at its own scale}
+\label{ss.fc.estimates}
+
+We bound the shells above a cutoff and the defect and ellipticity of the cutoff coefficient on cubes at most five scales above its cutoff. For integers~$m<n$, let
+\begin{equation}
+\label{e.contraction.shells}
+\k_{n,m}\coloneqq\sum_{m<k\leq n}\bfj_k\,,
+\end{equation}
+so that~$\a_n=\a_m+\k_{n,m}$. We write~$\O_{\Gamma_\sigma}$ as in~\cite[Appendix~A]{ABK} for stretched exponential tails.
+
+\begin{lemma}[Moments of the shells]
+\label{l.shell.block.bounds}
+There exists~$C(d,\cstar)<\infty$ such that, for every~$\nu>0$ and~$p\geq1$, all integers~$m<n\leq m+\gamma^{-1}$ and every cube~$Q$ of scale at most~$m+5$,
+\begin{equation}
+\label{e.shell.block.bounds}
+\E\biggl[\Bigl(\shom_m^{-1}\sum_{i=1}^23^{im}\|\nabla^i\k_{n,m}\|_{L^\infty(Q)}\Bigr)^p\biggr]^{\nf1p}\leq C(p\gamma)^{\nf12}
+\end{equation}
+and
+\begin{equation}
+\label{e.shell.block.sup}
+\E\Bigl[\bigl(\shom_m^{-1}\|\k_{n,m}\|_{L^\infty(Q)}\bigr)^p\Bigr]^{\nf1p}\leq C\bigl(p\gamma(n-m)\bigr)^{\nf12}\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let~$k>m$ and~$i\in\{1,2\}$. The cube~$Q$ is covered by at most~$3^{4d}$ cubes of scale~$k$, so~\eqref{e.diff.law.shift}, stationarity and~\eqref{e.kn.reg.ass} give~$\E[\|\nabla^i\bfj_k\|^p_{L^\infty(Q)}]^{\nf1p}\leq C(d)p^{\nf12}3^{(\gamma-i)k}$. For~$k\leq n$ we have~$3^{\gamma(k-m)}\leq3$, and~$\shom_m\geq\nf12(\cstar/\gamma)^{\nf12}3^{\gamma m}$ by Lemma~\ref{l.shom.scaling}. Summing the geometric series over~$k>m$ gives~\eqref{e.shell.block.bounds}.
+
+For~\eqref{e.shell.block.sup} we write~$\k_{n,m}$ on~$Q$ as its value at the centre of~$Q$ plus a remainder, which is at most~$C(d)3^m\|\nabla\k_{n,m}\|_{L^\infty(Q)}$, which~\eqref{e.shell.block.bounds} bounds. For each matrix entry, the values at the centre, divided by~$\shom_m$, are independent, centred and bounded by~$\O_{\Gamma_2}(C\gamma^{\nf12})$, so their sum is~$\O_{\Gamma_2}(C(\gamma(n-m))^{\nf12})$ by~\cite[Proposition~A.5]{ABK}.
+\end{proof}
+
+For a cube~$Q$, a coefficient~$\a$ and~$s_0>0$, the quantity
+\begin{equation*}
+\mathsf Z_s(Q;\a,s_0)\coloneqq s_0^{-1}\Lambda_{s,1}(Q;\a)+s_0\,\lambda_{s,1}^{-1}(Q;\a)
+\end{equation*}
+measures the coarse-grained ellipticity of~$\a$ on~$Q$ relative to~$s_0\Id$; by~\cite[(2.50)]{ABK} it is nonincreasing in~$s$. For~$k\in\N_0$, the \emph{tiles} of scale~$r$ of the cube~$z+\cu_{r+k}$ are the~$3^{dk}$ cubes~$z+z'+\cu_r$ with~$z'\in3^r\Zd\cap\cu_{r+k}$.
+
+\begin{lemma}[Elementary properties of the coarse-grained quantities]
+\label{l.tiling}
+Let~$Q$ be a cube,~$\a=\nu\Id+\k$ with~$\nu>0$ and~$\k\in L^\infty(Q;\Rskew)$, and~$s_0>0$.
+\begin{enumerate}[label=(\roman*),ref=(\roman*),leftmargin=*]
+\item\label{i.til.D} For every unit vector~$e\in\Rd$, with~$e'$ ranging over the unit vectors of~$\R^{2d}$ and~$e''$ over those of~$\Rd$,
+\begin{equation}
+\label{e.D.bounds}
+\begin{aligned}
+J\bigl(Q,s_0^{-\nf12}e,s_0^{\nf12}e;\a\bigr)
+&\leq\max_{e'}\bfJ\bigl(Q,\bfA_{s_0}^{-\nf12}e',\bfA_{s_0}^{\nf12}e';\a\bigr)
+\\
+&\leq\max_{e''}\max\bigl\{J\bigl(Q,s_0^{-\nf12}e'',s_0^{\nf12}e'';\a\bigr),J\bigl(Q,s_0^{-\nf12}e'',s_0^{\nf12}e'';\a^t\bigr)\bigr\}\,,
+\end{aligned}
+\end{equation}
+and
+\begin{equation}
+\label{e.D.crude}
+\max_{e'}\bfJ\bigl(Q,e',e';\a\bigr)\leq|\b(Q;\a)|+|\s_*^{-1}(Q;\a)|\,.
+\end{equation}
+The maximum of~$\bfJ$ in~\eqref{e.D.bounds} is subadditive in the sense of~\eqref{e.bfJ.subadditive} and, for every~$s>0$, at most~$\mathcal E_{s,\infty,2}(Q;\a,s_0)^2$. It, the defect and~$\mathsf Z_s(Q;\a,s_0)$ do not change if~$\a$ is transposed.
+\item\label{i.til.index} For every~$s>0$, on~$Q$ we have~$\Lambda_{2s,1}\leq\Lambda_{s,2}$,~$\lambda_{2s,1}^{-1}\leq\lambda_{s,2}^{-1}$ and~$\mathcal E_{2s,\infty,1}\leq\mathcal E_{s,\infty,2}$, and
+\begin{equation}
+\label{e.index.comparison}
+\mathsf Z_{2s}(Q;\a,s_0)\leq4+6\,\mathcal E_{s,\infty,2}(Q;\a,s_0)^2\,.
+\end{equation}
+\item\label{i.til.tiling} For~$0<s'<s\leq1$ there exists~$C(d,s,s')<\infty$ such that, if~$Q=z+\cu_{r+k}$ with~$k\in\N_0$ and~$W$ ranges over the tiles of scale~$r$ of~$Q$, then
+\begin{equation}
+\label{e.tiling}
+\mathsf Z_s(Q;\a,s_0)\leq C\max_W\mathsf Z_{s'}(W;\a,s_0)\,,
+\end{equation}
+and the same inequality holds for the defects~$\mathcal E_{s,\infty,2}(Q;\a,s_0)$ and~$\mathcal E_{s',\infty,2}(W;\a,s_0)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~\ref{i.til.D}, by~\cite[(2.39)]{ABK} the quantity~$\bfJ$ at a unit vector~$e'=(e_1,e_2)$ is the average of the energies~$J$ of~$\a$ at~$e_1-e_2$ and of~$\a^t$ at~$e_1+e_2$, in the normalization of~\eqref{e.D.bounds}, and~$|e_1-e_2|^2+|e_1+e_2|^2=2$; this gives~\eqref{e.D.bounds}, and~\cite[(2.5)]{ABK} with~$|\k^t\s_*^{-1}|\leq(|\b||\s_*^{-1}|)^{\nf12}$ gives~\eqref{e.D.crude}. By~\eqref{e.bfJ.subadditive}, the maxima in~\eqref{e.defect.def} do not decrease as the cubes shrink, so the maximum on~$Q$ is at most~$\mathcal E_{s,\infty,2}(Q;\a,s_0)^2$. Transposition exchanges the two energies and preserves the ellipticity constants~\cite[(2.20)]{ABK}.
+
+For~\ref{i.til.index}, the quantities~$\Lambda_{s,q}^{\nf12}$,~$(\lambda_{s,q}^{-1})^{\nf12}$ and~$\mathcal E_{s,\infty,q}$ are~$\ell^q$ averages over the depths, with probability weights which depend only on~$sq$~\cite[Definitions~2.2 and~2.4]{ABK}. So the Cauchy--Schwarz inequality gives the three inequalities, and~\cite[Lemma~2.6]{ABK} at~$(s,2)$ gives~\eqref{e.index.comparison}. For~\ref{i.til.tiling}, the maxima of~$|\b|$ and of~$|\s_*^{-1}|$ over the subcubes of~$Q$ at depth~$n$ are at most their maxima over the tiles for~$n<k$, by subadditivity, and at most~$3^{2s'(n-k)}$ times the maxima over the tiles of~$\Lambda_{s',1}$ and of~$\lambda^{-1}_{s',1}$ for~$n\geq k$, by~\cite[(2.52)]{ABK}; the sums over the depths converge because~$s'<s$. The defects are treated in the same way, with~\ref{i.til.D} and~\cite[(2.54)--(2.55)]{ABK}.
+\end{proof}
+
+The next lemma states the coarse-graining estimate~\cite[Proposition~3.1]{ABK} for the cutoff coefficient on the cubes we use.
+
+\begin{lemma}[The cutoff coefficient at its own scale]
+\label{l.cutoff.fields}
+There exists~$C(d,\cstar)<\infty$ such that, for all~$r\in\Z$,~$\nu>0$,~$z\in\Rd$,~$p\geq1$ and~$\a\in\{\a_r,\a_r^t\}$,
+\begin{equation}
+\label{e.cutoff.fc}
+\E\bigl[J_r(\shom_r;\a)\bigr]\leq C\gamma
+\end{equation}
+and
+\begin{equation}
+\label{e.cutoff.fc.Z}
+\E\bigl[\mathsf Z_{\nf1{64}}(z+\cu_r;\a,\shom_r)^p\bigr]^{\nf1p}\leq Cp^4\,,
+\end{equation}
+and, for every~$k\in\N_0$,
+\begin{equation}
+\label{e.fixed.cutoff.ellipticity}
+\E\bigl[\mathsf Z_{\nf1{32}}(z+\cu_{r+k};\a,\shom_r)^p\bigr]^{\nf1p}\leq C3^{dk}p^4
+\end{equation}
+and
+\begin{equation}
+\label{e.cutoff.defect}
+\E\bigl[\mathcal E_{\nf1{32},\infty,2}(z+\cu_{r+k};\a,\shom_r)^p\bigr]^{\nf1p}\leq C3^{dk}p^2\gamma^{\nf12}\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l.tiling}\ref{i.til.D} and stationarity we may take~$\a=\a_r$ and, in the first two bounds,~$z=0$. For~$\gamma_0$ small enough, depending on~$(d,\cstar)$, the estimate~\cite[(3.2)]{ABK} holds for~$s\in\{\nf1{64},\nf1{128}\}$~\eqref{e.gamma.small}: there is~$c(d,\cstar)>0$ such that, for these~$s$ and every cube~$W$ of scale~$r$,
+\begin{equation*}
+\mathcal E_{s,\infty,2}(W;\a_r,\shom_r)\leq\O_{\Gamma_2}\bigl(C\gamma^{\nf12}\bigr)+\O_{\Gamma_{\nf12}}\bigl(e^{-c/\gamma}\bigr)\,.
+\end{equation*}
+Integrating the tails, and using that~$e^{-c/\gamma}\leq C\gamma^{\nf12}$, we obtain
+\begin{equation*}
+\E\bigl[\mathcal E_{s,\infty,2}(W;\a_r,\shom_r)^p\bigr]^{\nf1p}\leq Cp^2\gamma^{\nf12}\,.
+\end{equation*}
+By Lemma~\ref{l.tiling}\ref{i.til.D}, the left side of~\eqref{e.cutoff.fc} is at most~$\E[\mathcal E_{\nf1{128},\infty,2}(\cu_r;\a_r,\shom_r)^2]$, and~\eqref{e.index.comparison} at~$s=\nf1{128}$ gives~\eqref{e.cutoff.fc.Z}. The cube~$z+\cu_{r+k}$ has~$3^{dk}$ tiles of scale~$r$, and the constant in~\eqref{e.tiling} does not depend on~$k$. So~\eqref{e.tiling} at~$(s',s)=(\nf1{64},\nf1{32})$, with~\eqref{e.cutoff.fc.Z} and with the moments of the defect at~$s=\nf1{64}$ on each tile, gives~\eqref{e.fixed.cutoff.ellipticity} and~\eqref{e.cutoff.defect}.
+\end{proof}
+
+\subsection{Above the scale of the cutoff}
+\label{ss.fc.decay}
+
+We prove that the defect of the cutoff coefficient decays above the scale of its cutoff (Proposition~\ref{p.fc.defect}), and deduce a bound for the energy of the stationary gradients on every cube above this scale (Proposition~\ref{p.fixed.cutoff}). The next proposition adapts~\cite[Proposition~3.23]{ABK} to the coefficient~$\a_r$, which has the range of dependence~$\sqrt d\,3^r$: independence at a distance replaces the multiscale induction, and the input is that~$\a_r$ is nearly homogenized at the scale of its range, in the sense of~\eqref{e.cutoff.fc} and~\eqref{e.cutoff.fc.Z}.
+
+\begin{proposition}[Decay of the defect]
+\label{p.fc.defect}
+There exists~$\varsigma(d,\cstar)\in(0,\nf1{384}]$ and, for every~$p\geq1$, a constant~$C(d,\cstar,p)<\infty$ such that, for all~$r\in\Z$,~$\nu>0$ and~$\a\in\{\a_r,\a_r^t\}$, every integer~$n\geq r$ and every~$z\in\Rd$,
+\begin{equation}
+\label{e.fc.defect.decay}
+\E\bigl[\mathsf Z_{\nf1{32}}(z+\cu_n;\a,\shom_r)^p\bigr]^{\nf1p}\leq C
+\end{equation}
+and
+\begin{equation}
+\label{e.fc.defect.moment}
+\E\bigl[\mathcal E_{\nf1{32},\infty,2}(z+\cu_n;\a,\shom_r)^p\bigr]^{\nf1p}\leq C3^{-\varsigma(n-r)}\,.
+\end{equation}
+For every~$\delta>0$ there exist~$c(d,\cstar,\delta)>0$ and~$C'(d,\cstar,\delta)<\infty$ such that, for all such~$n$ and~$z$,
+\begin{equation}
+\label{e.composite.error.tail}
+\P\bigl[\mathcal E_{\nf1{32},\infty,2}(z+\cu_n;\a,\shom_r)>\delta3^{-\varsigma(n-r)}\bigr]\leq C'\exp\bigl(-c3^{c(n-r)}\bigr)\,.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We follow~\cite[Section~3.5]{ABK}; the heart of the proof is Step~2, a contraction for the mean defect.
+
+By Lemma~\ref{l.tiling}\ref{i.til.D} we may take~$\a=\a_r$. By the scaling of Lemma~\ref{l.shom.scaling}, by~\cite[(2.21)]{ABK} and by stationarity, we may take~$r=0$ and~$z=0$ and divide the coefficient by~$\shom_0$: in this proof~$\a$ denotes~$\shom_0^{-1}\a_0$, and all coarse-grained quantities are relative to the identity.
+
+The coarse-grained quantities on a cube are functions of the restriction of~$\a$ to it, and for every~$i\in\N_0$ the cubes~$z'+\cu_i$ with~$z'\in3^i\Zd$ fall into~$(\lceil\sqrt d\,\rceil+1)^d$ classes such that the restrictions of~$\a$ to the cubes of one class are independent. Let~$\mathsf K(d,\cstar)\geq1$ be the constant of~\eqref{e.cutoff.fc.Z}. By Markov's inequality,~$\mathsf Z_{\nf1{64}}(W;\a,1)\leq\O_{\Gamma_{1/4}}(C\mathsf K)$ for every cube~$W$ of scale~$0$. We call the tiles of scale~$0$ of a cube its \emph{unit tiles}.
+
+We fix the parameters. Steps~1 and~2 hold for all integers~$k_{\mathrm s},k_{\mathrm v}\geq1$, with the constants~$C'(d,\cstar)$ and~$C''(d,\cstar,k_{\mathrm s})$ of~\eqref{e.fc.mean.recursion}. Let~$k_{\mathrm s}$ be the least positive integer with~$C'3^{-7k_{\mathrm s}/4}\leq\nf16$, then~$k_{\mathrm v}$ the least with~$C''3^{-dk_{\mathrm v}}\leq\nf16$, and let~$\varepsilon\coloneqq\min\{\nf14,(6C'')^{-1}\}$. For~$\gamma_0$ small enough, the right side of~\eqref{e.cutoff.fc} is at most~$\varepsilon$~\eqref{e.gamma.small}, so that
+\begin{equation}
+\label{e.fc.class.J}
+\E\bigl[J_0(1;\a)\bigr]\leq\varepsilon\,.
+\end{equation}
+Finally, let~$\varsigma\in(0,\nf1{384}]$ be so small that~$3^{-16\varsigma(k_{\mathrm s}+k_{\mathrm v})}$ is at least the first coefficient on the right of~\eqref{e.fc.contraction}.
+
+\emph{Step 1.} For a cube~$Q$ let~$\mathcal G(Q)$ be the event that~$\mathsf Z_{\nf1{48}}(Q;\a,1)\leq C(d)\mathsf K$. We show that, for a suitable~$C(d)$, there exist~$c(d,\cstar)>0$ and~$C(d,\cstar)<\infty$ such that, for every~$n\in\N_0$,
+\begin{equation}
+\label{e.fc.step1}
+\P\bigl[\mathcal G(\cu_n)^c\bigr]\leq C\exp\bigl(-c3^{cn}\bigr)\,,
+\end{equation}
+and that every moment of~$\mathsf Z_{\nf1{48}}(\cu_n;\a,1)$ is bounded uniformly in~$n$; the same holds on the translates of~$\cu_n$.
+
+By~\cite[Definition~2.2]{ABK},~$\Lambda_{\nf1{48},1}(\cu_n;\a)^{\nf12}$ is an average over the depths~$l\geq0$, with weights proportional to~$3^{-l/48}$, of the square roots of the maxima of~$|\b|$ over the subcubes of~$\cu_n$ of scale~$n-l$. On a subcube at a depth below~$n/2$,~$|\b|$ is at most the average of~$\Lambda_{\nf1{64},1}$ over its unit tiles, which have mean at most~$\mathsf K$ and are independent within each class; by~\cite[Proposition~A.5]{ABK}, this average exceeds~$2\mathsf K+1$ with probability at most~$C\exp(-c3^{c(n-l)})$. With probability at least~$1-C\exp(-c3^{cn})$, every unit tile has~$\Lambda_{\nf1{64},1}\leq3^{n/96}$, and then, by subadditivity and~\cite[(2.52)]{ABK}, the other depths contribute at most~$C(d)$ to the average. The same holds for~$\lambda_{\nf1{48},1}^{-1}$, and a union bound gives~\eqref{e.fc.step1}.
+
+On the complement of~$\mathcal G(\cu_n)$ we use~\eqref{e.tiling}, which bounds~$\mathsf Z_{\nf1{48}}(\cu_n;\a,1)$ by a constant times the maximum of~$\mathsf Z_{\nf1{64}}$ over the~$N=3^{dn}$ unit tiles. For nonnegative random variables~$Y_1,\ldots,Y_N$ and~$q=p+\log N$,
+\begin{equation*}
+\E\bigl[\max_iY_i^p\bigr]^{\nf1p}\leq N^{\nf1q}\max_i\E[Y_i^q]^{\nf1q}\leq e\max_i\E[Y_i^q]^{\nf1q}\,.
+\end{equation*}
+So the moment of order~$2p$ of this maximum is at most~$C(p+n)^4$, and H\"older's inequality with~\eqref{e.fc.step1} bounds the moments of~$\mathsf Z_{\nf1{48}}(\cu_n;\a,1)$.
+
+\emph{Step 2.} We show that the mean defect contracts. For a cube~$Q$, let~$\zeta(Q)$ be the mean over~$Q$ of the gradient of the maximizer~$v(\cdot,Q,e,e;\a)$ of~$J(Q,e,e;\a)$; by~\cite[(2.14)]{ABK},
+\begin{equation*}
+\zeta(Q)=\s_*^{-1}(Q;\a)\bigl(e+\k(Q;\a)e\bigr)-e\,.
+\end{equation*}
+Let~$n>k_{\mathrm s}+k_{\mathrm v}$. On~$\mathcal G(\cu_n)$,~\cite[Lemma~3.24]{ABK} bounds~$J(\cu_{n-1},e,e;\a)$ by the subadditivity defects of the tiles of scale~$n-1$ and the square of the normalized weak norm~$3^{-n}\|\nabla v(\cdot,\cu_n,e,e;\a)\|_{\underline H^{-1}(\cu_n)}$. To this norm the mean~$\zeta(\cu_n)$ contributes at most~$C|\zeta(\cu_n)|$, and~\cite[Lemma~3.25]{ABK} with~$(s,r,L_0)=(\nf18,1,n-k_{\mathrm s})$ bounds the rest. We square, keeping apart the term with the energy~$2J(\cu_n,e,e;\a)$ of the maximizer~\cite[(2.12)]{ABK}, so that its constant does not depend on~$k_{\mathrm s}$. With averages over~$z\in3^i\Zd\cap\cu_n$ and constants~$C(d,\cstar,k_{\mathrm s})$ and~$C'(d,\cstar)$, we obtain, on~$\mathcal G(\cu_n)$,
+\begin{multline}
+\label{e.fc.recursion}
+J(\cu_{n-1},e,e;\a)\leq C\biggl(|\zeta(\cu_n)|^2+\sum_{i=n-k_{\mathrm s}}^n\Bigl(\avsum_zJ(z+\cu_i,e,e;\a)-J(\cu_n,e,e;\a)
+\\
++\avsum_z|\zeta(\cu_n)-\zeta(z+\cu_i)|^2\Bigr)\biggr)
++C'3^{-\frac74k_{\mathrm s}}J(\cu_n,e,e;\a)
+\\
++2\sum_{z\in3^{n-1}\Zd\cap\cu_n}\bigl(J(z+\cu_{n-1},e,e;\a)-J(\cu_n,e,e;\a)\bigr)\,.
+\end{multline}
+
+We take expectations; by stationarity,~$\E[J(Q,e,e;\a)]=\E[J_i(1;\a)]$ for every cube~$Q$ of scale~$i$. The subadditivity defects are nonnegative, with means at most~$\E[J_{n-k_{\mathrm s}}(1;\a)]-\E[J_n(1;\a)]$. On the complement of~$\mathcal G(\cu_n)$ we use~$J(\cu_{n-1},e,e;\a)\leq\mathsf Z_{\nf1{48}}(\cu_{n-1};\a,1)$, from~\eqref{e.D.bounds} and~\eqref{e.D.crude}, with Step~1 and the Cauchy--Schwarz inequality. For the mean gradients, let~$Q\subseteq\cu_n$ be a cube of scale~$i\in[n-k_{\mathrm s},n]$ which occurs in~\eqref{e.fc.recursion}, and let~$T$ range over its tiles of scale~$i-k_{\mathrm v}$. We split~$\zeta(Q)$ into three terms: its difference from the average of the~$\zeta(T)$, the difference of this average from its mean, and the mean~$\E[\zeta(T)]$. Bounding their mean squares, the first on~$\mathcal G(\cu_n)$, and using that the mean defect is nonincreasing, we obtain
+\begin{multline}
+\label{e.fc.mean.recursion}
+\E[J_{n-1}(1;\a)]\leq C\bigl(\E[J_{n-k_{\mathrm s}-k_{\mathrm v}}(1;\a)]-\E[J_n(1;\a)]\bigr)
+\\
++\Bigl(C'3^{-\frac74k_{\mathrm s}}+C''\bigl(3^{-dk_{\mathrm v}}+\varepsilon\bigr)\Bigr)\E[J_{n-k_{\mathrm s}-k_{\mathrm v}}(1;\a)]+C\exp\bigl(-c3^{cn}\bigr)\,,
+\end{multline}
+with~$C'(d,\cstar)$ as in~\eqref{e.fc.recursion}, a constant~$C''(d,\cstar,k_{\mathrm s})$, and~$C$ and~$c$ depending on~$(d,\cstar,k_{\mathrm s},k_{\mathrm v})$. The first term of the splitting contributes to the first term on the right: the difference of the maximizers on~$Q$ and on~$T$ is~$\a$-harmonic in~$T$, so its mean gradient is at most~$|\s_*^{-1}(T;\a)|^{\nf12}$ times the square root of its energy~\cite[(2.18)]{ABK}. These energies average over~$T$ to twice the subadditivity defect of the tiles~$T$ in~$Q$~\cite[(2.11)--(2.13)]{ABK}, and~$|\s_*^{-1}(T;\a)|\leq C(d)\mathsf K3^{(k_{\mathrm s}+k_{\mathrm v})/24}$ on~$\mathcal G(\cu_n)$~\cite[(2.52)]{ABK}.
+
+The second term of the splitting contributes the terms with~$3^{-dk_{\mathrm v}}$ and with the exponential:~$|\zeta(T)|^2\leq2|\s_*^{-1}(T;\a)|J(T,e,e;\a)$ by~\cite[(2.18) and (2.12)]{ABK}, so Step~1 on~$T$ bounds~$\E[|\zeta(T)|^2]$ by~$C(d)\mathsf K\,\E[J_{i-k_{\mathrm v}}(1;\a)]$ plus a term which is stretched exponentially small in~$3^{i-k_{\mathrm v}}$, and the~$\zeta(T)$ have the same law and are independent within each class. The third term contributes the term with~$\varepsilon$: by Lemma~\ref{l.mean.defect},~$\E[\zeta(T)]=(\shom_*^{-1}(\cu_{i-k_{\mathrm v}})-1)e$, and~\eqref{e.mean.defect.identity} gives~$0\leq\shom_*^{-1}(\cu_{i-k_{\mathrm v}})-1\leq2\E[J_{i-k_{\mathrm v}}(1;\a)]$, which is at most~$2\varepsilon$ by~\eqref{e.fc.class.J}; hence~$|\E[\zeta(T)]|^2\leq4\varepsilon\,\E[J_{i-k_{\mathrm v}}(1;\a)]$.
+
+By the choice of the parameters, the coefficient in the second line of~\eqref{e.fc.mean.recursion} is at most~$\nf12$. Since~$\E[J_n(1;\a)]\leq\E[J_{n-1}(1;\a)]$, moving~$C\,\E[J_n(1;\a)]$ to the left gives
+\begin{equation}
+\label{e.fc.contraction}
+\E[J_n(1;\a)]\leq\frac{C+\nf12}{C+1}\,\E[J_{n-k_{\mathrm s}-k_{\mathrm v}}(1;\a)]+C\exp\bigl(-c3^{cn}\bigr)\,.
+\end{equation}
+Iterating from~$\E[J_0(1;\a)]\leq1$, we obtain~$\E[J_n(1;\a)]\leq C3^{-16\varsigma n}$.
+
+\emph{Step 3.} We prove the tail and the moment bounds. Let~$e'$ range over the unit vectors of~$\R^{2d}$. A nonnegative quadratic form is at most its trace on unit vectors, so~\eqref{e.D.bounds} and Lemma~\ref{l.mean.defect} give~$\E[\max_{e'}\bfJ(Q,e',e';\a)]\leq2d\,\E[J_i(1;\a)]$ for every cube~$Q$ of scale~$i$. By~\eqref{e.defect.def},~$\mathcal E_{\nf1{32},\infty,2}(\cu_n;\a,1)^2$ is a weighted average, over the scales~$i\leq n$, of the maxima of~$\max_{e'}\bfJ(Q,e',e';\a)$ over the subcubes~$Q$ of~$\cu_n$ of scale~$i$. On~$\mathcal G(\cu_n)$ these maxima are at most~$C3^{(n-i)/24}$, by~\eqref{e.D.crude} and~\cite[(2.52)]{ABK}, so the scales~$i\leq n/2$ contribute at most~$C3^{-n/96}$.
+
+For the scales~$i>n/2$ we use concentration on the tiles~$T$ of~$\cu_n$ of scale~$\lceil n/4\rceil$. By Step~1, all the events~$\mathcal G(T)$ hold outside an event of probability at most~$C\exp(-c3^{cn})$. The random variables~$\indc_{\mathcal G(T)}\max_{e'}\bfJ(T,e',e';\a)$ are bounded by~\eqref{e.D.crude}, have means at most~$2d\,\E[J_{\lceil n/4\rceil}(1;\a)]\leq C3^{-4\varsigma n}$, and are independent within each class. By~\cite[Proposition~A.5]{ABK}, for every subcube~$Q$ of scale~$i>n/2$,
+\begin{equation*}
+\P\Bigl[\,\avsum_{T\subseteq Q}\indc_{\mathcal G(T)}\max_{e'}\bfJ(T,e',e';\a)>C3^{-4\varsigma n}\Bigr]\leq C\exp\bigl(-c3^{cn}\bigr)\,.
+\end{equation*}
+Outside the union of these events over the at most~$C3^{dn}$ such subcubes, and on~$\mathcal G(\cu_n)$ and all the~$\mathcal G(T)$, subadditivity bounds the maximum of~$\bfJ$ on every subcube of scale~$i>n/2$ by~$C3^{-4\varsigma n}$.
+
+Together with the scales~$i\leq n/2$ and~$\varsigma\leq\nf1{384}$, this gives~$\mathcal E_{\nf1{32},\infty,2}(\cu_n;\a,1)\leq C3^{-2\varsigma n}$ outside an event of probability at most~$C\exp(-c3^{cn})$. Since~$C3^{-\varsigma n}\leq\delta$ for all~$n$ larger than a constant depending on~$(d,\cstar,\delta)$, this proves~\eqref{e.composite.error.tail}. On the exceptional event we use~$\mathcal E_{\nf1{32},\infty,2}^2\leq2\mathsf Z_{\nf1{32}}\leq2\mathsf Z_{\nf1{48}}$ on~$\cu_n$~\cite[Lemma~2.6 and (2.50)]{ABK}, so Step~1 and H\"older's inequality give~\eqref{e.fc.defect.decay} and~\eqref{e.fc.defect.moment}.
+\end{proof}
+
+For~$z\in\Rd$,~$i\in\Z$ and~$u\in L^2(z+\cu_i)$, the \emph{excess} of~$u$ on~$z+\cu_i$ is
+\begin{equation*}
+\mathfrak e(u;z+\cu_i)\coloneqq3^{-i}\min_\ell\|u-\ell\|_{\L^2(z+\cu_i)}\,,
+\end{equation*}
+where the minimum is over the affine functions~$\ell$; for fixed~$u$ and~$z$, we write~$\ell_i$ for the minimizer. For a cube~$Q$ and~$e\in\Rd$, let~$u_{Q,e}(\cdot;\a)$ be the~$\a$-harmonic function in~$Q$ with the boundary values~$\ell_e(x)\coloneqq e\cdot x$. The next lemma is the analogue, for a coefficient with small defect on one cube, of the harmonic approximation and one step of the excess decay of~\cite[Lemmas~4.10 and~4.11]{ABK}.
+
+\begin{lemma}[Excess decay on a cube with small defect]
+\label{l.affine.excess}
+There exists~$C(d)<\infty$ such that the following hold for every~$\a=\nu\Id+\k$ with~$\nu>0$ and~$\k\in L^\infty_\loc(\Rd;\Rskew)$, every~$s_0>0$,~$z\in\Rd$ and~$n\in\Z$.
+\begin{enumerate}[label=(\roman*),ref=(\roman*),leftmargin=*]
+\item\label{i.ae.dir} For every~$e\in\Rd$,~$\nu\fint_{z+\cu_n}|\nabla u_{z+\cu_n,e}(\cdot;\a)|^2\leq e\cdot\b(z+\cu_n;\a)e$ and
+\begin{equation}
+\label{e.dirichlet.corrector}
+3^{-n}\|u_{z+\cu_n,e}(\cdot;\a)-\ell_e\|_{\L^2(z+\cu_n)}\leq C|e|\,\mathcal E_{\nf1{32},\infty,2}(z+\cu_n;\a,s_0)\bigl(1+\mathcal E_{\nf1{32},\infty,2}(z+\cu_n;\a,s_0)\bigr)\,.
+\end{equation}
+\item\label{i.ae.excess} If~$u\in H^1(z+\cu_n)$ is~$\a$-harmonic,~$\mathcal E_{\nf1{32},\infty,2}(z+\cu_n;\a,s_0)\leq1$ and~$k\geq2$ is an integer, then
+\begin{equation}
+\label{e.fixed.cutoff.affine.excess}
+\mathfrak e(u;z+\cu_{n-k})\leq C3^{-k}\mathfrak e(u;z+\cu_n)+C3^{(1+\frac d2)k}\mathcal E_{\nf1{32},\infty,2}(z+\cu_n;\a,s_0)\bigl(\mathfrak e(u;z+\cu_n)+|\nabla\ell_n|\bigr)
+\end{equation}
+and
+\begin{equation}
+\label{e.excess.energy}
+\frac\nu{s_0}\fint_{z+\cu_{n-1}}|\nabla u|^2\leq C\bigl(\mathfrak e(u;z+\cu_n)+|\nabla\ell_n|\bigr)^2\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By~\cite[(2.21)]{ABK} and translation we may take~$s_0=1$ and~$z=0$. We first show that, if~$w\in H^1(\cu_n)$ is~$\a$-harmonic and~$v\in w+H^1_0(\cu_n)$ is harmonic, then
+\begin{equation}
+\label{e.fc.harmonic.approx}
+3^{-n}\|w-v\|_{\L^2(\cu_n)}\leq C\mathcal E_{\nf1{32},\infty,2}(\cu_n;\a,1)\,\nu^{\nf12}\|\nabla w\|_{\L^2(\cu_n)}\,.
+\end{equation}
+The fractional Ne\v{c}as inequality~\cite[(C.7)]{ABK} at~$p=2$ bounds~$3^{-7n/8}\|w-v\|_{\L^2(\cu_n)}$ by~$C\|\nabla(w-v)\|_{\Hminusuls{-\nf18}(\cu_n)}$. By~\cite[(2.121)]{ABK} at~$s=\nf18$, this norm multiplied by~$3^{-n/8}$ is at most~$C\nu^{\nf12}\|\nabla w\|_{\L^2(\cu_n)}$ times the defect with the indices~$(\nf1{16},\infty,1)$, which is at most that with~$(\nf1{32},\infty,2)$ by Lemma~\ref{l.tiling}\ref{i.til.index}.
+
+For~\ref{i.ae.dir}, testing the equation with~$u_{\cu_n,e}-\ell_e$ gives~$\nu\fint_{\cu_n}|\nabla u_{\cu_n,e}|^2=e\cdot\mathbf q$ for the mean flux~$\mathbf q\coloneqq\fint_{\cu_n}\a\nabla u_{\cu_n,e}$. With~$\b=\b(\cu_n;\a)$,~\cite[(2.19)]{ABK} gives~$\mathbf q\cdot\b^{-1}\mathbf q\leq e\cdot\mathbf q\leq(e\cdot\b e)^{\nf12}(\mathbf q\cdot\b^{-1}\mathbf q)^{\nf12}$, hence~$e\cdot\mathbf q\leq e\cdot\b e$. By~\cite[(2.51) and Lemma~2.6]{ABK},~$e\cdot\b e$ is at most~$C|e|^2$ times the square of one plus the defect, so~\eqref{e.fc.harmonic.approx} with~$w=u_{\cu_n,e}$ and~$v=\ell_e$ gives~\eqref{e.dirichlet.corrector}.
+
+For~\ref{i.ae.excess}, the constants~$\Lambda_{\nf1{16},1}$ and~$\lambda^{-1}_{\nf1{16},1}$ are at most~$5$ on~$\cu_n$, by Lemma~\ref{l.tiling}\ref{i.til.index} and~\cite[Lemma~2.6]{ABK}, so the Caccioppoli inequality~\cite[Proposition~2.9]{ABK} with~$s=t=\nf1{16}$, on a cover of~$\cu_{n-1}$ by cubes of scale~$n-2$, gives~\eqref{e.excess.energy}. Let~$v\in u+H^1_0(\cu_{n-1})$ be harmonic. By~\cite[(2.55)]{ABK},~\eqref{e.fc.harmonic.approx} on~$\cu_{n-1}$ and~\eqref{e.excess.energy}, the norm~$3^{-n}\|u-v\|_{\L^2(\cu_{n-1})}$ is at most~$C$ times the defect times~$\mathfrak e(u;\cu_n)+|\nabla\ell_n|$. The interior estimate for the harmonic function~$v-\ell_n$, and a comparison of~$u$ on~$\cu_{n-k}$ with the first-order Taylor polynomial of~$v$ at the origin, then give~\eqref{e.fixed.cutoff.affine.excess}.
+\end{proof}
+
+\begin{proposition}[Energy of the stationary gradients]
+\label{p.fixed.cutoff}
+For every~$p\geq1$ there exists~$C(d,\cstar,p)<\infty$ such that, for all~$r\in\Z$ and~$\nu>0$, every unit vector~$e\in\Rd$, every~$z\in\Rd$ and every integer~$n\geq r$,
+\begin{equation}
+\label{e.fixed.cutoff.energy}
+\E\biggl[\Bigl(\frac\nu{\shom_r}\fint_{z+\cu_n}\bigl(|\nabla u_e(\cdot;\a_r)|^2+|\nabla u_e(\cdot;\a_r^t)|^2\bigr)\Bigr)^p\biggr]^{\nf1p}\leq C\,.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We iterate the excess decay of Lemma~\ref{l.affine.excess} from infinity, where the sublinearity of the corrector fixes the slope~$e$, down to a random scale above which the defect is small.
+
+By scaling and stationarity we may take~$r=0$,~$\shom_0=1$ and~$z=0$, as in the proof of Proposition~\ref{p.fc.defect}. Let~$\varsigma$ be as in that proposition, let~$k(d)\geq3$ be the least integer for which the coefficient~$C3^{-k}$ in~\eqref{e.fixed.cutoff.affine.excess} is at most~$\nf14$, and let~$\delta(d,\cstar)\in(0,1]$ be a constant to be chosen below. Let~$\X$ be the least~$j\in\N_0$ such that
+\begin{equation*}
+\mathcal E_{\nf1{32},\infty,2}(\cu_i;\a_0,1)\leq\delta3^{-\varsigma i}\quad\text{for every integer }i\geq j\,.
+\end{equation*}
+Summing~\eqref{e.composite.error.tail} over the scales~$i\geq j$ gives, with~$c(d,\cstar)>0$ and~$C(d,\cstar)<\infty$,
+\begin{equation*}
+\P[\X>j]\leq C\exp\bigl(-c3^{cj}\bigr)\quad\text{for every }j\in\N_0\,.
+\end{equation*}
+The defect, and hence~$\X$, is the same for~$\a_0^t$.
+
+Let~$u$ be~$u_e(\cdot;\a_0)$ or~$u_e(\cdot;\a_0^t)$. For a scale~$i\geq\X+k$, the defect on~$\cu_i$ is at most~$\delta3^{-\varsigma i}\leq1$, so~\eqref{e.fixed.cutoff.affine.excess} and the choice of~$k$ give, with~$C(d)<\infty$,
+\begin{equation}
+\label{e.fc.excess.step}
+\mathfrak e(u;\cu_{i-k})\leq\bigl(\tfrac14+C\delta\bigr)\mathfrak e(u;\cu_i)+C\delta3^{-\varsigma i}\,|\nabla\ell_i|\,.
+\end{equation}
+Comparing the affine approximations on~$\cu_{i-k}\subseteq\cu_i$ gives~$|\nabla\ell_{i-k}-\nabla\ell_i|\leq C(\mathfrak e(u;\cu_{i-k})+\mathfrak e(u;\cu_i))$. Let~$i_0\in\X+k\N$ and~$i_l\coloneqq i_0-lk$. We choose~$\delta$ so small that~$C\delta\leq\nf14$ in~\eqref{e.fc.excess.step}, iterate~\eqref{e.fc.excess.step} and sum the changes of slope: for every~$L\in\N$ with~$i_L\geq\X$,
+\begin{equation}
+\label{e.fc.slopes}
+\max_{l\leq L}|\nabla\ell_{i_l}|\leq|\nabla\ell_{i_0}|+C\mathfrak e(u;\cu_{i_0})+\frac{C\delta}{1-3^{-\varsigma}}\,\max_{l\leq L}|\nabla\ell_{i_l}|\,.
+\end{equation}
+We choose~$\delta$ so small that the last coefficient is at most~$\nf12$. Then the maximum is at most~$2|\nabla\ell_{i_0}|+C\mathfrak e(u;\cu_{i_0})$.
+
+We now let~$i_0\to\infty$. By~\eqref{e.flux.sublinear} with~$R=3^i$, the expectation of~$3^{-2i}\|\varphi_e-(\varphi_e)_{\cu_i}\|^2_{\L^2(\cu_i)}$ tends to zero as~$i\to\infty$, for the correctors of~$\a_0$ and of~$\a_0^t$. We may therefore fix a deterministic increasing sequence of integers~$N_j$ such that these expectations, summed over the scales~$i=kN_j+\rho$ with~$j\in\N$ and~$0\leq\rho<k$, are finite. Then, almost surely,~$3^{-i}\|\varphi_e-(\varphi_e)_{\cu_i}\|_{\L^2(\cu_i)}\to0$ along the scales~$i=kN_j+\rho$,~$j\to\infty$, for each residue~$\rho$; we use the residue of~$\X$ modulo~$k$.
+
+Along these scales~$\mathfrak e(u;\cu_i)\to0$ and~$\nabla\ell_i\to e$. So~$|\nabla\ell_i|\leq2$ for every~$i\in\X+k\N_0$ and, by~\eqref{e.fc.excess.step},
+\begin{equation*}
+\mathfrak e(u;\cu_i)\leq C\delta\sum_{l\geq1}2^{-(l-1)}3^{-\varsigma(i+lk)}\leq C3^{-\varsigma i}\,.
+\end{equation*}
+Now~\eqref{e.excess.energy} at the scale~$\X+k$, restricted to~$\cu_0$, gives~$\nu\fint_{\cu_0}|\nabla u|^2\leq C3^{d\X}$. In the original units, the energy on a cube~$W$ of scale~$r$ is at most~$C3^{d\X_W}\shom_r$, where~$\X_W$ has the law of~$\X$. We average over the tiles~$W$ of scale~$r$ of~$z+\cu_n$ and use the tail of~$\X$; this gives~\eqref{e.fixed.cutoff.energy}.
+\end{proof}
+
+\subsection{Solutions at the scale of the cutoff}
+\label{ss.fc.toolkit}
+
+This subsection collects the estimates for solutions of the equations of~$\a_m$ and~$\a_m^t$ on cubes of the scales~$m$ to~$m+5$ which Sections~\ref{s.contraction} and~\ref{s.rate} use. The main ones are Lemma~\ref{l.local.estimates}, which bounds a solution by its oscillation or by its mollified gradient, and Lemma~\ref{l.below.cutoff}, which bounds the stationary potentials of a higher cutoff.
+
+Fix a nonnegative radial~$\zeta\in C^\infty_c(B_{1/2})$ of integral one, and let~$\zeta_m\coloneqq3^{-dm}\zeta(3^{-m}\cdot)$ for~$m\in\Z$. We measure a function~$w$ and a load~$\mathbf F$ on a cube~$U$ by the sum of the normalized energy and the norm~$\Nhol_m$ of Section~\ref{ss.ideas.toy},
+\begin{equation*}
+\mathsf Y_m(w,\mathbf F;U)\coloneqq\shom_m^{-\nf12}\|\nu^{\nf12}\nabla w\|_{\L^2(U)}+\Nhol_m(w,\mathbf F;U)\,.
+\end{equation*}
+For~$\gamma_0$ small enough we have~$\beta=C_{\mathrm{reg}}\gamma^{\nf12}\leq\nf14$~\eqref{e.gamma.small}, so that the H\"older seminorm of exponent~$1-\beta$ of a load on a cube~$U$ of scale~$j$ bounds its fractional seminorms~\cite[(C.1)]{ABK}:
+\begin{equation}
+\label{e.holder.fractional}
+3^{\frac j2}[\mathbf F]_{\underline H^{\nf12}(U)}+3^{\frac38j}[\mathbf F]_{\underline H^{\nf38}(U)}+3^{\frac j2}[\mathbf F]_{C^{0,\nf12}(U)}\leq C(d)\,3^{(1-\beta)j}[\mathbf F]_{C^{0,1-\beta}(U)}\,.
+\end{equation}
+
+A skew field which is smooth on the scale~$3^m$, such as the shells above~$m$, enters these estimates as a load.
+
+\begin{lemma}[Skew perturbations as loads]
+\label{l.skew.divergence}
+Let~$U$ be a bounded Lipschitz domain and~$\h\in W^{1,\infty}(U;\Rskew)$, with divergence~$(\nabla\cdot\h)_j=\sum_i\partial_i\h_{ij}$. For~$c\in\R$,~$w\in H^1(U)$ and~$\phi\in H^1_0(U)$,
+\begin{equation*}
+\int_U(\h\nabla w)\cdot\nabla\phi=\int_U(w-c)(\nabla\cdot\h)\cdot\nabla\phi\,.
+\end{equation*}
+Hence, for~$\a\in L^\infty(U;\R^{d\times d})$,~$s_0>0$ and~$\mathbf F\in L^2(U;\Rd)$, the function~$w$ solves the equation of~$\a+s_0\h$ with the load~$\mathbf F$ in~$U$ if and only if it solves the equation of~$\a$ with the load~$\mathbf F+s_0(w-c)\nabla\cdot\h$.
+\end{lemma}
+\begin{proof}
+By density we may take~$w$ smooth and~$\phi\in C^\infty_c(U)$, and integrate~$\h_{ij}\partial_j(w-c)\,\partial_i\phi$ by parts in~$x_j$: the second derivatives of~$\phi$ cancel by skew symmetry, and~$-\sum_j\partial_j\h_{ij}=(\nabla\cdot\h)_i$.
+\end{proof}
+
+We use three elementary bounds, with constants~$C(d)$. Let~$k\in\N_0$, let~$U$ be a cube of scale~$m+k$, let~$\h\in C^{1,1}(\overline U;\Rskew)$ and~$w\in C^{0,1-\beta}(\overline U)$, and let~$c$ be a value of~$w$ on~$\overline U$. By the product rule for H\"older seminorms and the bound~$\|w-c\|_{L^\infty(U)}\leq C3^{(1-\beta)(m+k)}[w]_{C^{0,1-\beta}(U)}$,
+\begin{equation}
+\label{e.forcing.holder}
+3^{(1-\beta)m}\bigl[(w-c)\nabla\cdot\h\bigr]_{C^{0,1-\beta}(U)}\leq C3^k\Bigl(\sum_{i=1}^23^{im}\|\nabla^i\h\|_{L^\infty(U)}\Bigr)\,3^{-\beta m}[w]_{C^{0,1-\beta}(U)}\,.
+\end{equation}
+If moreover~$w\in H^1(U)$ and~$z+\cu_m\subseteq U$, then
+\begin{equation}
+\label{e.mollified.holder}
+\bigl|\nabla(\zeta_m*w)(z)\bigr|\leq C\,3^{-\beta m}[w]_{C^{0,1-\beta}(z+\cu_m)}
+\end{equation}
+and
+\begin{equation}
+\label{e.commutator}
+\bigl|\bigl(\zeta_m*(\h\nabla w)\bigr)(z)-\h(z)\nabla(\zeta_m*w)(z)\bigr|\leq C\,3^m\|\nabla\h\|_{L^\infty(z+\cu_m)}\,3^{-\beta m}[w]_{C^{0,1-\beta}(z+\cu_m)}\,.
+\end{equation}
+For~\eqref{e.mollified.holder} we write the left side as~$\int\nabla\zeta_m(z-y)(w(y)-w(z))\,dy$. For~\eqref{e.commutator}, the left side is the integral of~$\zeta_m(z-y)(\h(y)-\h(z))\nabla(w(y)-w(z))$, and we integrate by parts in~$y$: the derivatives of~$y\mapsto\zeta_m(z-y)(\h(y)-\h(z))$ are at most~$C3^{-dm}\|\nabla\h\|_{L^\infty(z+\cu_m)}$.
+
+If~$f\in H^1(Q)$ is~$\a$-harmonic in a cube~$Q$ of scale~$\ell$, where~$\a=\nu\Id+\k$ with~$\k\in L^\infty(Q;\Rskew)$, then~\cite[Proposition~2.7]{ABK} at~$(s,q)=(\nf14,2)$ and the Poincar\'e inequality with a negative Besov norm, which is the term of index~$\ell$ on the left of~\cite[(C.17)]{ABK} at~$p=2$, give~$3^{-\ell}\|f-(f)_Q\|_{\L^2(Q)}\leq C(d)\lambda_{\nf14,2}^{-\nf12}(Q;\a)\|\nu^{\nf12}\nabla f\|_{\L^2(Q)}$. Since~$\lambda^{-1}_{\nf14,2}\leq\lambda^{-1}_{\nf1{32},1}$~\cite[(2.50)]{ABK}, this is the coarse-grained Poincar\'e inequality: for every~$s_0>0$,
+\begin{equation}
+\label{e.cg.poincare}
+3^{-\ell}\|f-(f)_Q\|_{\L^2(Q)}\leq C(d)\,\mathsf Z_{\nf1{32}}(Q;\a,s_0)^{\nf12}\,s_0^{-\nf12}\|\nu^{\nf12}\nabla f\|_{\L^2(Q)}\,.
+\end{equation}
+In the other direction we use the Caccioppoli inequality~\cite[Lemma~2.12]{ABK} at~$s=t=\nf14$, without boundary term. Let~$j\geq m$ be an integer, let~$U=z+\cu_{j+1}$, and let~$w\in H^1(U)$ solve the equation of~$\a\in\{\a_m,\a_m^t\}$ with a load~$\mathbf F\in C^{0,1-\beta}(\overline U;\Rd)$ in~$U$. The cube~$z+\cu_j$ is tiled by~$3^d$ cubes of scale~$j-1$, and the concentric cubes of scale~$j$ lie in~$U$. Applying the inequality on~$U$ to each of them, averaging, and bounding the load by~\eqref{e.holder.fractional}, we obtain
+\begin{equation}
+\label{e.cutoff.caccioppoli}
+\shom_m^{-\nf12}\|\nu^{\nf12}\nabla w\|_{\L^2(z+\cu_j)}\leq C(d)\,\mathsf Z_{\nf14}(U;\a,\shom_m)^2\Bigl(3^{-j}\|w-(w)_U\|_{\L^2(U)}+\shom_m^{-1}3^{(1-\beta)j}[\mathbf F]_{C^{0,1-\beta}(U)}\Bigr)\,.
+\end{equation}
+
+The next lemma compares a solution of the equation of~$\a_m$ or~$\a_m^t$ on a cube with the solution of the Laplace equation with the same trace and load. The bound needs no smallness: the defect multiplies the energy, and one plus its square the load.
+
+\begin{lemma}[Radial comparison]
+\label{l.radial.comparison}
+There exists~$C(d)<\infty$ such that the following holds for all~$m,k\in\Z$,~$z\in\Rd$,~$\nu>0$ and~$\a\in\{\a_m,\a_m^t\}$. Let~$\g\in H^{\nf38}(z+\cu_k;\Rd)$, let~$w\in H^1(z+\cu_k)$ solve the equation of~$\a$ with the load~$\g$ in~$z+\cu_k$, and let~$v\in w+H^1_0(z+\cu_k)$ solve~$-\shom_m\Delta v=\nabla\cdot\g$. Then
+\begin{multline}
+\label{e.radial.basic}
+3^{-k}\|w-v\|_{\L^2(z+\cu_k)}\leq C\,\mathcal E_{\nf1{32},\infty,2}(z+\cu_k;\a,\shom_m)\,\shom_m^{-\nf12}\|\nu^{\nf12}\nabla w\|_{\L^2(z+\cu_k)}
+\\
++C\bigl(1+\mathcal E_{\nf1{32},\infty,2}(z+\cu_k;\a,\shom_m)^2\bigr)\shom_m^{-1}3^{\frac38k}[\g]_{\underline H^{\nf38}(z+\cu_k)}\,.
+\end{multline}
+\begin{enumerate}[label=(\roman*),ref=(\roman*),leftmargin=*,widest=ii]
+\item\label{i.radial.flux} If~$k=m+1$, then~$\shom_m^{-1}\bigl|\bigl(\zeta_m*((\a-\shom_m\Id)\nabla w)\bigr)(z)\bigr|$ is at most the right side of~\eqref{e.radial.basic}.
+\item\label{i.radial.osc} If~$k=m+3$, then~$3^{-m}\|w-\zeta_m*w\|_{\L^2(z+\cu_{m+2})}$ is at most the right side of~\eqref{e.radial.basic}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By translation we may take~$z=0$. We apply the negative-norm comparison~\cite[Proposition~2.21]{ABK} with~$p=2$,~$n=k-1$,~$\s_0=\shom_m$ and~$(s_1,s,s_2)=(\nf1{16},\nf18,\nf38)$, so that~$sp'=\nf14<1$. At~$p=2$ the energies of the tiles average to~$\nu\|\nabla w\|^2_{\L^2(\cu_k)}$ at each scale, and the defect in the result is at most a constant times~$\mathcal E_{\nf1{32},\infty,2}(\cu_k;\a,\shom_m)$, by Lemma~\ref{l.tiling}\ref{i.til.index} and because lowering the top index to~$k-1$ loses a bounded factor. Hence, with the dual norms of~\cite[Section~1]{ABK}, the quantity
+\begin{equation}
+\label{e.radial.negative}
+\shom_m^{-1}3^{-\frac k8}\Bigl(\shom_m\|\nabla w-\nabla v\|_{\hat{\underline W}^{-\nf18,2}(\cu_k)}+\|\a\nabla w-\shom_m\nabla v\|_{\underline W^{-\nf18,2}(\cu_k)}\Bigr)
+\end{equation}
+is at most the right side of~\eqref{e.radial.basic}. Since~$w-v\in H^1_0(\cu_k)$, the fractional Ne\v{c}as inequality~\cite[(C.7)]{ABK} bounds the left side of~\eqref{e.radial.basic} by~$C(d)$ times the first term of~\eqref{e.radial.negative}. This proves~\eqref{e.radial.basic}.
+
+For~\ref{i.radial.flux}, the function~$|\cu_{m+1}|\zeta_m$ is supported in~$\cu_m$, and it and~$3^m$ times its gradient are bounded by~$C(d)$; hence its norm in~$\underline W^{\nf18,2}(\cu_{m+1})$ is at most~$C(d)3^{-(m+1)/8}$. We write~$(\a-\shom_m\Id)\nabla w=(\a\nabla w-\shom_m\nabla v)-\shom_m\nabla(w-v)$ and pair both terms with this function. Since~$w$ and~$v$ have the same trace, the mean of~$\nabla(w-v)$ on~$\cu_{m+1}$ vanishes, so the second term pairs with the function minus its mean. By the bound on~\eqref{e.radial.negative}, both pairings are at most~$\shom_m$ times the right side of~\eqref{e.radial.basic}. As~$\zeta$ is radial, the mean over~$\cu_{m+1}$ of~$|\cu_{m+1}|\zeta_m(\a-\shom_m\Id)\nabla w$ is the convolution at the origin.
+
+For~\ref{i.radial.osc}, let~$v'$ be the harmonic function in~$\cu_{m+3}$ with the trace of~$w$. Then~$v-v'\in H^1_0(\cu_{m+3})$ solves~$-\shom_m\Delta(v-v')=\nabla\cdot(\g-(\g)_{\cu_{m+3}})$, and the energy estimate, with the Poincar\'e and the fractional Poincar\'e inequalities, gives
+\begin{equation*}
+3^{-m}\|v-v'\|_{\L^2(\cu_{m+3})}\leq C\|\nabla(v-v')\|_{\L^2(\cu_{m+3})}\leq C\shom_m^{-1}3^{\frac38m}[\g]_{\underline H^{\nf38}(\cu_{m+3})}\,.
+\end{equation*}
+For~$x\in\cu_{m+2}$ the ball~$B_{3^m/2}(x)$ lies in~$\cu_{m+3}$, so~$\zeta_m*v'=v'$ on~$\cu_{m+2}$, by the mean value property. Thus~$w-\zeta_m*w=(w-v')-\zeta_m*(w-v')$ on~$\cu_{m+2}$, and by Young's inequality its norm in~$\L^2(\cu_{m+2})$ is at most~$C\|w-v'\|_{\L^2(\cu_{m+3})}$, where~$w-v'=(w-v)+(v-v')$. Now~\eqref{e.radial.basic} and the last display give~\ref{i.radial.osc}.
+\end{proof}
+
+The next lemma is the form in which Sections~\ref{s.contraction} and~\ref{s.rate} use Proposition~\ref{p.abk.regularity} and Lemma~\ref{l.radial.comparison}. Its second and third parts are made for the projection~$\RSZ$: the second bounds the mollified flux relative to~$\shom_m\Id$ by the defect, and the third bounds a solution by its mollified gradient.
+
+\begin{lemma}[Local estimates at the scale of the cutoff]
+\label{l.local.estimates}
+There exists~$C(d,\cstar)<\infty$ such that, for every~$m\in\Z$,~$\nu>0$ and~$z\in\Rd$, there are random variables~$\mathsf M_m(z)\geq1$ and~$\mathsf D_m(z)\geq0$ with
+\begin{equation}
+\label{e.local.moments}
+\E\bigl[\mathsf M_m(z)^{64}\bigr]^{\nf1{64}}\leq C
+\end{equation}
+and
+\begin{equation}
+\label{e.local.defect}
+\E\bigl[\mathsf D_m(z)^p\bigr]^{\nf1p}\leq Cp^2\gamma^{\nf12}\quad\text{for every }p\geq1\,,
+\end{equation}
+for which the following hold almost surely, for~$\a\in\{\a_m,\a_m^t\}$ and every solution~$w$ of the equation of~$\a$ with a load~$\mathbf F$ in a cube~$U$, where~$w\in H^1(U)$ and~$\mathbf F\in C^{0,1-\beta}(\overline U;\Rd)$.
+\begin{enumerate}[label=(\roman*),ref=(\roman*),leftmargin=*]
+\item\label{i.le.osc} If~$U=z+\cu_{m+2}$, then
+\begin{equation}
+\label{e.local.osc}
+\mathsf Y_m(w,\mathbf F;z+\cu_{m+1})\leq\mathsf M_m(z)\Bigl(3^{-m}\|w-(w)_U\|_{\L^2(U)}+\shom_m^{-1}3^{(1-\beta)m}[\mathbf F]_{C^{0,1-\beta}(U)}\Bigr)\,.
+\end{equation}
+\item\label{i.le.flux} If~$U=z+\cu_{m+1}$, then
+\begin{multline}
+\label{e.local.flux}
+\shom_m^{-1}\bigl|\bigl(\zeta_m*((\a-\shom_m\Id)\nabla w)\bigr)(z)\bigr|
+\\
+\leq C\,\mathsf D_m(z)\,\shom_m^{-\nf12}\|\nu^{\nf12}\nabla w\|_{\L^2(U)}+C\bigl(1+\mathsf D_m(z)^2\bigr)\shom_m^{-1}3^{(1-\beta)m}[\mathbf F]_{C^{0,1-\beta}(U)}\,.
+\end{multline}
+\item\label{i.le.gradient} If~$i\in\{1,3\}$ and~$U=z+\cu_{m+i+2}$, then
+\begin{multline}
+\label{e.local.gradient}
+\mathsf Y_m(w,\mathbf F;z+\cu_{m+i})\leq\mathsf M_m(z)\Bigl(\|\nabla(\zeta_m*w)\|_{\L^2(z+\cu_{m+i+1})}
+\\
++\mathsf D_m(z)\,\shom_m^{-\nf12}\|\nu^{\nf12}\nabla w\|_{\L^2(U)}+\shom_m^{-1}3^{(1-\beta)m}[\mathbf F]_{C^{0,1-\beta}(U)}\Bigr)\,.
+\end{multline}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first prove~\ref{i.le.osc}, with a multiplier~$\mathsf M'_m(z)$. Let~$U=z+\cu_{m+2}$. For the H\"older seminorm, let~$y$ range over the~$3^{2d}$ points of~$z+(3^{m-1}\Zd\cap\cu_{m+1})$, for which the cubes~$y+\cu_{m-1}$ tile~$z+\cu_{m+1}$ and~$y+\cu_m\subseteq U$. By~\eqref{e.thmC.holder} on~$y+\cu_m$, with the cutoff~$m$ and the exponent~$1-\beta$, and by~\eqref{e.holder.fractional},
+\begin{equation*}
+3^{-\beta m}[w]_{C^{0,1-\beta}(y+\cu_{m-1})}\leq C3^{\frac\beta2X_m(y,1-\beta;\nu)}\Bigl(3^{-m}\|w-(w)_U\|_{\L^2(U)}+\shom_m^{-1}3^{(1-\beta)m}[\mathbf F]_{C^{0,1-\beta}(U)}\Bigr)\,.
+\end{equation*}
+A segment in~$z+\cu_{m+1}$ crosses at most eight faces of the cubes~$y+\cu_{m-1}$ in each coordinate direction, so the seminorm of~$w$ on~$z+\cu_{m+1}$ is at most~$8d+1$ times the largest of the seminorms on these cubes. The energy is bounded by~\eqref{e.cutoff.caccioppoli} at~$j=m+1$. So~\eqref{e.local.osc} holds with
+\begin{equation*}
+\mathsf M'_m(z)\coloneqq C\Bigl(\max_y3^{\frac\beta2X_m(y,1-\beta;\nu)}+\mathsf Z_{\nf14}(z+\cu_{m+2};\a_m,\shom_m)^2\Bigr)\,.
+\end{equation*}
+Since~$\beta^2=C_{\mathrm{reg}}^2\gamma$, the tail of~$X_m(y,1-\beta;\nu)$ in Proposition~\ref{p.abk.regularity} has the rate~$C_{\mathrm{reg}}\geq1$. For~$\gamma_0$ small enough we have~$128\gamma^{\nf12}\log3\leq1$~\eqref{e.gamma.small}, and then
+\begin{equation}
+\label{e.separation.moment}
+\E\Bigl[3^{64\beta X_m(y,1-\beta;\nu)}\Bigr]\leq C_{\mathrm{reg}}\sum_{k\geq1}\exp\bigl(64\beta k\log3-C_{\mathrm{reg}}(k-C_{\mathrm{reg}})\bigr)\leq C\,.
+\end{equation}
+With~\eqref{e.fixed.cutoff.ellipticity}, this bounds the moment of order~$128$ of~$\mathsf M'_m(z)$.
+
+Let~$\mathsf D_m(z)$ be the largest of the defects~$\mathcal E_{\nf1{32},\infty,2}(y+\cu_{m+k};\a_m,\shom_m)$ over~$k\in\{1,3\}$ and the~$9^d$ points~$y\in z+(3^{m+1}\Zd\cap\cu_{m+3})$. Its moments are bounded by~\eqref{e.cutoff.defect}, and~\ref{i.le.flux} is Lemma~\ref{l.radial.comparison}\ref{i.radial.flux} with~\eqref{e.holder.fractional}.
+
+For~\ref{i.le.gradient} with~$i=1$, let~$U=z+\cu_{m+3}$ and~$U'=z+\cu_{m+2}$. The Poincar\'e inequality for~$\zeta_m*w$ on~$U'$ gives
+\begin{equation*}
+3^{-m}\|w-(w)_{U'}\|_{\L^2(U')}\leq C\|\nabla(\zeta_m*w)\|_{\L^2(U')}+3^{-m}\|w-\zeta_m*w\|_{\L^2(U')}\,,
+\end{equation*}
+and Lemma~\ref{l.radial.comparison}\ref{i.radial.osc} with~\eqref{e.holder.fractional} bounds the last term by the last two terms in the parentheses of~\eqref{e.local.gradient}, times~$C(1+\mathsf D_m(z)^2)$. With~\ref{i.le.osc}, this gives~\eqref{e.local.gradient} for~$i=1$, with the multiplier~$C\mathsf M'_m(z)(1+\mathsf D_m(z)^2)$. For~$i=3$ we apply the case~$i=1$ at the~$9^d$ points~$y$ above. The cubes~$y+\cu_{m+1}$ tile~$z+\cu_{m+3}$, a segment crosses at most eight of their faces in each direction, and the cubes~$y+\cu_{m+2}$ and~$y+\cu_{m+3}$ lie in~$z+\cu_{m+4}$. So~\eqref{e.local.gradient} holds for~$i=3$, and all three parts hold with
+\begin{equation*}
+\mathsf M_m(z)\coloneqq C\bigl(1+\mathsf D_m(z)^2\bigr)\max_y\mathsf M'_m(y)\,,
+\end{equation*}
+whose moment of order~$64$ is bounded by H\"older's inequality.
+\end{proof}
+
+\begin{lemma}[Stationary potentials below the cutoff]
+\label{l.below.cutoff}
+There exists~$C(d,\cstar)<\infty$ such that, for every~$\nu>0$, all integers~$m\leq r\leq m+\gamma^{-\nf12}$, either sign and every unit vector~$e\in\Rd$, the stationary potential~$v=u_e(\cdot;\nu\Id\pm\k_r)$ satisfies
+\begin{equation}
+\label{e.below.cutoff}
+\E\Bigl[\mathsf Y_m(v,0;\cu_{m+5})^{32}\Bigr]^{\nf1{32}}\leq C\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function~$v$ is harmonic for the coefficient~$\a\coloneqq\nu\Id\pm\k_r$, whose cutoff is~$r$, and we carry the estimates at the scale~$r$ down to the scale~$m+5$. By~\eqref{e.shom.ratio} and~$\gamma(r-m)\leq\gamma^{\nf12}$ we have~$\nf12\shom_m\leq\shom_r\leq6\shom_m$.
+
+We begin with the energy. If~$r\leq m+5$, it is bounded by~\eqref{e.fixed.cutoff.energy} at~$n=m+5$. Let~$r>m+5$. For~$\gamma_0$ small enough we have~$10dC_{\mathrm{reg}}\gamma^{\nf12}\leq\nf12$~\eqref{e.gamma.small}, so that Proposition~\ref{p.abk.regularity} applies on~$\cu_r$ with the cutoff~$r$ and the exponent~$\alpha\coloneqq1-10dC_{\mathrm{reg}}\gamma^{\nf12}$; let~$X\coloneqq X_r(0,\alpha;\nu)$. If~$m+5\leq r-X$, then~\eqref{e.thmC.energy} with zero load gives
+\begin{equation*}
+\nu^{\nf12}\|\nabla v\|_{\L^2(\cu_{m+5})}\leq C_{\mathrm{reg}}3^{(1-\alpha)(r-m)}\nu^{\nf12}\|\nabla v\|_{\L^2(\cu_r)}\,,
+\end{equation*}
+and~$(1-\alpha)(r-m)\leq10dC_{\mathrm{reg}}$. If~$m+5>r-X$, then the ratio of the volumes of~$\cu_r$ and~$\cu_{m+5}$ is less than~$3^{dX}$. In both cases,
+\begin{equation*}
+\shom_m^{-\nf12}\|\nu^{\nf12}\nabla v\|_{\L^2(\cu_{m+5})}\leq C3^{\frac d2X}\shom_r^{-\nf12}\|\nu^{\nf12}\nabla v\|_{\L^2(\cu_r)}\,.
+\end{equation*}
+The tail of~$X$ has the rate~$(1-\alpha)^2/(C_{\mathrm{reg}}\gamma)=100d^2C_{\mathrm{reg}}$, which exceeds~$32d\log3$, so the moment of order~$64$ of~$3^{dX/2}$ is at most~$C$. With~\eqref{e.fixed.cutoff.energy} at~$n=r$ and H\"older's inequality, this bounds the energy in~\eqref{e.below.cutoff}.
+
+For the H\"older seminorm, let~$y\in\Rd$. By~\eqref{e.thmC.holder} on~$y+\cu_r$, with the cutoff~$r$, the exponent~$1-\beta$ and zero load, and by the Poincar\'e inequality~\eqref{e.cg.poincare},
+\begin{equation*}
+3^{-\beta r}[v]_{C^{0,1-\beta}(y+\cu_{r-1})}\leq C3^{\frac\beta2X_r(y,1-\beta;\nu)}\,\mathsf Z_{\nf1{32}}(y+\cu_r;\a,\shom_r)^{\nf12}\,\shom_r^{-\nf12}\|\nu^{\nf12}\nabla v\|_{\L^2(y+\cu_r)}\,.
+\end{equation*}
+By~\eqref{e.separation.moment},~\eqref{e.fixed.cutoff.ellipticity},~\eqref{e.fixed.cutoff.energy} and stationarity, the moment of order~$32$ of the right side is at most~$C$. If~$r\geq m+6$, then~$\cu_{m+5}\subseteq\cu_{r-1}$ and~$3^{\beta(r-m)}\leq3^{C_{\mathrm{reg}}}$, so the case~$y=0$ bounds~$3^{-\beta m}[v]_{C^{0,1-\beta}(\cu_{m+5})}$. If~$r\leq m+5$, the cube~$\cu_{m+5}$ is tiled by at most~$3^{6d}$ cubes~$y+\cu_{r-1}$, and a segment in it crosses at most~$3^6$ of their faces in each coordinate direction; so the seminorm on~$\cu_{m+5}$ is at most~$C(d)$ times the largest of the seminorms on these cubes.
+\end{proof}
+
+By stationarity, the bound~\eqref{e.below.cutoff} holds on every cube of scale~$m+5$. The last lemma of this subsection shows that the stationary potentials of~$\a_m$ are nearly affine on the scale~$3^m$, in the sense that their mollified gradient is close to the slope. Its proof is the simplest instance of the argument of Section~\ref{s.contraction}: we mollify the equation and project onto gradients.
+
+\begin{lemma}[Mollified stationary gradients]
+\label{l.mollified.gradient}
+There exists~$C(d,\cstar)<\infty$ such that, for every~$m\in\Z$,~$\nu>0$, either sign and every unit vector~$e\in\Rd$, the stationary potential~$u=u_e(\cdot;\nu\Id\pm\k_m)$ satisfies
+\begin{equation}
+\label{e.mollified.gradient}
+\E\Bigl[\bigl|\nabla(\zeta_m*u)(0)-e\bigr|^{24}\Bigr]^{\nf1{24}}\leq C\gamma^{\nf12}\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let~$\a=\nu\Id\pm\k_m$, and consider the stationary fields whose values at the origin are~$\mathbf G\coloneqq\nabla(\zeta_m*u)(0)-e$ and
+\begin{equation*}
+\mathbf J\coloneqq\shom_m^{-1}\bigl(\zeta_m*((\a-\shom_m\Id)\nabla u)\bigr)(0)\,.
+\end{equation*}
+The field~$\mathbf G$ is an average of shifts of~$\nabla u-e$, so it belongs to~$\Lpoto$. By~\eqref{e.local.flux} with zero load,~$|\mathbf J|\leq C\mathsf D_m(0)\shom_m^{-\nf12}\|\nu^{\nf12}\nabla u\|_{\L^2(\cu_{m+1})}$, so~\eqref{e.local.defect},~\eqref{e.fixed.cutoff.energy} and H\"older's inequality give~$\E[|\mathbf J|^{24}]^{\nf1{24}}\leq C\gamma^{\nf12}$. The mollified flux~$\zeta_m*(\a\nabla u)$ is divergence free, and its value at the origin is~$\shom_m(e+\mathbf G+\mathbf J)$, which is square integrable. By~\eqref{e.flux.adjoint} it is orthogonal to~$\Lpoto$. Since~$\RSZ e=0$ and~$\RSZ\mathbf G=\mathbf G$, this says that
+\begin{equation*}
+\mathbf G=-\RSZ\mathbf J\,,
+\end{equation*}
+and~\eqref{e.riesz.Lp} at~$p=24$ gives~\eqref{e.mollified.gradient}.
+\end{proof}
+
+\subsection{The local pairing}
+\label{ss.fc.pairing}
+
+We define the local pairing on a translated cube and record its law, its homogeneity and a bound which holds at every scale.
+
+We localize with one partition of unity. Fix a nonnegative~$\chi\in C^\infty_c(\nf23\cu_0)$ whose translates by~$3^{-1}\Zd$ sum to one, and let~$\chi_{n,z}\coloneqq\chi(3^{-n}(\cdot-z))$ for~$n\in\Z$ and~$z\in\Rd$. For each~$n$ the functions~$\chi_{n,z}$,~$z\in3^{n-1}\Zd$, sum to one; each is supported in~$z+\nf23\cu_n$, has the mean~$3^{-d}$ on~$z+\cu_n$, and satisfies~$\|\chi_{n,z}\|_{L^\infty}+3^n\|\nabla\chi_{n,z}\|_{L^\infty}\leq C(d)$.
+
+For~$r\in\Z$ and~$z\in\Rd$, let~$\Thol_r(z+\cu_r)$ be the supremum in~\eqref{e.ideas.local.pairing}, with~$r$,~$z+\cu_r$ and~$z+\cu_{r+1}$ in place of~$m$,~$\cu_m$ and~$\cu_{m+1}$. A \emph{pair at the scale~$r$} on~$z+\cu_{r+1}$ consists of a function and a load as in that definition, without the normalization: a pair~$(f,\mathbf F)$ is \emph{forward} if~$f$ solves the equation of~$\a_r$ with the load~$\mathbf F$ in~$z+\cu_{r+1}$, and \emph{adjoint} if it solves that of~$\a_r^t$.
+
+\begin{lemma}[The local pairing]
+\label{l.local.pairing.law}
+There exists~$C(d,\cstar)<\infty$ such that the following hold for every~$r\in\Z$,~$\nu>0$ and~$z\in\Rd$.
+\begin{enumerate}[label=(\roman*),ref=(\roman*),leftmargin=*]
+\item\label{i.lp.law} The random variable~$\Thol_r(z+\cu_r)$ is a function of the shells~$\bfj_k$,~$k\leq r$, in~$z+\cu_{r+1}$, it satisfies~$\Thol_r(z+\cu_r)=\Thol_r(\cu_r)\circ\tau_z$, and
+\begin{equation}
+\label{e.pairing.base}
+\E\bigl[\Thol_r(z+\cu_r)^4\bigr]^{\nf14}=\varrho_r(\nu)\leq C\,.
+\end{equation}
+\item\label{i.lp.scaling} Almost surely, for every forward pair~$(f,\mathbf F)$ and every adjoint pair~$(g,\mathbf G)$ at the scale~$r$ on~$z+\cu_{r+1}$, and every~$\phi\in C^1_c(z+\cu_r)$,
+\begin{multline}
+\label{e.pairing.scaling}
+\Bigl|\nu\fint_{z+\cu_r}\phi\,\nabla f\cdot\nabla g\Bigr|\leq\bigl(\|\phi\|_{L^\infty}+3^r\|\nabla\phi\|_{L^\infty}\bigr)\shom_r
+\\
+\times\Nhol_r(f,\mathbf F;z+\cu_{r+1})\,\Nhol_r(g,\mathbf G;z+\cu_{r+1})\,\Thol_r(z+\cu_r)\,.
+\end{multline}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The supremum is a function of the restriction of~$\k_r$ to~$z+\cu_{r+1}$, which is a function of the shells~$k\leq r$ in this cube (Section~\ref{s.model}), and a shift of the sample by~$z$ translates the equations; this gives the first two assertions of~\ref{i.lp.law} and the equality in~\eqref{e.pairing.base}. The inequality~\eqref{e.pairing.scaling} is the definition of the supremum, applied to the pairs and the test function divided by their norms; if one of the norms vanishes, the corresponding function is constant and both sides vanish.
+
+For the bound in~\eqref{e.pairing.base}, let~$(f,\mathbf F)$ be a forward pair on~$\cu_{r+1}$ with~$\Nhol_r(f,\mathbf F;\cu_{r+1})\leq1$. Then~$3^{-r}\|f-(f)_{\cu_{r+1}}\|_{\L^2(\cu_{r+1})}\leq C(d)$, and the Caccioppoli inequality~\eqref{e.cutoff.caccioppoli}, at~$m=j=r$, gives
+\begin{equation*}
+\frac\nu{\shom_r}\fint_{\cu_r}|\nabla f|^2\leq C(d)\,\mathsf Z_{\nf14}(\cu_{r+1};\a_r,\shom_r)^4\,.
+\end{equation*}
+The same holds for an adjoint pair, and~$\mathsf Z_{\nf14}$ does not change under transposition. By the Cauchy--Schwarz inequality, the supremum is at most~$C(d)\mathsf Z_{\nf14}(\cu_{r+1};\a_r,\shom_r)^4$, and~\eqref{e.fixed.cutoff.ellipticity} bounds its fourth moment.
+\end{proof}

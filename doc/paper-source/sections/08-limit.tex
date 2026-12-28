@@ -1,0 +1,345 @@
+\section{The limit process}
+\label{s.limit}
+
+This section proves Propositions~\ref{p.selection}, \ref{p.occupation.modulus} and~\ref{p.stopped.tests}, along the lines of Section~\ref{ss.ideas.limit}, and it fixes the event~$\Omega_*$ of Theorem~\ref{t.selection} (Proposition~\ref{p.limit.event}). It also proves the covariance of the limit laws under the dilations and translations of the shells (Proposition~\ref{p.limit.covariance}) and the joint convergence of independent particles in one stream (Corollary~\ref{c.limit.particles}). The last subsection concerns the semigroups of the viscous and of the limit laws on~$L^2(\Rd)$, and it proves Proposition~\ref{p.dissipation}.
+
+Throughout the section, $\Omega_{\mathrm{sel}}$ is the event~\eqref{e.omega.sel}. It has probability one and is contained in~$\Omega_{\mathrm{cc}}\subseteq\Omegareg$, and Propositions~\ref{p.closed.cube} and~\ref{p.tightness} and Lemma~\ref{l.exit.grid} hold at each of its samples, for both signs. We therefore write the proofs for the stream~$\k$; for~$-\k$ they are the same.
+
+\subsection{Selection}
+\label{ss.limit.selection}
+
+Lemma~\ref{l.selection}, applied to the viscous laws along a sequence of viscosities which tends to zero, gives the limit laws, their characterization by stopped martingales and the identification of the limits of the killed resolvents.
+
+\begin{proof}[Proof of Proposition~\ref{p.selection} on~$\Omega_{\mathrm{sel}}$, and of Propositions~\ref{p.stopped.tests} and~\ref{p.occupation.modulus}\textup{(i)}]
+Let~$\bfj\in\Omegareg$ be such that, for the stream~$\k$, the killed resolvents converge on cubes and the viscous laws are tight from compact sets, and let~$0<\nu_n\to0$; we may assume that~$\nu_n\leq1$. The Markov families~$(\Pnu^{\k,x}_{\nu_n})_{x\in\Rd}$, $n\in\N$, satisfy the hypotheses of Lemma~\ref{l.selection}, with the collection of the cubes~$\cu_M$, $M\in\N$. Indeed,~(a) is the tightness, and by~\eqref{e.viscous.killed} the functions~\eqref{e.selection.occupation} are the killed resolvents~$R^{\k,\cu_M}_{\nu_n,\lambda}f$, which belong to~$C_0(\cu_M)$ and converge uniformly to~$R^{\k,\cu_M}_{0,\lambda}f$.
+
+These limits do not depend on the sequence~$(\nu_n)$, so neither does the limit family, which we call~$(\Plim^{\k,x})_{x\in\Rd}$. Part~(i) of the lemma gives~$\Pnu^{\k,x_n}_{\nu_n}\to\Plim^{\k,x}$ whenever~$x_n\to x$. This is the first assertion of Proposition~\ref{p.selection}.
+
+Now let~$\bfj\in\Omega_{\mathrm{sel}}$. The killed resolvents converge on cubes, by Proposition~\ref{p.closed.cube}, and the viscous laws are tight from compact sets, by Proposition~\ref{p.tightness}; this is part~(i) of Proposition~\ref{p.selection}. Evaluation at the time zero is continuous on~$\PathSpace$, so~$\Plim^{\k,x}[X_0=x]=1$. By Lemma~\ref{l.selection}(i), the limit laws are continuous in the starting point, and the convergence is uniform on compact sets of starting points along every sequence of viscosities which tends to zero, which is~\eqref{e.main.uniform.LP}. The limit family is strong Markov. By~\eqref{e.grid.far}, the hypothesis~\eqref{e.selection.far} holds along every such sequence, so the family is~$C_0$-Feller, by Lemma~\ref{l.selection}(iv). This is part~(ii).
+
+By Lemma~\ref{l.selection}(ii), for every~$x\in\Rd$ the law~$\Plim^{\k,x}$ is the only law~$\mathbf Q$ on~$\PathSpace$ with~$\mathbf Q[X_0=x]=1$ under which the processes~\eqref{e.intro.stopped.test} with~$u=R^{\k,\cu_M}_{0,\lambda}f$ are martingales, for every~$M\in\N$ with~$x\in\cu_M$, every~$\lambda>0$ and~$f\in C^\infty_c(\cu_M)$. This is Proposition~\ref{p.stopped.tests}, at every sample of~$\Omega_{\mathrm{sel}}$.
+
+By Lemma~\ref{l.selection}(iii), the identity~\eqref{e.killed.identification} holds for every~$f\in C^\infty_c(\cu_M)$. Its two sides are linear in~$f$ and bounded by~$\lambda^{-1}\|f\|_\infty$, and~$C^\infty_c(\cu_M)$ is dense in~$C_0(\cu_M)$, so it holds for every~$f\in C_0(\cu_M)$. This is Proposition~\ref{p.occupation.modulus}(i).
+
+For part~(iii) of Proposition~\ref{p.selection}, the operators~$R^{\k,\cu_M}_{0,\lambda}$ and~$R^{-\k,\cu_M}_{0,\lambda}$ are adjoint in~$L^2(\cu_M)$ (Proposition~\ref{p.closed.cube}). By~\eqref{e.killed.identification} for the two streams, the limit families of~$\k$ and of~$-\k$ therefore satisfy the hypothesis~\eqref{e.duality.killed} of Lemma~\ref{l.duality}, whose conclusions~\eqref{e.duality} and~\eqref{e.duality.lebesgue} are~\eqref{e.intro.duality.lebesgue}.
+
+Finally, the map~$(\bfj,x)\mapsto\Plim^{\k(\bfj),x}$ is the pointwise limit on~$\Omega_{\mathrm{sel}}\times\Rd$, as~$i\to\infty$, of the maps~$(\bfj,x)\mapsto\Pnu^{\k(\bfj),x}_{2^{-i}}$, which are~$\mathcal F\otimes\mathcal B(\Rd)$-measurable by Proposition~\ref{p.viscous.process}(a). So it is measurable. Proposition~\ref{p.limit.event} below provides the event~$\Omega_*\subseteq\Omega_{\mathrm{sel}}$.
+\end{proof}
+
+\subsection{Occupation times and the modulus}
+\label{ss.limit.occupation}
+
+We prove parts~(ii) and~(iii) of Proposition~\ref{p.occupation.modulus} at every~$\bfj\in\Omega_{\mathrm{sel}}$. Part~(ii) holds because the limit of the killed resolvents is a compact operator from~$L^\infty$ to the continuous functions, and part~(iii) follows from the exit bounds on the grids of Lemma~\ref{l.exit.grid}.
+
+\begin{proof}[Proof of Proposition~\ref{p.occupation.modulus}\textup{(ii)}]
+Let~$\bfj\in\Omega_{\mathrm{sel}}$ and~$M\in\N$. We first show that
+\begin{equation}
+\label{e.limit.small.sets}
+\lim_{\delta\downarrow0}\,\sup\Bigl\{\bigl\|R^{\k,\cu_M}_{0,1}f\bigr\|_{L^\infty(\cu_M)}\,:\,f\in C_c(U),\ 0\leq f\leq1,\ U\subseteq\cu_M\text{ open},\ |U|\leq\delta\Bigr\}=0\,.
+\end{equation}
+For such~$U$ and~$f$, the function~$R^{\k,\cu_M}_{0,1}f$ takes values in~$[0,1]$, and so does~$R^{-\k,\cu_M}_{0,1}1$. The two operators are adjoint, hence
+\begin{equation*}
+\bigl\|R^{\k,\cu_M}_{0,1}f\bigr\|_{L^2(\cu_M)}^2\leq\int_{\cu_M}R^{\k,\cu_M}_{0,1}f=\int_{\cu_M}f\,R^{-\k,\cu_M}_{0,1}1\leq|U|\,.
+\end{equation*}
+At positive viscosity, the operator~$R^{\k,\cu_M}_{\nu,1}$ maps the unit ball of~$L^\infty(\cu_M)$ to a bounded set of uniformly H\"older continuous functions on~$\overline\cu_M$, by Lemma~\ref{l.cube.holder} with the loads~$f-R^{\k,\cu_M}_{\nu,1}f$. So it is a compact operator from~$L^\infty(\cu_M)$ to~$C_0(\cu_M)$, by the Arzel\`a--Ascoli theorem, and so is its limit~$R^{\k,\cu_M}_{0,1}$ in operator norm (Proposition~\ref{p.closed.cube}). If~\eqref{e.limit.small.sets} failed, there would be open sets~$U_i$ with~$|U_i|\to0$ and functions~$f_i$ as above such that the supremum norms of~$R^{\k,\cu_M}_{0,1}f_i$ are bounded below. A subsequence of these functions would converge uniformly, to a continuous function which is not zero, although they converge to zero in~$L^2(\cu_M)$.
+
+Now let~$x\in\cu_M$, and let~$Z\subseteq\Rd$ be a Borel set of Lebesgue measure zero. Let~$U\subseteq\cu_M$ be an open set which contains~$Z\cap\cu_M$, and let~$f_i\in C_c(U)$ increase to~$\indc_U$. Before the time~$\tau(\cu_M)$ the path lies in~$\cu_M$. So monotone convergence and~\eqref{e.killed.identification} give
+\begin{equation*}
+\Elim^{\k,x}\biggl[\int_0^{\tau(\cu_M)}e^{-t}\indc_Z(X_t)\,dt\biggr]\leq\lim_{i\to\infty}R^{\k,\cu_M}_{0,1}f_i(x)\,,
+\end{equation*}
+and by~\eqref{e.limit.small.sets} the right side is arbitrarily small if~$|U|$ is small. So the left side vanishes. As~$M\to\infty$, $\tau(\cu_M)\uparrow\infty$, and monotone convergence gives~(ii).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.occupation.modulus}\textup{(iii)}]
+Fix~$\bfj\in\Omega_{\mathrm{sel}}$ and~$x\in\Rd$. The supremum in~\eqref{e.upper.modulus} increases with~$T$, so we may take~$T\in\N$. Let~$k_N$ and~$\delta_N$ be as in Section~\ref{ss.exits.tight}. The set of paths with~$w_T(X,\delta_N)>\sqrt d\,3^{-N}$ is open in~$\PathSpace$. So~\eqref{e.grid.modulus} with~$K=\{x\}$ passes to the weak limit, by the portmanteau theorem~\cite[Theorem~2.1]{Billingsley99}: for all sufficiently large~$N$,
+\begin{equation*}
+\Plim^{\k,x}\bigl[w_T(X,\delta_N)>\sqrt d\,3^{-N}\bigr]\leq\Bigl(2+\frac T{\delta_N}\Bigr)e^{-4dN}\leq CT\,N^{1-\gamma}\,3^{(2-\gamma)N}e^{-4dN}\,,
+\end{equation*}
+with~$C(d,\cstar,\gamma)<\infty$, by~\eqref{e.grid.count}. The right side is summable over~$N$. By the Borel--Cantelli lemma, almost every path satisfies~$w_T(X,\delta_N)\leq\sqrt d\,3^{-N}$ for all~$N\geq N_1$, where~$N_1$ depends on the path.
+
+Fix such a path. When~$N$ increases by one, $k_N$ increases by at most one, because the lower bound~$8dN/c$ for~$3^{k_N}$ grows by a factor less than three. So~$\delta_{N+1}<\delta_N\leq27\,\delta_{N+1}$, by~\eqref{e.grid.delta}. Moreover~$\delta_N\leq3^{-N}$, since~$c\leq1$. Let~$0<\delta\leq\delta_{N_1}$, and choose~$N\geq N_1$ with~$\delta_{N+1}<\delta\leq\delta_N$. Then~$w_T(X,\delta)\leq\sqrt d\,3^{-N}$. By~\eqref{e.grid.delta} and~\eqref{e.grid.kN},
+\begin{equation*}
+3^{-(2-\gamma)N}=\frac4c\,3^{2-\gamma}\,3^{(1-\gamma)k_N}\,\delta_N\leq CN^{1-\gamma}\delta\,,
+\end{equation*}
+and~$N\leq\log_3(1/\delta)$, because~$\delta\leq\delta_N\leq3^{-N}$. Hence, for every~$0<\delta\leq\delta_{N_1}$,
+\begin{equation*}
+\sup\bigl\{|X_t-X_s|:s,t\in[0,T],\ 0<t-s\leq\delta\bigr\}\leq C\delta^{\frac1{2-\gamma}}\bigl(\log(2/\delta)\bigr)^{\frac{1-\gamma}{2-\gamma}}\,,
+\end{equation*}
+with a constant~$C(d,\cstar,\gamma)<\infty$. This proves~(iii).
+\end{proof}
+
+Part~(iii) has the two consequences stated after Theorem~\ref{t.selection}. Let~$0<\alpha<1/(2-\gamma)$. Almost surely the bound~\eqref{e.upper.modulus} holds on every integer horizon, and the power~$\delta^{1/(2-\gamma)-\alpha}$ absorbs the logarithm. So~$[X]_{C^{0,\alpha}([0,T])}<\infty$ for every~$T>0$. Since~$1/(2-\gamma)>\nf12$, we may take~$\alpha>\nf12$. Then, for every partition~$0=s_0<s_1<\cdots<s_n=T$,
+\begin{equation*}
+\sum_{i=1}^n|X_{s_i}-X_{s_{i-1}}|^2\leq[X]_{C^{0,\alpha}([0,T])}^2\sum_{i=1}^n(s_i-s_{i-1})^{2\alpha}\leq[X]_{C^{0,\alpha}([0,T])}^2\,T\,\max_{1\leq i\leq n}(s_i-s_{i-1})^{2\alpha-1}\,,
+\end{equation*}
+which tends to zero with the mesh of the partition.
+
+\subsection{Points are not hit}
+\label{ss.limit.points}
+
+We prove Proposition~\ref{p.occupation.modulus}(iv) at every~$\bfj\in\Omega_{\mathrm{sel}}$. A H\"older continuous path which hits a point is close to it at a time of a deterministic grid, and Lebesgue invariance bounds the measure of the starting points from which this happens.
+
+\begin{proof}[Proof of Proposition~\ref{p.occupation.modulus}\textup{(iv)}]
+Fix~$y\in\Rd$ and~$T>0$, and let~$\sigma_y\coloneqq\inf\{s\geq0:X_s=y\}$. The event~$\{\sigma_y\leq T\}$ is closed in~$\PathSpace$, so the function~$z\mapsto\Plim^{\k,z}[\sigma_y\leq T]$ is upper semicontinuous, by the continuity of~$z\mapsto\Plim^{\k,z}$.
+
+We first show that this function vanishes almost everywhere. Choose~$\alpha$ with~$1/d<\alpha<1/(2-\gamma)$, which is possible since~$d\geq2$, and let~$L<\infty$ and~$0<h\leq1$. On a path with~$[X]_{C^{0,\alpha}([0,T])}\leq L$ and~$\sigma_y\leq T$, the integer part~$i$ of~$\sigma_y/h$ satisfies~$|X_{ih}-y|\leq Lh^\alpha$. The Lebesgue invariance in~\eqref{e.intro.duality.lebesgue} extends from~$C_c(\Rd)$ to the indicators of closed balls, by monotone approximation. By Tonelli's theorem, therefore,
+\begin{align*}
+\int_{\Rd}\Plim^{\k,z}\bigl[\sigma_y\leq T\,,\ [X]_{C^{0,\alpha}([0,T])}\leq L\bigr]\,dz
+&\leq\sum_{0\leq i\leq T/h}\,\int_{\Rd}\Plim^{\k,z}\bigl[|X_{ih}-y|\leq Lh^\alpha\bigr]\,dz\\
+&\leq\Bigl(1+\frac Th\Bigr)|B_1|\,L^dh^{\alpha d}\,.
+\end{align*}
+The right side tends to zero as~$h\downarrow0$, since~$\alpha d>1$. So the left side vanishes, for every~$L$. By the consequence of part~(iii) recorded in Section~\ref{ss.limit.occupation}, the seminorm~$[X]_{C^{0,\alpha}([0,T])}$ is finite almost surely under each~$\Plim^{\k,z}$, and letting~$L\to\infty$ we obtain
+\begin{equation*}
+\int_{\Rd}\Plim^{\k,z}[\sigma_y\leq T]\,dz=0\,.
+\end{equation*}
+
+Now let~$x\in\Rd$. The set~$Z$ of the points~$z$ with~$\Plim^{\k,z}[\sigma_y\leq T]>0$ is Borel and has Lebesgue measure zero, so part~(ii) gives~$\Plim^{\k,x}[X_s\in Z]=0$ for almost every~$s>0$, and we may choose such times~$s_n\downarrow0$. By the Markov property at~$s_n$,
+\begin{equation*}
+\Plim^{\k,x}\bigl[X_s=y\text{ for some }s\in[s_n,s_n+T]\bigr]=\Elim^{\k,x}\Bigl[\Plim^{\k,X_{s_n}}[\sigma_y\leq T]\Bigr]=0\,.
+\end{equation*}
+These intervals cover~$(0,T]$, and~$T$ is arbitrary, which proves the first assertion of~(iv). In particular, the law of~$X_T$ has no atoms, and a path~$\xi$ on~$[0,T]$ has probability at most~$\Plim^{\k,x}[X_T=\xi(T)]=0$.
+\end{proof}
+
+\subsection{The event~\texorpdfstring{$\Omega_*$}{Omega*}, covariance and independent particles}
+\label{ss.limit.particles}
+
+We fix the event~$\Omega_*$ of Theorem~\ref{t.selection}, and we prove the covariance of the limit laws and the joint convergence of independent particles. Besides~$\Omega_{\mathrm{sel}}$, the event must carry the exit bounds~\eqref{e.abk.exit} for the cubes centred at the origin, at every scale and every dyadic viscosity; Section~\ref{s.fixed.time} passes them to the limit laws. By Proposition~\ref{p.abk.transfer}, these bounds hold on~$\Omegareg$ where the thresholds~$S_{m,2^{-i}}(0)$ are finite. For~$m\in\Z$, let
+\begin{equation*}
+S_m^*\coloneqq\liminf_{i\to\infty}S_{m,2^{-i}}(0)
+\end{equation*}
+be the lower limit of these thresholds.
+
+\begin{proposition}[A common event for selection and exits]
+\label{p.limit.event}
+There exist~$A_0(d,\cstar)>0$ and an event~$\Omega_*\in\mathcal F$ of probability one, invariant under sign and every triadic dilation, such that
+\begin{equation*}
+\Omega_*\subseteq\Omega_{\mathrm{sel}}\cap\bigcap_{m\in\Z,\,i\in\N}\bigl\{S_{m,2^{-i}}(0)<\infty\bigr\}
+\end{equation*}
+and, on~$\Omega_*$, $S_m^*\leq A_0\log(2+|m|)$ for all sufficiently large~$|m|$.
+\end{proposition}
+
+\begin{proof}
+If~$S_m^*>u$, then~$S_{m,2^{-i}}(0)>u$ for all sufficiently large~$i$. So Fatou's lemma and the tail bound~\eqref{e.abk.threshold.all} give, for~$u\geq0$,
+\begin{equation*}
+\P[S_m^*>u]\leq\liminf_{i\to\infty}\P\bigl[S_{m,2^{-i}}(0)>u\bigr]\leq C'e^{-c'u}\,,
+\end{equation*}
+where~$c'(d,\cstar)>0$ and~$C'(d,\cstar)<\infty$ are the constants of~\eqref{e.abk.threshold.all}. Let~$A_0\coloneqq3/c'$. Then~$\P[S_m^*>A_0\log(2+|m|)]\leq C'(2+|m|)^{-3}$, which is summable over~$m\in\Z$. By the Borel--Cantelli lemma, almost surely~$S_m^*\leq A_0\log(2+|m|)$ for all sufficiently large~$|m|$. The thresholds~$S_{m,2^{-i}}(0)$ are finite almost surely, also by~\eqref{e.abk.threshold.all}. By Lemma~\ref{l.shell.law}, the maps~$\bfj\mapsto\pm T_n\bfj$, $n\in\Z$, form a group of bijections of~$\Omega$ which preserve~$\P$. Hence the event
+\begin{equation*}
+\Omega_*\coloneqq\bigcap_{n\in\Z,\,\pm}(\pm T_n)^{-1}\biggl(\Omega_{\mathrm{sel}}\cap\bigcap_{m\in\Z,\,i\in\N}\bigl\{S_{m,2^{-i}}(0)<\infty\bigr\}\cap\bigcup_{m_0\in\N}\,\bigcap_{|m|\geq m_0}\bigl\{S_m^*\leq A_0\log(2+|m|)\bigr\}\biggr)
+\end{equation*}
+has probability one. It is contained in the event in parentheses, and each of these maps permutes the events of the outer intersection, so~$\Omega_*$ is invariant under sign and under every~$T_n$.
+\end{proof}
+
+This completes the proofs of Propositions~\ref{p.selection}, \ref{p.occupation.modulus} and~\ref{p.stopped.tests}, with this event~$\Omega_*$. Indeed, their other assertions were proved at every sample of~$\Omega_{\mathrm{sel}}$, for both signs, and~$\Omega_*\subseteq\Omega_{\mathrm{sel}}\subseteq\Omegareg$.
+
+The limit laws inherit the covariance of the viscous laws in Lemma~\ref{l.stopped.identities}, under the dilations~$T_m$ and the translations~$\tau_z$ of the sample and the dilations~$\Theta_m$ of paths. We write~$T_m\k$ and~$\tau_z\k$ for the streams of~$T_m\bfj$ and~$\tau_z\bfj$. The event~$\Omega_*$ need not be invariant under the translations, so part~(c) below asks that both samples lie in it; for fixed~$z$ this holds for almost every~$\bfj$, since~$\tau_z$ preserves~$\P$.
+
+\begin{proposition}[Covariance of the limit family]
+\label{p.limit.covariance}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every~$m\in\Z$, $T_m^{-1}\Omega_*=\Omega_*$.
+\item For every~$\bfj\in\Omega_*$, $m\in\Z$ and~$x\in\Rd$, $(\Theta_m)_\#\Plim^{\k,x}=\Plim^{T_m\k,3^{-m}x}$.
+\item If~$\bfj\in\Omega_*$ and~$z\in\Rd$ satisfy~$\tau_z\bfj\in\Omega_*$, then for every~$x\in\Rd$ the law of the path~$X-z$ under~$\Plim^{\k,x+z}$ is~$\Plim^{\tau_z\k,x}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) is the invariance in Proposition~\ref{p.limit.event}. For~(b), let~$\bfj\in\Omega_*$; then also~$T_m\bfj\in\Omega_*$. By Lemma~\ref{l.stopped.identities}, for every~$\nu>0$,
+\begin{equation*}
+(\Theta_m)_\#\Pnu^{\k,x}_\nu=\Pnu^{T_m\k,\,3^{-m}x}_{3^{-\gamma m}\nu}\,.
+\end{equation*}
+As~$\nu\downarrow0$, the left side converges to~$(\Theta_m)_\#\Plim^{\k,x}$, since~$\Theta_m$ is continuous on~$\PathSpace$. The right side converges to~$\Plim^{T_m\k,3^{-m}x}$, by Proposition~\ref{p.selection} for the sample~$T_m\bfj$. For~(c), the same proposition applies to~$\bfj$ and to~$\tau_z\bfj$, and the translation identity of Lemma~\ref{l.stopped.identities} passes to the limit, since~$X\mapsto X-z$ is continuous on~$\PathSpace$.
+\end{proof}
+
+\begin{corollary}[Independent particles]
+\label{c.limit.particles}
+Let~$\bfj\in\Omega_*$ and~$n\in\N$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item As~$\nu\downarrow0$,
+\begin{equation*}
+\bigotimes_{i=1}^n\Pnu^{\k,x_i}_\nu\to\bigotimes_{i=1}^n\Plim^{\k,x_i}
+\end{equation*}
+in the L\'evy--Prokhorov distance for any fixed metric inducing the product topology on~$\PathSpace^n$, uniformly for~$(x_1,\ldots,x_n)$ in compact subsets of~$(\Rd)^n$. The product laws form a conservative~$C_0$-Feller strong Markov family on~$(\Rd)^n$, and their images under coordinate projections are the product laws of the retained coordinates.
+\item Let~$X,Y$ be the coordinate paths under~$\Plim^{\k,x}\otimes\Plim^{\k,y}$, $x,y\in\Rd$. Almost surely~$X_t\neq Y_t$ for every rational~$t>0$; in particular~$X$ and~$Y$ differ on~$[0,T]$ for every~$T>0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Products of weakly convergent laws on separable metric spaces converge weakly~\cite[Theorem~2.8]{Billingsley99}. So Proposition~\ref{p.selection} gives the convergence along every sequence of starting points which converges in~$(\Rd)^n$ and every sequence of positive viscosities tending to zero. The uniformity on compact sets follows as in Step~4 of the proof of Lemma~\ref{l.selection}. Under a product law the coordinates are independent Markov processes, so the~$n$-point process is Markov, with transition operators which act factorwise on the products~$f_1\otimes\cdots\otimes f_n$. For~$f_i\in C_0(\Rd)$ these products span a dense subspace of~$C_0((\Rd)^n)$, by the Stone--Weierstrass theorem, so the~$C_0$-Feller property passes to the~$n$-point semigroup by contraction, and with continuous paths it gives the strong Markov property~\cite[Theorem~6.17]{LeGall}. Projections of product laws are product laws.
+
+(ii) It suffices to show that~$\{X_t=Y_t\}$ has probability zero for every~$t>0$, and to take the union over rational~$t$. Fubini's theorem and Proposition~\ref{p.occupation.modulus}(iv) give
+\begin{equation*}
+\bigl(\Plim^{\k,x}\otimes\Plim^{\k,y}\bigr)[X_t=Y_t]=\int_{\Rd}\Plim^{\k,x}[X_t=w]\,\Plim^{\k,y}[Y_t\in dw]=0\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\subsection{The semigroups on~\texorpdfstring{$L^2$}{L2}}
+\label{ss.limit.semigroups}
+
+We prove that the transition kernels of the viscous and of the limit laws define strongly continuous contraction semigroups on~$L^2(\Rd)$ (Lemma~\ref{l.diss.invariance}). At positive viscosity we identify the resolvent of this semigroup with the weak solution of the resolvent equation on the whole space, and prove its energy identity (Lemma~\ref{l.diss.resolvent}) and a weighted form of it (Lemma~\ref{l.weighted.energy}). The subsection ends with the proof of Proposition~\ref{p.dissipation}.
+
+As in Section~\ref{ss.ideas.currents}, $P^\nu_tf(x)=\Enu^{\k,x}_\nu[f(X_t)]$ and~$P_tf(x)=\Elim^{\k,x}[f(X_t)]$, for bounded or nonnegative Borel functions~$f$; by the Markov property, these kernels form semigroups of positive operators. We write~$\langle\cdot,\cdot\rangle$ and~$\|\cdot\|_2$ for the pairing and the norm of real~$L^2(\Rd)$. Every statement holds for both signs of the stream, and we write the proofs for~$\k$, with~$P^{\nu,\pm\k}_t$ and~$P^{\pm\k}_t$ when the sign matters.
+
+\begin{lemma}[The scalar semigroups]
+\label{l.diss.invariance}
+Let~$(P_t)_{t\geq0}$ be either the viscous family~$(P^\nu_t)_{t\geq0}$, for~$\bfj\in\Omegareg$ and~$\nu>0$, or the limiting family, for~$\bfj\in\Omega_*$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every~$t\geq0$,
+\begin{equation}
+\label{e.diss.invariance}
+\int_{\Rd}P_tf\,dx=\int_{\Rd}f\,dx\qquad\text{for every nonnegative Borel function }f\,.
+\end{equation}
+\item The family~$(P_t)_{t\geq0}$ is a strongly continuous contraction semigroup on~$L^2(\Rd)$: for~$f\in L^2(\Rd)$ and every Borel representative of~$f$, the kernel gives~$P_tf$ at almost every point.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let~$\bfj\in\Omegareg$ and~$\nu>0$. By~\eqref{e.viscous.killed}, the occupation functions of the viscous laws of~$\k$ and of~$-\k$ on the cubes~$\cu_M$ are the killed resolvents~$R^{\pm\k,\cu_M}_{\nu,\lambda}f$, and the two killed resolvents are adjoint (Lemma~\ref{l.cube.resolvent}(i)). So Lemma~\ref{l.duality} applies to the two viscous families, and it gives, for every~$t\geq0$ and all~$f,g\in C_c(\Rd)$,
+\begin{equation}
+\label{e.diss.duality}
+\langle g,P^{\nu,\k}_tf\rangle=\langle f,P^{\nu,-\k}_tg\rangle
+\end{equation}
+and~$\int_{\Rd}P^\nu_tf\,dx=\int_{\Rd}f\,dx$. For the limiting family the last identity is the second one in~\eqref{e.intro.duality.lebesgue}, which holds on~$\Omega_*$ by Proposition~\ref{p.selection}. So, in both cases, the Borel measure~$A\mapsto\int_{\Rd}P_t\indc_A\,dx$ integrates every function of~$C_c(\Rd)$ as Lebesgue measure does. It is therefore locally finite, and the uniqueness in the Riesz representation theorem gives~\eqref{e.diss.invariance}.
+
+(ii) For a Borel function~$f\in L^2(\Rd)$, Jensen's inequality~$(P_tf)^2\leq P_t(f^2)$ and~\eqref{e.diss.invariance} give
+\begin{equation*}
+\|P_tf\|_2^2\leq\int_{\Rd}P_t(f^2)\,dx=\|f\|_2^2\,.
+\end{equation*}
+In particular~$P_tf$ is finite almost everywhere, and, applied to the difference of two representatives of~$f$, this bound shows that~$P_tf$ depends only on the class of~$f$. The semigroup property is the Markov property. For~$f\in C_c(\Rd)$, path continuity gives~$P_tf\to f$ pointwise as~$t\downarrow0$, so~$\|P_tf-f\|_2^2\leq2\|f\|_2^2-2\langle P_tf,f\rangle$ tends to zero by dominated convergence. Strong continuity follows by density.
+\end{proof}
+
+Since~$\ktilde$ can be unbounded, the weak formulations below use compactly supported test functions, and one estimate removes the cutoffs. Let~$\chi_r$, $r>0$, be the cutoffs of Section~\ref{ss.exits.laws}, which are equal to one on~$B_r$ and vanish outside~$B_{2r}$. There is a constant~$C(\gamma,\chi)<\infty$ such that, for every~$\bfj\in\Omegareg$,~$\nu>0$,~$r\geq1$ and~$u\in H^1(\Rd)$,
+\begin{equation}
+\label{e.diss.cutoff}
+\biggl|\int_{\Rd}(\nu\Id+\ktilde)\nabla u\cdot\nabla(\chi_r^2u)\,dx-\nu\|\chi_r\nabla u\|_2^2\biggr|
+\leq C\bigl(\nu+\mathsf S(\bfj)\bigr)\,r^{-\nf12}\,\|u\|_2\|\nabla u\|_2\,.
+\end{equation}
+Indeed, by antisymmetry, the stream does not contribute to the part of the integral in which both gradients fall on~$u$. In the other part, the gradient of~$\chi_r$ is at most~$C/r$, and on its support the stream is at most~$C\mathsf S(\bfj)r^{\nf12}$, by~\eqref{e.ktilde.growth}.
+
+\begin{lemma}[The resolvent on the whole space]
+\label{l.diss.resolvent}
+Let~$\bfj\in\Omegareg$,~$\nu,\lambda>0$ and let~$f\in L^2(\Rd)$ be real. There is exactly one~$u\in H^1(\Rd)$ such that
+\begin{equation}
+\label{e.diss.weak.resolvent}
+\lambda\langle u,\phi\rangle+\int_{\Rd}(\nu\Id+\ktilde)\nabla u\cdot\nabla\phi\,dx=\langle f,\phi\rangle\qquad\mbox{for every }\phi\in C_c^\infty(\Rd)\,.
+\end{equation}
+It is~$u=\int_0^\infty e^{-\lambda t}P^\nu_tf\,dt$, and
+\begin{equation}
+\label{e.diss.resolvent.energy}
+\lambda\|u\|_2^2+\nu\|\nabla u\|_2^2=\langle f,u\rangle\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Uniqueness and the energy identity follow from~\eqref{e.diss.cutoff}. For existence we exhaust~$\Rd$ by cubes and use the killed resolvents.
+
+Let~$u\in H^1(\Rd)$ satisfy~\eqref{e.diss.weak.resolvent}. Since~$\ktilde$ is bounded on compact sets, the identity extends to compactly supported test functions in~$H^1(\Rd)$. We take~$\phi=\chi_r^2u$, apply~\eqref{e.diss.cutoff} and let~$r\to\infty$; this gives~\eqref{e.diss.resolvent.energy}. For the difference of two solutions it reads~$\lambda\|u\|_2^2+\nu\|\nabla u\|_2^2=0$, which is uniqueness.
+
+Let first~$f\in C_c(\Rd)$ be nonnegative, and extend the killed resolvents~$R^{\k,\cu_M}_{\nu,\lambda}f$ by zero. By Lemma~\ref{l.cube.resolvent}(ii), these functions are bounded in~$H^1(\Rd)$ uniformly in~$M$. By~\eqref{e.viscous.killed}, and since the exit times~$\tau(\cu_M)$ increase to infinity, they increase with~$M$ to
+\begin{equation*}
+u(x)\coloneqq\Enu^{\k,x}_\nu\biggl[\int_0^\infty e^{-\lambda t}f(X_t)\,dt\biggr]=\int_0^\infty e^{-\lambda t}P^\nu_tf(x)\,dt\,.
+\end{equation*}
+Hence they converge to~$u$ in~$L^2(\Rd)$ and weakly in~$H^1(\Rd)$. Each of them satisfies~\eqref{e.diss.weak.resolvent} for the test functions supported in~$\cu_M$. The second term of this identity is the pairing of the gradient with~$(\nu\Id-\ktilde)\nabla\phi\in L^2(\Rd;\Rd)$, so the identity passes to~$u$.
+
+For a general~$f\in C_c(\Rd)$ we apply this to its positive and negative parts. For~$f\in L^2(\Rd)$ we take~$f_n\in C_c(\Rd)$ converging to~$f$ in~$L^2(\Rd)$. By~\eqref{e.diss.resolvent.energy} for the data~$f_n-f_m$, the solutions converge in~$H^1(\Rd)$, and the limit has both properties because each~$P^\nu_t$ is a contraction.
+\end{proof}
+
+The energy identity has a local form, in which the weight is a killed resolvent of the reversed stream at the doubled discount; the doubling cancels the term of order zero. Section~\ref{s.currents} uses it to bound the dissipation in a cube uniformly in the viscosity.
+
+\begin{lemma}[Weighted energy identity]
+\label{l.weighted.energy}
+Let~$\bfj\in\Omegareg$ and~$\nu,\lambda>0$, let~$Q$ be a bounded open cube, let~$\eta\in L^\infty(Q)$ be nonnegative, and let~$w\coloneqq R^{-\k,Q}_{\nu,2\lambda}\eta$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every~$f\in L^2(Q)$, the function~$v\coloneqq R^{\k,Q}_{\nu,\lambda}f$ satisfies
+\begin{equation}
+\label{e.weighted.energy}
+2\int_Qw\,\nu|\nabla v|^2\,dx=2\int_Qf\,v\,w\,dx-\int_Q\eta\,v^2\,dx\,.
+\end{equation}
+\item For every real~$f\in L^2(\Rd)$, the solution~$u\in H^1(\Rd)$ of~\eqref{e.diss.weak.resolvent} satisfies
+\begin{equation}
+\label{e.weighted.energy.global}
+2\int_Qw\,\nu|\nabla u|^2\,dx\geq2\int_Qf\,u\,w\,dx-\int_Q\eta\,u^2\,dx\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+By~\eqref{e.exit.laplace} for the stream~$-\k$, the weight of the datum~$\eta=1$ is
+\begin{equation*}
+w(x)=\frac1{2\lambda}\Bigl(1-\Enu^{-\k,x}_\nu\bigl[e^{-2\lambda\tau(Q)}\bigr]\Bigr)\,,\qquad x\in Q\,.
+\end{equation*}
+It takes values in~$[0,(2\lambda)^{-1}]$, and it is close to~$(2\lambda)^{-1}$ at the points from which a fast exit from~$Q$ is unlikely.
+
+\begin{proof}
+By Lemma~\ref{l.cube.resolvent}(iii), the weight~$w\in H^1_0(Q)$ takes values in~$[0,(2\lambda)^{-1}\|\eta\|_{L^\infty(Q)}]$. Let~$f\in L^2(Q)$, and let~$v\in H^1(Q)\cap L^\infty(Q)$ satisfy
+\begin{equation}
+\label{e.weighted.local}
+\lambda\int_Qv\,\phi\,dx+\int_Q\nabla\phi\cdot(\nu\Id+\ktilde)\nabla v\,dx=\int_Qf\,\phi\,dx\qquad\text{for every }\phi\in H^1_0(Q)\,.
+\end{equation}
+We show that
+\begin{equation}
+\label{e.weighted.claim}
+2\int_Qw\,\nu|\nabla v|^2\,dx\geq2\int_Qf\,v\,w\,dx-\int_Q\eta\,v^2\,dx\,,\qquad\text{with equality if }v\in H^1_0(Q)\,.
+\end{equation}
+We test~\eqref{e.weighted.local} with~$\phi=vw$, which belongs to~$H^1_0(Q)$. By antisymmetry, $w\nabla v\cdot(\nu\Id+\ktilde)\nabla v=\nu w|\nabla v|^2$, and~$v\nabla v=\nf12\nabla(v^2)$, so that
+\begin{equation*}
+\lambda\int_Qv^2w\,dx+\int_Qw\,\nu|\nabla v|^2\,dx+\frac12\int_Q\nabla w\cdot(\nu\Id+\ktilde)\nabla(v^2)\,dx=\int_Qf\,v\,w\,dx\,.
+\end{equation*}
+The weight solves the equation~\eqref{e.killed.weak} of the stream~$-\ktilde$ at the discount~$2\lambda$, in which~$\nabla\phi\cdot(\nu\Id-\ktilde)\nabla w=\nabla w\cdot(\nu\Id+\ktilde)\nabla\phi$. We claim that, for every nonnegative~$\phi\in H^1(Q)\cap L^\infty(Q)$,
+\begin{equation}
+\label{e.weighted.super}
+2\lambda\int_Qw\,\phi\,dx+\int_Q\nabla w\cdot(\nu\Id+\ktilde)\nabla\phi\,dx\leq\int_Q\eta\,\phi\,dx\,,\qquad\text{with equality if }\phi\in H^1_0(Q)\,.
+\end{equation}
+The equality is the equation of~$w$. For the inequality, let~$\eps>0$ and~$\psi_\eps\coloneqq\min\{w/\eps,1\}$, and test the equation of~$w$ with~$\phi\psi_\eps\in H^1_0(Q)$. The gradient of~$\psi_\eps$ is~$\eps^{-1}\nabla w$ on~$\{w<\eps\}$ and vanishes elsewhere, so the part of the integral in which the gradient falls on~$\psi_\eps$ is~$\eps^{-1}\int_{\{w<\eps\}}\phi\,\nu|\nabla w|^2\geq0$, and therefore
+\begin{equation*}
+2\lambda\int_Qw\,\phi\,\psi_\eps\,dx+\int_Q\psi_\eps\nabla w\cdot(\nu\Id+\ktilde)\nabla\phi\,dx\leq\int_Q\eta\,\phi\,\psi_\eps\,dx\leq\int_Q\eta\,\phi\,dx\,.
+\end{equation*}
+As~$\eps\downarrow0$, the functions~$\psi_\eps$ increase to the indicator of~$\{w>0\}$, and~$\nabla w=0$ almost everywhere on~$\{w=0\}$, so dominated convergence gives~\eqref{e.weighted.super}. Twice the identity for~$v$, minus~\eqref{e.weighted.super} with~$\phi=v^2$, is~\eqref{e.weighted.claim}; if~$v\in H^1_0(Q)$, then~$v^2\in H^1_0(Q)$.
+
+(i) If~$f$ is bounded, then~$v=R^{\k,Q}_{\nu,\lambda}f$ is bounded, by Lemma~\ref{l.cube.resolvent}(iii), and~\eqref{e.weighted.claim} is~\eqref{e.weighted.energy}. The two sides of~\eqref{e.weighted.energy} are continuous in~$f\in L^2(Q)$, because~$w$ is bounded and~$f\mapsto v$ is bounded from~$L^2(Q)$ to~$H^1_0(Q)$, by Lemma~\ref{l.cube.resolvent}(ii). So the identity extends to every~$f\in L^2(Q)$.
+
+(ii) If~$f$ is bounded, then~$u=\int_0^\infty e^{-\lambda t}P^\nu_tf\,dt$ is bounded by~$\lambda^{-1}\|f\|_\infty$, because the operators~$P^\nu_t$ are given by Markov kernels (Lemmas~\ref{l.diss.resolvent} and~\ref{l.diss.invariance}(ii)). The identity~\eqref{e.diss.weak.resolvent} extends to the compactly supported test functions in~$H^1(\Rd)$, in particular to the extensions by zero of the functions in~$H^1_0(Q)$. So the restriction of~$u$ to~$Q$ satisfies~\eqref{e.weighted.local}, and~\eqref{e.weighted.claim} is~\eqref{e.weighted.energy.global}. The two sides are continuous in~$f\in L^2(\Rd)$, because~$f\mapsto u$ is bounded from~$L^2(\Rd)$ to~$H^1(\Rd)$, by~\eqref{e.diss.resolvent.energy}. So the inequality extends to every real~$f\in L^2(\Rd)$.
+\end{proof}
+
+In Proposition~\ref{p.dissipation}(i), a solution on~$[0,T]$ is a function~$\theta\in C([0,T];L^2)\cap L^2(0,T;H^1)$ such that, for every~$\phi\in C_c^\infty(\Rd)$ and~$t\in[0,T]$,
+\begin{equation}
+\label{e.diss.weak.parabolic}
+\langle\theta(t),\phi\rangle=\langle\theta(0),\phi\rangle-\int_0^t\!\!\int_{\Rd}(\nu\Id+\ktilde)\nabla\theta\cdot\nabla\phi\,dx\,ds\,.
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{p.dissipation}\textup{(i)}]
+Fix~$\bfj\in\Omegareg$ and~$\nu>0$, and let~$L^\nu$ be the generator of~$(P^\nu_t)$ on~$L^2(\Rd)$, with domain~$D(L^\nu)$. By Lemma~\ref{l.diss.resolvent}, its resolvents are the solution operators of~\eqref{e.diss.weak.resolvent}. Indeed, for~$u\in D(L^\nu)$ and~$\lambda>0$ we have~$u=\int_0^\infty e^{-\lambda t}P^\nu_t(\lambda u-L^\nu u)\,dt$~\cite[Section~1.3]{Pazy83}, so the lemma, applied to the datum~$\lambda u-L^\nu u$, gives~$u\in H^1(\Rd)$,
+\begin{equation}
+\label{e.diss.generator}
+\langle L^\nu u,\phi\rangle=-\int_{\Rd}(\nu\Id+\ktilde)\nabla u\cdot\nabla\phi\,dx\qquad\mbox{for every }\phi\in C_c^\infty(\Rd)
+\end{equation}
+and
+\begin{equation}
+\label{e.diss.generator.energy}
+\langle L^\nu u,u\rangle=-\nu\|\nabla u\|_2^2\,.
+\end{equation}
+
+Let~$\theta_0\in D(L^\nu)$. Then~$\theta(t)=P^\nu_t\theta_0$ is continuously differentiable in~$L^2(\Rd)$, with derivative~$L^\nu\theta(t)=P^\nu_tL^\nu\theta_0$. By~\eqref{e.diss.generator.energy} and the Cauchy--Schwarz inequality,~$\nu\|\nabla u\|_2^2\leq\|L^\nu u\|_2\|u\|_2$ for the increments~$u=\theta(t)-\theta(s)$, so~$\theta$ is also continuous with values in~$H^1(\Rd)$. We differentiate~$\|\theta(t)\|_2^2$ and~$\langle\theta(t),\phi\rangle$, use~\eqref{e.diss.generator.energy} and~\eqref{e.diss.generator}, and integrate in time; this gives~\eqref{e.energy.identity} and~\eqref{e.diss.weak.parabolic}.
+
+For a general~$\theta_0\in L^2(\Rd)$, we take~$\theta_0^n\in D(L^\nu)$ converging to~$\theta_0$. By contraction and by~\eqref{e.energy.identity} for~$\theta_0^n-\theta_0^m$, the orbits form a Cauchy sequence in~$C([0,T];L^2)\cap L^2(0,T;H^1)$. Its limit is the orbit of~$\theta_0$, and both identities pass to it, since~$(\nu\Id-\ktilde)\nabla\phi\in L^2(\Rd;\Rd)$.
+
+For uniqueness, let~$\theta$ be a solution with~$\theta(0)=0$, and let~$v(t)\coloneqq\int_0^t\theta(s)\,ds$, which belongs to~$C^1([0,T];L^2)\cap C([0,T];H^1)$. By~\eqref{e.diss.weak.parabolic} and Fubini's theorem, for every~$t\in[0,T]$ and~$\phi\in C_c^\infty(\Rd)$,
+\begin{equation*}
+\langle\theta(t),\phi\rangle=-\int_{\Rd}(\nu\Id+\ktilde)\nabla v(t)\cdot\nabla\phi\,dx\,.
+\end{equation*}
+So~$v(t)$ is the solution of~\eqref{e.diss.weak.resolvent} with~$\lambda=1$ and the datum~$v(t)-\theta(t)$, and the energy identity~\eqref{e.diss.resolvent.energy} gives
+\begin{equation*}
+\nu\|\nabla v(t)\|_2^2=-\langle\theta(t),v(t)\rangle=-\frac12\,\frac d{dt}\|v(t)\|_2^2\,.
+\end{equation*}
+Hence~$\|v(t)\|_2$ is nonincreasing. Since~$v(0)=0$, we obtain~$v=0$, and therefore~$\theta=0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.dissipation}\textup{(ii)}]
+Fix~$\bfj\in\Omega_*$, and let first~$f\in C_c(\Rd)$ be nonnegative. By~\eqref{e.main.uniform.LP} and the continuity of the evaluation at the time~$T$ on the path space, the functions~$P^\nu_Tf$ converge pointwise to~$P_Tf$ as~$\nu\downarrow0$. They are nonnegative and, by~\eqref{e.diss.invariance}, they have the same integral as their limit. So they converge in~$L^1(\Rd)$, by Scheff\'e's lemma. All these functions take values in~$[0,\|f\|_\infty]$, hence
+\begin{equation*}
+\|P^\nu_Tf-P_Tf\|_2^2\leq\|f\|_\infty\,\|P^\nu_Tf-P_Tf\|_{L^1(\Rd)}\,,
+\end{equation*}
+and~$P^\nu_Tf\to P_Tf$ in~$L^2(\Rd)$. This extends to every~$f\in C_c(\Rd)$ by linearity, and to every~$f\in L^2(\Rd)$ by density, since the operators are contractions.
+
+For~$\theta_0\in L^2(\Rd)$ and almost every~$x$,~$P_T(\theta_0^2)(x)$ is finite and~$\var^{\k}_x[\theta_0(X_T)]=P_T(\theta_0^2)(x)-(P_T\theta_0(x))^2$. Integrating over~$x$ and applying~\eqref{e.diss.invariance} to~$\theta_0^2$ gives the variance identity.
+\end{proof}
