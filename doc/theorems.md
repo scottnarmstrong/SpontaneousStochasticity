@@ -36,4 +36,4 @@ The dimension is $d\geq2$, and $c_\ast\gt0$. The theorems of the introduction an
 | Section 12 | [`Yaglom.yaglomLocal`](../SpontaneousStochasticity/Statements/Yaglom/YaglomLocal.lean), [`Yaglom.yaglomMass`](../SpontaneousStochasticity/Statements/Yaglom/YaglomMass.lean) | Yaglom's law in a window at zero viscosity, and the total mass of the local dissipation. |
 | Section 12 | [`Yaglom.isCurrentPair_unique`](../SpontaneousStochasticity/Statements/Yaglom/IsCurrentPairUnique.lean) | The current in the local law does not depend on the choices in its definition. |
 
-The same statements, with every definition of this repository written out, are in [`Comparator/Main/Challenge.lean`](../Comparator/Main/Challenge.lean) and [`Comparator/Model/Challenge.lean`](../Comparator/Model/Challenge.lean).
+The same statements, with every definition of this repository written out, are in [`Comparator/Main/Challenge.lean`](../Comparator/Main/Challenge.lean) and [`Comparator/Model/Challenge.lean`](../Comparator/Model/Challenge.lean). Theorem 1.1 is also stated in [`Comparator/Selection/Challenge.lean`](../Comparator/Selection/Challenge.lean), which imports only Mathlib.

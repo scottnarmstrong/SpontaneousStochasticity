@@ -27,7 +27,7 @@ classification:
 sources:
   - title: "Spontaneous stochasticity and anomalous dissipation in self-similar random incompressible flows"
     authors: ["Scott Armstrong", "Ahmed Bou-Rabee", "Tuomo Kuusi"]
-    type: "article"
+    type: "paper"
     location: "doc/paper.pdf: all numbered results"
     relationship: "formalizes"
     note: "doc/theorems.md describes the theorems, doc/correspondence.md lists all numbered results, and doc/differences.md the differences."
@@ -54,6 +54,18 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
+    - declaration: "SpontaneousStochasticityComparator.pathSelection"
+      file: "Comparator/Selection/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Selection/comparator.json"
+      literature_dependencies: []
+    - declaration: "SpontaneousStochasticityComparator.assumptions_satisfiable"
+      file: "Comparator/Selection/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "Comparator/Selection/comparator.json"
+      literature_dependencies: []
     - declaration: "SpontaneousStochasticity.quenchedPathSelection"
       file: "SpontaneousStochasticity/Statements/QuenchedPathSelection.lean"
       sorry_count: 0

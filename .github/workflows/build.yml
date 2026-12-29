@@ -129,7 +129,7 @@ jobs:
           trap 'kill "$cleaner" 2>/dev/null || true; clean_setup; df -h .' EXIT
           lake build 2>&1 | tee build.log
           if grep -E '^warning: (\./)?(SpontaneousStochasticity|Comparator)' build.log \
-               | grep -vE '^warning: (\./)?Comparator/(Main|Model)/Challenge\.lean:[0-9]+:[0-9]+: declaration uses .sorry.$'; then
+               | grep -vE '^warning: (\./)?Comparator/(Main|Model|Selection)/Challenge\.lean:[0-9]+:[0-9]+: declaration uses .sorry.$'; then
             echo "The build reported a warning other than the intentional sorry of the Challenge."
             exit 1
           fi

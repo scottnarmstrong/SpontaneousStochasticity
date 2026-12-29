@@ -33,7 +33,8 @@ require «superdiffusion_formalization» from git
 lean_lib «SpontaneousStochasticity» where
   globs := #[.andSubmodules `SpontaneousStochasticity]
 
-/-- The statements of the main theorems with `sorry` (Challenge), and with the proofs of the library (Solution). -/
+/-- The statements of the main theorems with `sorry` (Challenge), and with the proofs of the library (Solution). The proof in
+`Comparator/Selection` also uses modules of the library `SuperdiffusionAudit` in the dependency Superdiffusion. -/
 @[default_target]
 lean_lib «Comparator» where
   globs := #[.submodules `Comparator]

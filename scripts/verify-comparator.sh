@@ -3,11 +3,11 @@
 # every definition behind it must be the same in both files, only propext, Classical.choice and Quot.sound may occur, and the proofs are
 # replayed by Lean's kernel and by two independent kernels (NanoDa and con-ron). All programs belong to the toolchain of the project;
 # bubblewrap (bwrap) must be installed and allowed to create user namespaces.
-# Usage, after `lake build`: scripts/verify-comparator.sh Main     (or Model)
+# Usage, after `lake build`: scripts/verify-comparator.sh Main     (or Model, or Selection)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 set_name=${1:-Main}
-[ -f "Comparator/$set_name/comparator.json" ] || { echo "usage: $0 Main|Model" >&2; exit 1; }
+[ -f "Comparator/$set_name/comparator.json" ] || { echo "usage: $0 Main|Model|Selection" >&2; exit 1; }
 for command in bwrap lake lean python3; do
   command -v "$command" >/dev/null 2>&1 || { echo "error: $command is required" >&2; exit 1; }
 done

@@ -3,7 +3,8 @@ name: Comparator
 # Checks with the `lake comparator` of the project's toolchain that the library
 # proves the theorems stated in Comparator/Main/Challenge.lean and in
 # Comparator/Model/Challenge.lean, which import only Mathlib and definitions from
-# the three public dependencies: the statements in the Challenge and the Solution and all
+# the three public dependencies, and the theorems stated in
+# Comparator/Selection/Challenge.lean, which imports only Mathlib: the statements in the Challenge and the Solution and all
 # definitions behind them must be identical, only the three standard axioms may
 # occur, and Lean's kernel and the independent kernels NanoDa and con-ron must
 # accept the proofs.
@@ -32,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [Main, Model]
+        set: [Main, Model, Selection]
     # After a build run: only if it succeeded, was a push to main or a manual
     # run of main, and ran on this repository's own commit.
     if: >-

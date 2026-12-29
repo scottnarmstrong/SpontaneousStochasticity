@@ -22,23 +22,29 @@ python3 scripts/check-axioms.py    # the axioms of all theorems in the table of 
 
 ## Check the statements independently
 
-The theorems are stated a second time in two files.
+The theorems are stated a second time in three files.
 
 | File | Contents |
 |---|---|
 | [`Comparator/Main/Challenge.lean`](../Comparator/Main/Challenge.lean) | Theorems 1.1 to 1.8, and the existence and uniqueness of the process at a positive viscosity |
 | [`Comparator/Model/Challenge.lean`](../Comparator/Model/Challenge.lean) | the facts about the flow and its process, the Gaussian example, and the results of Section 12 |
+| [`Comparator/Selection/Challenge.lean`](../Comparator/Selection/Challenge.lean) | Theorem 1.1 with the uniqueness of the process at a positive viscosity, and the existence of a flow which satisfies the assumptions; it imports only Mathlib |
 
-They import nothing from this library. All definitions of this repository which the theorems use are written out, and the others come from Mathlib and the three libraries. The proofs in these files are the only `sorry` in the repository. The file `Solution.lean` next to each of them imports the theorems from the library.
+They import nothing from this library. In the first two files, all definitions of this repository which the theorems use are written out, and the others come from Mathlib and the three libraries. The file `Solution.lean` next to each of them imports the theorems from the library.
 
-Lean's [comparator](https://github.com/leanprover/comparator) checks that the two files state the same theorems and that the proofs use only the three standard axioms. It also checks the proofs again with Lean's kernel and with the independent kernels which come with Lean. It needs `bubblewrap`, and the system must allow it to create user namespaces:
+The third file also contains the definitions which come from the three libraries, so a reader needs to know only Mathlib. Some definitions of the process are written there in a simpler way, and the file `Solution.lean` next to it proves that they agree with those of the library.
+
+The proofs in these three files are the only `sorry` in the repository.
+
+Lean's [comparator](https://github.com/leanprover/comparator) checks that the Challenge and the Solution state the same theorems and that the proofs use only the three standard axioms. It also checks the proofs again with Lean's kernel and with the independent kernels which come with Lean. It needs `bubblewrap`, and the system must allow it to create user namespaces:
 
 ```sh
 scripts/verify-comparator.sh Main
 scripts/verify-comparator.sh Model
+scripts/verify-comparator.sh Selection
 ```
 
-So a reader who wants to be sure what is proved has to read only the two Challenge files. The two badges at the top of the [guide](../README.md) show the last results of the build and of the comparator on the main branch. The page behind each badge shows which commit was checked.
+So a reader who wants to be sure what is proved has to read only the Challenge files. The two badges at the top of the [guide](../README.md) show the last results of the build and of the comparator on the main branch. The page behind each badge shows which commit was checked.
 
 ## What is where
 

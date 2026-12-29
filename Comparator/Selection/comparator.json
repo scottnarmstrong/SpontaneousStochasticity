@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Comparator.Selection.Challenge",
+  "solution_module": "Comparator.Selection.Solution",
+  "theorem_names": [
+    "SpontaneousStochasticityComparator.pathSelection",
+    "SpontaneousStochasticityComparator.assumptions_satisfiable"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check the axioms of the main results (standard library only; run `lake build` first).
 
-Runs `#print axioms` on the theorems named in `Comparator/Main/comparator.json` and `Comparator/Model/comparator.json`,
-imported from the two Solution files, and on all theorems in the table `doc/correspondence.md`. Every theorem must be reported, with no axiom other than `propext`,
+Runs `#print axioms` on the theorems named in the three files `comparator.json` in `Comparator/`,
+imported from the three Solution files, and on all theorems in the table `doc/correspondence.md`. Every theorem must be reported, with no axiom other than `propext`,
 `Classical.choice` and `Quot.sound`.
 
 Exit status: 0 PASS, 1 FAIL.
@@ -37,7 +37,7 @@ def check(path: Path, names: list[str]) -> bool:
 def main() -> int:
     good = True
     with tempfile.TemporaryDirectory() as tmp:
-        for top in ("Main", "Model"):
+        for top in ("Main", "Model", "Selection"):
             data = json.loads((ROOT / "Comparator" / top / "comparator.json").read_text(encoding="utf-8"))
             names = data["theorem_names"]
             file = Path(tmp) / f"{top}.lean"
