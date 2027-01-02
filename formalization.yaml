@@ -31,7 +31,7 @@ sources:
     location: "doc/paper.pdf: all numbered results"
     relationship: "formalizes"
     note: "doc/theorems.md describes the theorems, doc/correspondence.md lists all numbered results, and doc/differences.md the differences."
-    license: "© the authors, all rights reserved; included as doc/paper.pdf for reference, not covered by the Apache-2.0 license of the code"
+    license: "CC-BY-4.0"
     author_endorsement: "participated"
 
 related_formalizations:
@@ -44,6 +44,15 @@ related_formalizations:
   - id: "https://github.com/scottnarmstrong/Superdiffusion"
     relationship: "builds-on"
     note: "Required at commit 880be9a90376a8fcf233b71d2716d55be46e9b5f. Its theorems on the same model at a fixed viscosity are used."
+  - id: "https://github.com/scottnarmstrong/drift-lean"
+    relationship: "builds-on"
+    note: "Not a dependency. Some background files in SpontaneousStochasticity/Cellpair and SpontaneousStochasticity/Riesz are ported from it; each names its source (IsotropicDrift)."
+  - id: "https://github.com/scottnarmstrong/RegularityStructures"
+    relationship: "builds-on"
+    note: "Not a dependency. Three files on Gaussian noise, in SpontaneousStochasticity/Gaussian/Noise, are ported from it; each names its source."
+  - id: "https://github.com/nitromannitol/subdiffusive-process"
+    relationship: "builds-on"
+    note: "Not a dependency. Five background files in SpontaneousStochasticity/Contain, Fractional and FractionalNecas are ported from it; each names its source."
 
 status:
   scope: >-

@@ -160,7 +160,7 @@ The formal statements differ from the paper in one assumption: in (J2) the shell
 - [Differences from the paper](doc/differences.md): the assumption, and the steps which are proved in another way.
 - [Building and checking](doc/building.md): how to check everything yourself, and how the repository is organized.
 
-The statements are written a second time in two files, [`Main`](Comparator/Main/Challenge.lean) and [`Model`](Comparator/Model/Challenge.lean), which use nothing from the library of this repository. A third file, [`Selection`](Comparator/Selection/Challenge.lean), states Theorem 1.1 alone and imports only Mathlib, so that all definitions behind the theorem can be read in one file. Lean's [comparator](https://github.com/leanprover/comparator) checks that these are the theorems which the library proves.
+The statements are written a second time in two files, [`Main`](Comparator/Main/Challenge.lean) and [`Model`](Comparator/Model/Challenge.lean), which use nothing from the library of this repository. A third file, [`Selection`](Comparator/Selection/Challenge.lean), states Theorem 1.1, and the fact that its assumptions are satisfied by an example. It imports only Mathlib, so that all definitions behind the theorem can be read in one file. Lean's [comparator](https://github.com/leanprover/comparator) checks that these are the theorems which the library proves.
 
 ## Use of AI
 
@@ -168,4 +168,4 @@ The questions, the model, the high-level idea of the proof and the earlier resul
 
 ## Citation and license
 
-Please cite the paper, and this repository with [`CITATION.cff`](CITATION.cff). The code is licensed under the [Apache License 2.0](LICENSE). The paper is © the authors and is not covered by this license. To contribute, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Please cite the paper, and this repository with [`CITATION.cff`](CITATION.cff). The code is licensed under the [Apache License 2.0](LICENSE). The paper, with its LaTeX source, is © the authors, who license it under the [Creative Commons Attribution 4.0 International License](doc/LICENSE-paper.txt) (CC BY 4.0). To contribute, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
